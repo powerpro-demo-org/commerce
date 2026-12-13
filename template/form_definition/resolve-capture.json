@@ -1,0 +1,62 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001d",
+	"type": "row_action",
+	"table": "bpmn_user_task_inbox",
+	"title": "Resolve capture",
+	"schema": "public",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-000000000063"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-000000000063": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a9",
+					"5a3f0a8e-000b-4c6e-9a51-000000000064"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Resolve the failed capture",
+					"description": "Retry captures the payment again. Cancel cancels the order, releases its stock and mails the shopper."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000064": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000063",
+				"attributes": {
+					"label": "Submit",
+					"onClick": {
+						"$file": "resolve-capture.submit.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a9": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000063",
+				"attributes": {
+					"name": "decision",
+					"label": "Decision",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Retry",
+								"value": "retry"
+							},
+							{
+								"label": "Cancel the order",
+								"value": "cancel"
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"description": "Order process: retry a refused capture, or cancel the order",
+	"param_schema": null
+}

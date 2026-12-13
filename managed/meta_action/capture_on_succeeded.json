@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000005",
+	"name": "capture_on_succeeded",
+	"engine": "sql",
+	"script": {
+		"$file": "capture_on_succeeded.script.sql"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-00000000000c",
+	"description": "A capture succeeded: the payment is captured, the ledger gets its +",
+	"max_attempts": 5
+}

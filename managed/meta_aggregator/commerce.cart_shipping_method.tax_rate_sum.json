@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "tax_rate_sum",
+	"formula": "COALESCE(SUM(cart_shipping_method_tax_line, rate), 0)"
+}

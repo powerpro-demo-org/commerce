@@ -1,0 +1,7 @@
+{
+	"id": "013fa4e9-456a-511d-bc56-301d0f9aeb7b",
+	"name": "order_items.yml",
+	"content": {
+		"$file": "order_items.yml.content.yml"
+	}
+}

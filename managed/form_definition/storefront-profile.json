@@ -1,0 +1,70 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000021",
+	"type": "row_action",
+	"table": "customer",
+	"title": "Storefront: profile",
+	"schema": "commerce",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c5"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c5": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c6",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c7",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c8",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c9"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Profile",
+					"description": "The shopper's name and phone."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c6": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c5",
+				"attributes": {
+					"name": "first_name",
+					"label": "First name",
+					"required": false
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c7": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c5",
+				"attributes": {
+					"name": "last_name",
+					"label": "Last name",
+					"required": false
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c8": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c5",
+				"attributes": {
+					"name": "phone",
+					"label": "Phone",
+					"required": false
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c9": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c5",
+				"attributes": {
+					"label": "Save",
+					"variant": "default",
+					"rowWrite": {
+						"table": "commerce.customer",
+						"action": "save"
+					},
+					"closeOnSuccess": true
+				}
+			}
+		}
+	},
+	"description": "A shopper's name and phone",
+	"param_schema": null
+}

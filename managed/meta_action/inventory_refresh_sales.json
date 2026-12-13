@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000a",
+	"name": "inventory_refresh_sales",
+	"engine": "sql",
+	"script": {
+		"$file": "inventory_refresh_sales.script.sql"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-00000000000e",
+	"description": "Nightly: every inventory level's average daily sales over the last 28 days",
+	"max_attempts": 5
+}

@@ -1,0 +1,46 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000010",
+	"kind": "declared",
+	"name": "amazon.order_changed",
+	"table": null,
+	"filter": {},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "An Amazon order is new or changed",
+	"json_schema": {
+		"type": "object",
+		"required": [
+			"channelId",
+			"orderId",
+			"source"
+		],
+		"properties": {
+			"source": {
+				"enum": [
+					"pull",
+					"push"
+				],
+				"type": "string",
+				"description": "pull: the hourly pull found it; push: Amazon told us"
+			},
+			"orderId": {
+				"type": "string",
+				"description": "Amazon's order id"
+			},
+			"channelId": {
+				"type": "string",
+				"format": "uuid",
+				"description": "The Amazon sales_channel"
+			}
+		}
+	},
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

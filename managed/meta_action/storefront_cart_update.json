@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000020",
+	"name": "storefront_cart_update",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_cart_update.script.sql"
+	},
+	"fact_id": null,
+	"description": "Change the cart's email, addresses or attribution",
+	"max_attempts": 5
+}

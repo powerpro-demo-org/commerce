@@ -1,0 +1,999 @@
+{
+	"id": "5a3f0a8e-0006-4c6e-9a51-000000000105",
+	"name": "Customers",
+	"panels": [
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+			"name": "Summary",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+				"title": "Summary",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000078",
+			"name": "New vs returning orders, by week",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000206",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000078",
+				"title": "New vs returning orders, by week",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+			"name": "Customers by number of orders",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+				"title": "Customers by number of orders",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
+		}
+	],
+	"options": null,
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
+			"name": "Customers: summary",
+			"query": {
+				"query": {
+					"$file": "customers.customers-summary.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "New customers and returning revenue over 30 days against the 30 before; repeat rate over 90 days; customers with 3+ refunds in 90",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"panel": {
+					"hideHeader": true
+				},
+				"stats": [
+					{
+						"id": "new",
+						"title": "New customers, 30 days",
+						"value": "recent[0].customer_orders.new_customers",
+						"previous": "before[0].customer_orders.new_customers",
+						"comparedTo": "vs the 30 days before",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "new-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000202"
+										},
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent"
+									},
+									"children": [
+										{
+											"id": "new-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "new-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "new-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "new-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "new-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "new-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "new-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "repeat",
+						"title": "Repeat rate, 90 days",
+						"value": "stats[0].customer_stats.repeat_rate",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "repeat-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size]"
+									},
+									"children": [
+										{
+											"id": "repeat-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "repeat-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null || thisRow.value === undefined ? '-' : (Number(thisRow.value) * 100).toLocaleString(undefined, { maximumFractionDigits: 1 }) + '%'"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "repeat-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "repeat-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "repeat-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "repeat-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "returning",
+						"title": "Revenue from returning",
+						"value": "recent[0].customer_orders.returning_share",
+						"previous": "before[0].customer_orders.returning_share",
+						"comparedTo": "vs the 30 days before",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "returning-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size]"
+									},
+									"children": [
+										{
+											"id": "returning-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "returning-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null || thisRow.value === undefined ? '-' : (Number(thisRow.value) * 100).toLocaleString(undefined, { maximumFractionDigits: 1 }) + '%'"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "returning-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "returning-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "returning-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "returning-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "high_refund",
+						"title": "High refund customers",
+						"value": "stats[0].customer_stats.high_refund",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "high_refund-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size]\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "high_refund-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "high_refund-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "high_refund-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "high_refund-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "high_refund-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "high_refund-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Stat"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+			"name": "Customers",
+			"query": {
+				"query": {
+					"$file": "customers.customers.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "customer",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
+			"connection": null,
+			"description": "Every customer, newest first; their orders and addresses open from the row",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Email",
+							"visible": true
+						},
+						"dataKey": "email",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000203"
+						},
+						"udt_name": "text"
+					},
+					"phone": {
+						"id": "phone",
+						"type": "data",
+						"props": {
+							"title": "Phone",
+							"visible": true
+						},
+						"dataKey": "phone",
+						"udt_name": "text"
+					},
+					"last_name": {
+						"id": "last_name",
+						"type": "data",
+						"props": {
+							"title": "Last name",
+							"visible": true
+						},
+						"dataKey": "last_name",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Since",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"first_name": {
+						"id": "first_name",
+						"type": "data",
+						"props": {
+							"title": "First name",
+							"visible": true
+						},
+						"dataKey": "first_name",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000204"
+						},
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"email",
+					"first_name",
+					"last_name",
+					"phone",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000203",
+			"name": "Customer's orders",
+			"query": {
+				"query": {
+					"$file": "customers.customer-s-orders.query.graphql"
+				},
+				"variables": {
+					"customer_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+			"connection": null,
+			"description": "Their orders, newest first",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"paid": {
+						"id": "paid",
+						"type": "data",
+						"props": {
+							"title": "Paid",
+							"visible": true
+						},
+						"dataKey": "order_payment.paid",
+						"udt_name": "numeric"
+					},
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Status",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"currency": {
+						"id": "currency",
+						"type": "data",
+						"props": {
+							"title": "Currency",
+							"visible": true
+						},
+						"dataKey": "order_payment.currency_code",
+						"udt_name": "text"
+					},
+					"refunded": {
+						"id": "refunded",
+						"type": "data",
+						"props": {
+							"title": "Refunded",
+							"visible": true
+						},
+						"dataKey": "order_payment.refunded",
+						"udt_name": "numeric"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"udt_name": "int4"
+					},
+					"payment_status": {
+						"id": "payment_status",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"email",
+					"channel",
+					"status",
+					"fulfillment_status",
+					"payment_status",
+					"total",
+					"paid",
+					"refunded",
+					"currency"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"refund": {
+						"id": "refund",
+						"type": "custom",
+						"props": {
+							"title": "Refund",
+							"value": "Refund",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000019",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000204",
+			"name": "Customer's addresses",
+			"query": {
+				"query": {
+					"$file": "customers.customer-s-addresses.query.graphql"
+				},
+				"variables": {
+					"customer_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "customer_address",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+			"connection": null,
+			"description": "Addresses they saved",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"address": {
+						"id": "address",
+						"type": "data",
+						"props": {
+							"title": "Address",
+							"visible": true
+						},
+						"dataKey": "address",
+						"udt_name": "jsonb"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Saved",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"is_default": {
+						"id": "is_default",
+						"type": "data",
+						"props": {
+							"title": "Default",
+							"visible": true
+						},
+						"dataKey": "is_default",
+						"udt_name": "bool"
+					}
+				},
+				"columnOrder": [
+					"address",
+					"is_default",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000206",
+			"name": "New vs returning orders",
+			"query": {
+				"query": {
+					"$file": "customers.new-vs-returning-orders.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Customers' orders per week, first orders and returning ones, the last 8 weeks",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"new_orders": {
+						"measure": "new_orders",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "New",
+							"stackId": "orders"
+						}
+					},
+					"returning_orders": {
+						"measure": "returning_orders",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Returning",
+							"stackId": "orders"
+						}
+					}
+				},
+				"dimension": "week",
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
+			"name": "Customers by number of orders",
+			"query": {
+				"query": {
+					"$file": "customers.customers-by-number-of-orders.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Customers by how many orders they have placed",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"count": {
+						"measure": "count",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Customers"
+						}
+					}
+				},
+				"dimension": "orders_bucket",
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		}
+	],
+	"home_roles": [],
+	"description": "Who buys, who comes back, who costs us",
+	"permissions": [
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000072",
+			"role": "Owner / manager",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000073",
+			"role": "Customer service",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
+		}
+	],
+	"default_layout": {
+		"grid": {
+			"root": {
+				"data": [
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000077"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000077"
+								},
+								"size": 1200,
+								"type": "leaf"
+							}
+						],
+						"size": 200,
+						"type": "branch"
+					},
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000078",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000078"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000078"
+								},
+								"size": 600,
+								"type": "leaf"
+							},
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000079"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000079"
+								},
+								"size": 600,
+								"type": "leaf"
+							}
+						],
+						"size": 600,
+						"type": "branch"
+					}
+				],
+				"type": "branch"
+			},
+			"width": 1200,
+			"height": 800,
+			"orientation": "VERTICAL"
+		},
+		"panels": {}
+	},
+	"form_permissions": [
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		}
+	]
+}

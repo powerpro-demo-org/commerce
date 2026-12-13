@@ -1,0 +1,16 @@
+{
+	"id": "08815575-628d-48b6-8d73-235b68b5829d",
+	"body": "Review the overdue approval in **Refunds & payments**.",
+	"name": "Refund approval overdue",
+	"roles": [
+		"Finance"
+	],
+	"title": "Refund approval overdue",
+	"enabled": true,
+	"fact_id": "aafe7d78-6396-417a-9fba-9187021f35d7",
+	"recipient": null,
+	"description": "Approve refund has waited 2 days",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000103",
+	"default_mode": "on",
+	"readers_only": true
+}

@@ -1,0 +1,87 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000020",
+	"type": "row_action",
+	"table": "customer_address",
+	"title": "Storefront: address",
+	"schema": "commerce",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c0"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c0": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c1",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c2",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c3",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000c4"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Address",
+					"description": "An address in the shopper's book."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c1": {
+				"type": "json-field",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c0",
+				"attributes": {
+					"name": "address",
+					"label": "Address",
+					"required": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c2": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c0",
+				"attributes": {
+					"name": "is_default",
+					"label": "Default address",
+					"required": false,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Yes",
+								"value": true
+							},
+							{
+								"label": "No",
+								"value": false
+							}
+						]
+					}
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c3": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c0",
+				"attributes": {
+					"label": "Save",
+					"variant": "default",
+					"rowWrite": {
+						"table": "commerce.customer_address",
+						"action": "save"
+					},
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000c4": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000c0",
+				"attributes": {
+					"label": "Delete",
+					"variant": "destructive",
+					"rowWrite": {
+						"table": "commerce.customer_address",
+						"action": "delete"
+					},
+					"closeOnSuccess": true
+				}
+			}
+		}
+	},
+	"description": "A shopper's saved address",
+	"param_schema": null
+}

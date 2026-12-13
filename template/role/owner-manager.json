@@ -1,0 +1,13 @@
+{
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000005",
+	"name": "Owner / manager",
+	"forms": [],
+	"actions": [],
+	"portals": [
+		"operations"
+	],
+	"queries": [],
+	"is_public": false,
+	"is_default": false,
+	"description": "Run the business: sales, orders, fulfillment, channels, stock, refunds, customers"
+}

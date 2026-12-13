@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order",
+	"column": "payment_collected_by",
+	"formula": "sales_channel.payment_collected_by"
+}

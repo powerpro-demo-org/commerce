@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000019",
+	"name": "checkout_session_complete",
+	"engine": "sql",
+	"script": {
+		"$file": "checkout_session_complete.script.sql"
+	},
+	"fact_id": null,
+	"description": "Place the order of a payment session's cart with the authorization its provider holds",
+	"max_attempts": 5
+}

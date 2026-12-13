@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000021",
+	"name": "storefront_cart_add_line",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_cart_add_line.script.sql"
+	},
+	"fact_id": null,
+	"description": "Add a product variant to the cart",
+	"max_attempts": 5
+}

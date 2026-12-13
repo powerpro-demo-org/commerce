@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "total",
+	"formula": "subtotal - discount_subtotal + tax_total"
+}

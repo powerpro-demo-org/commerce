@@ -1,0 +1,16 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000007",
+	"body": {
+		"$file": "shopper-parcel-shipped.body.md"
+	},
+	"name": "Shopper: parcel shipped",
+	"roles": [],
+	"title": "Order #{{ event.order.display_id }} shipped - {{ org.name }}",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000005",
+	"recipient": "order.customer",
+	"description": "Tells the shopper a parcel of their order is on its way",
+	"dockview_id": null,
+	"default_mode": "on",
+	"readers_only": false
+}

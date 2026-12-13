@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "digits",
+	"formula": "cart.digits"
+}

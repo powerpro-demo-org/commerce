@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item_tax_line",
+	"column": "amount",
+	"formula": "ROUND((item.raw_subtotal - item.raw_discount) * rate / 100, item.digits)"
+}

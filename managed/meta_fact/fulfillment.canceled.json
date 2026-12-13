@@ -1,0 +1,26 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000b",
+	"kind": "row",
+	"name": "fulfillment.canceled",
+	"table": "fulfillment",
+	"filter": {
+		"status": "canceled"
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [
+		"UPDATE"
+	],
+	"description": "The fulfillment was canceled",
+	"json_schema": null,
+	"table_schema": "commerce",
+	"monitor_check": null,
+	"changed_columns": [
+		"status"
+	]
+}

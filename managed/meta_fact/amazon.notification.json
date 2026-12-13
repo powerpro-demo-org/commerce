@@ -1,0 +1,94 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000015",
+	"kind": "received",
+	"name": "amazon.notification",
+	"table": null,
+	"filter": {
+		"notification": {
+			"NotificationType": "ORDER_CHANGE"
+		}
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": "amazon_sp_api/notifications",
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "Amazon: an order's status changed",
+	"json_schema": {
+		"type": "object",
+		"required": [
+			"notification"
+		],
+		"properties": {
+			"notification": {
+				"type": "object",
+				"required": [
+					"NotificationType",
+					"Payload",
+					"NotificationMetadata"
+				],
+				"properties": {
+					"Payload": {
+						"type": "object",
+						"required": [
+							"OrderChangeNotification"
+						],
+						"properties": {
+							"OrderChangeNotification": {
+								"type": "object",
+								"required": [
+									"AmazonOrderId",
+									"Summary"
+								],
+								"properties": {
+									"Summary": {
+										"type": "object",
+										"required": [
+											"MarketplaceId",
+											"OrderStatus"
+										],
+										"properties": {
+											"OrderStatus": {
+												"type": "string",
+												"description": "Pending, Unshipped, PartiallyShipped, Shipped, Canceled, ..."
+											},
+											"MarketplaceId": {
+												"type": "string"
+											}
+										}
+									},
+									"SellerId": {
+										"type": "string"
+									},
+									"AmazonOrderId": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					},
+					"NotificationType": {
+						"type": "string"
+					},
+					"NotificationMetadata": {
+						"type": "object",
+						"required": [
+							"NotificationId"
+						],
+						"properties": {
+							"NotificationId": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

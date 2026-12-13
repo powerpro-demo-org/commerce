@@ -1,0 +1,7 @@
+{
+	"id": "8b85a0f6-a033-5460-8c4e-b3d36fd0806b",
+	"name": "inventory_levels.yml",
+	"content": {
+		"$file": "inventory_levels.yml.content.yml"
+	}
+}

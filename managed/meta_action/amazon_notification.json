@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000011",
+	"name": "amazon_notification",
+	"engine": "sql",
+	"script": {
+		"$file": "amazon_notification.script.sql"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000015",
+	"description": "Hand a pushed Amazon order to the import",
+	"max_attempts": 5
+}

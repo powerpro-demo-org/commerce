@@ -1,0 +1,32 @@
+{
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000300",
+	"name": "Storefront: site",
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000300",
+			"name": "Storefront: site",
+			"query": {
+				"query": "{ store_site }",
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "site",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "The store's name, theme, navigation and footer (StoreSite)",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"columns": {},
+				"columnOrder": [],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		}
+	]
+}

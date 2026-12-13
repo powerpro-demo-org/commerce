@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000016",
+	"name": "refund_request",
+	"engine": "sql",
+	"script": {
+		"$file": "refund_request.script.sql"
+	},
+	"fact_id": null,
+	"description": "A refund request for staff: amount, status, its refund and last failure",
+	"max_attempts": 5
+}

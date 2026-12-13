@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "digits",
+	"formula": "cart.digits"
+}

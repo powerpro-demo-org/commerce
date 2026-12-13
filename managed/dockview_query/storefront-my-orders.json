@@ -1,0 +1,34 @@
+{
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000305",
+	"name": "Storefront: my orders",
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000305",
+			"name": "Storefront: my orders",
+			"query": {
+				"query": {
+					"$file": "storefront-my-orders.storefront-my-orders.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "The signed-in shopper's orders, newest first ({orders, hasMore})",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"columns": {},
+				"columnOrder": [],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		}
+	]
+}

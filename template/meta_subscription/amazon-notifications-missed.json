@@ -1,0 +1,18 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000004",
+	"body": {
+		"$file": "amazon-notifications-missed.body.md"
+	},
+	"name": "Amazon notifications missed",
+	"roles": [
+		"admin"
+	],
+	"title": "{{ event.channel }}: {{ event.count }} Amazon order(s) missed the push",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000016",
+	"recipient": null,
+	"description": "Amazon orders came by the hourly pull instead of push",
+	"dockview_id": null,
+	"default_mode": "on",
+	"readers_only": false
+}

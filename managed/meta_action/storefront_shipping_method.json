@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000026",
+	"name": "storefront_shipping_method",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_shipping_method.script.sql"
+	},
+	"fact_id": null,
+	"description": "Choose the cart's shipping option",
+	"max_attempts": 5
+}

@@ -1,0 +1,7 @@
+{
+	"id": "1f73ecc9-b99f-5cba-aca6-f3ed3a7e78f8",
+	"name": "payments.yml",
+	"content": {
+		"$file": "payments.yml.content.yml"
+	}
+}

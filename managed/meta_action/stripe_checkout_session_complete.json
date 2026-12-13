@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001d",
+	"name": "stripe_checkout_session_complete",
+	"engine": "js",
+	"script": {
+		"$file": "stripe_checkout_session_complete.script.js"
+	},
+	"fact_id": null,
+	"description": "Place the order a paid Stripe Checkout Session pays for",
+	"max_attempts": 5
+}

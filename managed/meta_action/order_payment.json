@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000012",
+	"name": "order_payment",
+	"engine": "sql",
+	"script": {
+		"$file": "order_payment.script.sql"
+	},
+	"fact_id": null,
+	"description": "An order's payment for staff: authorized, captured, refunded, its status",
+	"max_attempts": 5
+}

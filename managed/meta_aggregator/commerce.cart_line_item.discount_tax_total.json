@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "discount_tax_total",
+	"formula": "original_tax_total - tax_total"
+}

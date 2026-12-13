@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order",
+	"column": "order_managed_by",
+	"formula": "sales_channel.order_managed_by"
+}

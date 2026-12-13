@@ -1,0 +1,99 @@
+{
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000002",
+	"table": "commerce.fulfillment",
+	"column": "status",
+	"states": [
+		{
+			"name": "requested"
+		},
+		{
+			"name": "submitted",
+			"stamp": "submitted_at"
+		},
+		{
+			"name": "shipped",
+			"stamp": "shipped_at"
+		},
+		{
+			"name": "delivered",
+			"stamp": "delivered_at"
+		},
+		{
+			"name": "failed",
+			"stamp": "failed_at"
+		},
+		{
+			"name": "canceled",
+			"stamp": "canceled_at"
+		}
+	],
+	"columns": {},
+	"transitions": [
+		{
+			"to": "requested",
+			"from": null,
+			"conditions": [
+				{
+					"text": {
+						"$file": "commerce.fulfillment.status.0.0.text.sql"
+					},
+					"engine": "sql",
+					"message": "This order's sales channel doesn't ship from that location"
+				}
+			]
+		},
+		{
+			"to": "submitted",
+			"from": "requested",
+			"conditions": [
+				{
+					"text": "order.fulfillment_released_at IS NOT NULL",
+					"engine": "formula",
+					"message": "This order's fulfillments are not released yet"
+				}
+			]
+		},
+		{
+			"to": "failed",
+			"from": "requested",
+			"conditions": [
+				{
+					"text": "TRIM(COALESCE(failure_reason, '')) != ''",
+					"engine": "formula",
+					"message": "Say why it failed (failure_reason)"
+				}
+			]
+		},
+		{
+			"to": "canceled",
+			"from": "requested",
+			"conditions": []
+		},
+		{
+			"to": "shipped",
+			"from": "submitted",
+			"conditions": []
+		},
+		{
+			"to": "failed",
+			"from": "submitted",
+			"conditions": [
+				{
+					"text": "TRIM(COALESCE(failure_reason, '')) != ''",
+					"engine": "formula",
+					"message": "Say why it failed (failure_reason)"
+				}
+			]
+		},
+		{
+			"to": "delivered",
+			"from": "shipped",
+			"conditions": []
+		},
+		{
+			"to": "canceled",
+			"from": "failed",
+			"conditions": []
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000304",
+	"name": "Storefront: me",
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000304",
+			"name": "Storefront: me",
+			"query": {
+				"query": "{ customer_get }",
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "customer",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "The signed-in shopper (StoreCustomer), or null before they sign in",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"columns": {},
+				"columnOrder": [],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		}
+	]
+}

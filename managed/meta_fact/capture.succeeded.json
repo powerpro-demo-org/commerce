@@ -1,0 +1,27 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000c",
+	"kind": "row",
+	"name": "capture.succeeded",
+	"table": "payment_capture",
+	"filter": {
+		"status": "succeeded"
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [
+		"INSERT",
+		"UPDATE"
+	],
+	"description": "A capture succeeded",
+	"json_schema": null,
+	"table_schema": "commerce",
+	"monitor_check": null,
+	"changed_columns": [
+		"status"
+	]
+}

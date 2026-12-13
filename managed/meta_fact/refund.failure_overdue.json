@@ -1,0 +1,22 @@
+{
+	"id": "0d3a9854-ee09-45f0-a90c-1248d82ef73f",
+	"kind": "row",
+	"name": "refund.failure_overdue",
+	"table": "bpmn_user_task_inbox",
+	"filter": {
+		"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001c"
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": "2 days",
+	"schedule": null,
+	"threshold": null,
+	"held_since": "created_at",
+	"operations": [],
+	"description": "Refund failed has waited 2 days",
+	"json_schema": null,
+	"table_schema": "public",
+	"monitor_check": null,
+	"changed_columns": []
+}

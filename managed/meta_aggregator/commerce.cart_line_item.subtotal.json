@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "subtotal",
+	"formula": "CASE WHEN is_tax_inclusive THEN ROUND(raw_original_total, digits) - original_tax_total ELSE ROUND(raw_subtotal, digits) END"
+}

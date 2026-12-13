@@ -1,0 +1,18 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000003",
+	"body": {
+		"$file": "cancellation-requested.body.md"
+	},
+	"name": "Cancellation requested",
+	"roles": [
+		"Customer service"
+	],
+	"title": "Order {{ event.display_id }}: cancellation requested",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+	"recipient": null,
+	"description": "A customer asked to cancel an order",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101",
+	"default_mode": "on",
+	"readers_only": false
+}

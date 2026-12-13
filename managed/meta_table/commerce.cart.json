@@ -1,0 +1,33 @@
+{
+	"lines": [
+		{
+			"via": "cart_id",
+			"table": "commerce.cart_line_item"
+		},
+		{
+			"via": "cart_id",
+			"table": "commerce.cart_promotion"
+		},
+		{
+			"via": "cart_id",
+			"table": "commerce.cart_shipping_method"
+		},
+		{
+			"via": "item_id",
+			"table": "commerce.cart_line_item_adjustment"
+		},
+		{
+			"via": "item_id",
+			"table": "commerce.cart_line_item_tax_line"
+		},
+		{
+			"via": "shipping_method_id",
+			"table": "commerce.cart_shipping_method_adjustment"
+		},
+		{
+			"via": "shipping_method_id",
+			"table": "commerce.cart_shipping_method_tax_line"
+		}
+	],
+	"document": "commerce.cart"
+}

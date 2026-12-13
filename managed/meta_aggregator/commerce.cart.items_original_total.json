@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart",
+	"column": "items_original_total",
+	"formula": "COALESCE(SUM(cart_line_item, original_total), 0)"
+}

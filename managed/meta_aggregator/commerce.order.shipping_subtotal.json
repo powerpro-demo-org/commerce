@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order",
+	"column": "shipping_subtotal",
+	"formula": "COALESCE(SUM(order_shipping_method, subtotal), 0)"
+}

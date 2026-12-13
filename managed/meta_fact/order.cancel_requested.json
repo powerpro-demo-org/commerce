@@ -1,0 +1,24 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+	"kind": "row",
+	"name": "order.cancel_requested",
+	"table": "order",
+	"filter": {},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [
+		"UPDATE"
+	],
+	"description": "The shopper asked to cancel",
+	"json_schema": null,
+	"table_schema": "commerce",
+	"monitor_check": null,
+	"changed_columns": [
+		"cancel_requested_at"
+	]
+}

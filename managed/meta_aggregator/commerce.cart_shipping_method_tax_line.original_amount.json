@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method_tax_line",
+	"column": "original_amount",
+	"formula": "ROUND(shipping_method.raw_subtotal * rate / 100, shipping_method.digits)"
+}

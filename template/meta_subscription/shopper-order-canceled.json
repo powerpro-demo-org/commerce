@@ -1,0 +1,16 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000006",
+	"body": {
+		"$file": "shopper-order-canceled.body.md"
+	},
+	"name": "Shopper: order canceled",
+	"roles": [],
+	"title": "Order #{{ event.display_id }} canceled - {{ org.name }}",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000009",
+	"recipient": "customer",
+	"description": "Tells the shopper their order was canceled",
+	"dockview_id": null,
+	"default_mode": "on",
+	"readers_only": false
+}

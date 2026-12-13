@@ -1,0 +1,16 @@
+{
+	"id": "5a3f0a8e-000d-4c6e-9a51-00000000000a",
+	"name": "Storefront: anyone",
+	"forms": [],
+	"actions": [],
+	"portals": [],
+	"queries": [
+		"5a3f0a8e-0007-4c6e-9a51-000000000300",
+		"5a3f0a8e-0007-4c6e-9a51-000000000301",
+		"5a3f0a8e-0007-4c6e-9a51-000000000302",
+		"5a3f0a8e-0007-4c6e-9a51-000000000303"
+	],
+	"is_public": true,
+	"is_default": false,
+	"description": "Anyone may browse the store"
+}

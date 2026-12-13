@@ -1,0 +1,16 @@
+{
+	"id": "1f3b764a-6448-43b1-aad8-6e6e75cf615d",
+	"body": "Retry the refund or give it up in **Refunds & payments**.",
+	"name": "Refund failure overdue",
+	"roles": [
+		"Finance"
+	],
+	"title": "Refund failure overdue",
+	"enabled": true,
+	"fact_id": "0d3a9854-ee09-45f0-a90c-1248d82ef73f",
+	"recipient": null,
+	"description": "Refund failed has waited 2 days",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000103",
+	"default_mode": "on",
+	"readers_only": true
+}

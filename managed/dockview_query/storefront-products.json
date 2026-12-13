@@ -1,0 +1,34 @@
+{
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000302",
+	"name": "Storefront: products",
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000302",
+			"name": "Storefront: products",
+			"query": {
+				"query": {
+					"$file": "storefront-products.storefront-products.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "product",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "A page of published products priced for a market (StoreProductList)",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"columns": {},
+				"columnOrder": [],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		}
+	]
+}

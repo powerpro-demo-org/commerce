@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000023",
+	"name": "storefront_cart_add_promotion",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_cart_add_promotion.script.sql"
+	},
+	"fact_id": null,
+	"description": "Apply a promotion code to the cart",
+	"max_attempts": 5
+}

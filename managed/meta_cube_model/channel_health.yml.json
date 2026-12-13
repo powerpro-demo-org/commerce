@@ -1,0 +1,7 @@
+{
+	"id": "a7e2eb16-6684-59b0-9185-5892c8da3247",
+	"name": "channel_health.yml",
+	"content": {
+		"$file": "channel_health.yml.content.yml"
+	}
+}

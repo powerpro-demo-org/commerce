@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "original_total",
+	"formula": "subtotal + original_tax_total"
+}

@@ -1,0 +1,62 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001c",
+	"type": "row_action",
+	"table": "bpmn_user_task_inbox",
+	"title": "Resolve refund",
+	"schema": "public",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-000000000061"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-000000000061": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a6",
+					"5a3f0a8e-000b-4c6e-9a51-000000000062"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Resolve the failed refund",
+					"description": "Retry goes back to the refund step. Giving up cancels the request, and no money moves."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000062": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000061",
+				"attributes": {
+					"label": "Submit",
+					"onClick": {
+						"$file": "resolve-refund.submit.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a6": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000061",
+				"attributes": {
+					"name": "decision",
+					"label": "Decision",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Retry",
+								"value": "retry"
+							},
+							{
+								"label": "Give up",
+								"value": "give_up"
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"description": "Refund process: retry a failed refund, or give up",
+	"param_schema": null
+}

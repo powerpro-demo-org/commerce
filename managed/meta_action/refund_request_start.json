@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000014",
+	"name": "refund_request_start",
+	"engine": "sql",
+	"script": {
+		"$file": "refund_request_start.script.sql"
+	},
+	"fact_id": null,
+	"description": "Write the refund of an approved request pending (or find it) and answer what refunding at the provider needs",
+	"max_attempts": 5
+}

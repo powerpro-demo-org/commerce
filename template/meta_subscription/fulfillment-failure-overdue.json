@@ -1,0 +1,16 @@
+{
+	"id": "a3723974-35f2-4c3c-84f5-24126db1d54b",
+	"body": "Retry or reroute the fulfillment in **Fulfillment desk**.",
+	"name": "Fulfillment failure overdue",
+	"roles": [
+		"Fulfillment"
+	],
+	"title": "Fulfillment failure overdue",
+	"enabled": true,
+	"fact_id": "170b6658-505f-4006-aec5-711e8fdb3c3d",
+	"recipient": null,
+	"description": "Fulfillment failed has waited 2 days",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000102",
+	"default_mode": "on",
+	"readers_only": true
+}

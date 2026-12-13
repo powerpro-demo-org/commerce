@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000015",
+	"name": "payment_call_settle",
+	"engine": "sql",
+	"script": {
+		"$file": "payment_call_settle.script.sql"
+	},
+	"fact_id": null,
+	"description": "Write a capture's or refund's answer from the provider: succeeded (its id), or failed (why)",
+	"max_attempts": 5
+}

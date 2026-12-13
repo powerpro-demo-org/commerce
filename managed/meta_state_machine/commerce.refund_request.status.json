@@ -1,0 +1,117 @@
+{
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000003",
+	"table": "commerce.refund_request",
+	"column": "status",
+	"states": [
+		{
+			"name": "requested"
+		},
+		{
+			"name": "approved",
+			"stamp": "decided_at"
+		},
+		{
+			"name": "rejected",
+			"stamp": "decided_at"
+		},
+		{
+			"name": "canceled"
+		}
+	],
+	"columns": {
+		"amount": {
+			"text": "FALSE",
+			"engine": "formula",
+			"message": "A refund request's order and amount never change"
+		},
+		"order_id": {
+			"text": "FALSE",
+			"engine": "formula",
+			"message": "A refund request's order and amount never change"
+		}
+	},
+	"transitions": [
+		{
+			"to": "requested",
+			"from": null,
+			"conditions": [
+				{
+					"text": {
+						"$file": "commerce.refund_request.status.0.0.text.sql"
+					},
+					"engine": "sql",
+					"message": "More than is left to refund"
+				},
+				{
+					"text": {
+						"$file": "commerce.refund_request.status.0.1.text.sql"
+					},
+					"engine": "sql",
+					"message": "amount has more decimals than its currency"
+				}
+			]
+		},
+		{
+			"to": "approved",
+			"from": null,
+			"conditions": [
+				{
+					"text": {
+						"$file": "commerce.refund_request.status.1.0.text.sql"
+					},
+					"engine": "sql",
+					"message": "More than is left to refund"
+				},
+				{
+					"text": {
+						"$file": "commerce.refund_request.status.1.1.text.sql"
+					},
+					"engine": "sql",
+					"message": "amount has more decimals than its currency"
+				}
+			]
+		},
+		{
+			"to": "approved",
+			"from": "requested",
+			"conditions": []
+		},
+		{
+			"to": "rejected",
+			"from": "requested",
+			"conditions": []
+		},
+		{
+			"to": "canceled",
+			"from": "requested",
+			"conditions": [
+				{
+					"text": "COUNT(payment_refund[status == 'succeeded']) == 0",
+					"engine": "formula",
+					"message": "This refund request was already refunded"
+				},
+				{
+					"text": "COUNT(payment_refund[status == 'pending']) == 0",
+					"engine": "formula",
+					"message": "Its refund is with the payment provider; wait for the answer"
+				}
+			]
+		},
+		{
+			"to": "canceled",
+			"from": "approved",
+			"conditions": [
+				{
+					"text": "COUNT(payment_refund[status == 'succeeded']) == 0",
+					"engine": "formula",
+					"message": "This refund request was already refunded"
+				},
+				{
+					"text": "COUNT(payment_refund[status == 'pending']) == 0",
+					"engine": "formula",
+					"message": "Its refund is with the payment provider; wait for the answer"
+				}
+			]
+		}
+	]
+}

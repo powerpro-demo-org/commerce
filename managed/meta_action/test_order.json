@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001a",
+	"name": "test_order",
+	"engine": "sql",
+	"script": {
+		"$file": "test_order.script.sql"
+	},
+	"fact_id": null,
+	"description": "A dry run's test order: placed through the real checkout with the no-charge test provider",
+	"max_attempts": 5
+}

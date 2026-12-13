@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "raw_discount",
+	"formula": "COALESCE(SUM(cart_line_item_adjustment[NOT is_tax_inclusive], amount), 0) + COALESCE(SUM(cart_line_item_adjustment[is_tax_inclusive], amount), 0) / (1 + tax_rate_sum / 100)"
+}

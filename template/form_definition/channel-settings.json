@@ -1,0 +1,128 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001e",
+	"type": "row_action",
+	"table": "sales_channel",
+	"title": "Channel settings",
+	"schema": "commerce",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-0000000000aa"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-0000000000aa": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000ab",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000ac",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000ad",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000ae",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000af",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b0",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b1",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b2"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Channel settings",
+					"description": "Limits are fractions (0.04 = 4%); leave one empty when the channel has none. New orders take the handling days and cut-off; placed ones keep their ship-by."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000ab": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "handling_days",
+					"label": "Handling days (working days to ship)",
+					"required": true,
+					"placeholder": "1"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000ac": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "order_cutoff_time",
+					"label": "Order cut-off (later orders count from the next working day)",
+					"required": false,
+					"placeholder": "14:00"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000ad": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "timezone",
+					"label": "Timezone of the cut-off",
+					"required": false,
+					"placeholder": "America/Los_Angeles"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000ae": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "late_ship_limit",
+					"label": "Late ship limit (at most)",
+					"required": false,
+					"placeholder": "0.04"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000af": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "valid_tracking_min",
+					"label": "Valid tracking (at least)",
+					"required": false,
+					"placeholder": "0.95"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b0": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "seller_cancel_limit",
+					"label": "Seller cancel limit (at most)",
+					"required": false,
+					"placeholder": "0.025"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b1": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"name": "is_active",
+					"label": "Active",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Active: sells, counted on the boards",
+								"value": "true"
+							},
+							{
+								"label": "Paused",
+								"value": "false"
+							}
+						]
+					}
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b2": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000aa",
+				"attributes": {
+					"label": "Save",
+					"onClick": {
+						"$file": "channel-settings.save.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			}
+		}
+	},
+	"description": "Sales channel: handling time, cut-off, its limits, active",
+	"param_schema": null
+}

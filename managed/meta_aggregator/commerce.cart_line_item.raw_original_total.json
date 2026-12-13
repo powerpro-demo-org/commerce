@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "raw_original_total",
+	"formula": "raw_subtotal + raw_subtotal * tax_rate_sum / 100"
+}

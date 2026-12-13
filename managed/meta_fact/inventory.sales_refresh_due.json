@@ -1,0 +1,20 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000e",
+	"kind": "schedule",
+	"name": "inventory.sales_refresh_due",
+	"table": null,
+	"filter": {},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": "20 2 * * *",
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "Nightly: refresh average daily sales",
+	"json_schema": null,
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

@@ -1,0 +1,18 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000002",
+	"body": {
+		"$file": "refund-requested.body.md"
+	},
+	"name": "Refund requested",
+	"roles": [
+		"Finance"
+	],
+	"title": "Refund requested on order {{ event.order.display_id }}",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000008",
+	"recipient": null,
+	"description": "A refund is waiting for approval",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000103",
+	"default_mode": "on",
+	"readers_only": false
+}

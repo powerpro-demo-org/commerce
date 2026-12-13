@@ -1,0 +1,114 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000011",
+	"type": "row_action",
+	"table": "fulfillment",
+	"title": "Update fulfillment",
+	"schema": "commerce",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-000000000021"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-000000000021": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a3",
+					"5a3f0a8e-000b-4c6e-9a51-000000000022",
+					"5a3f0a8e-000b-4c6e-9a51-000000000023",
+					"5a3f0a8e-000b-4c6e-9a51-000000000024",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a4",
+					"5a3f0a8e-000b-4c6e-9a51-000000000025"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Update fulfillment",
+					"description": "Shipped and delivered mail the shopper. Failed goes to the Fulfillment failed task."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000022": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"name": "ship_carrier",
+					"label": "Carrier",
+					"required": false,
+					"hidden_js": "return ![\"shipped\"].includes(context.thisRow?.new_status);",
+					"placeholder": "UPS"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000023": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"name": "ship_tracking_number",
+					"label": "Tracking number",
+					"required": false,
+					"hidden_js": "return ![\"shipped\"].includes(context.thisRow?.new_status);"
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000024": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"name": "ship_tracking_url",
+					"label": "Tracking link",
+					"required": false,
+					"hidden_js": "return ![\"shipped\"].includes(context.thisRow?.new_status);",
+					"placeholder": "https://..."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000025": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"label": "Update",
+					"onClick": {
+						"$file": "update-fulfillment.update.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a3": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"name": "new_status",
+					"label": "Status",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Shipped",
+								"value": "shipped"
+							},
+							{
+								"label": "Delivered",
+								"value": "delivered"
+							},
+							{
+								"label": "Can't ship",
+								"value": "failed"
+							}
+						],
+						"transitionsOf": "status"
+					}
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a4": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000021",
+				"attributes": {
+					"name": "fail_reason",
+					"label": "Why it can't ship",
+					"required": true,
+					"hidden_js": "return ![\"failed\"].includes(context.thisRow?.new_status);",
+					"required_js": "return [\"failed\"].includes(context.thisRow?.new_status);"
+				}
+			}
+		}
+	},
+	"description": "Fulfillment: shipped, delivered, or can't ship",
+	"param_schema": null
+}

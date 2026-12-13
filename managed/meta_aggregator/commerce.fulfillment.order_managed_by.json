@@ -1,0 +1,5 @@
+{
+	"table": "commerce.fulfillment",
+	"column": "order_managed_by",
+	"formula": "order.order_managed_by"
+}

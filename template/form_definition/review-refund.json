@@ -1,0 +1,72 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001a",
+	"type": "row_action",
+	"table": "bpmn_user_task_inbox",
+	"title": "Review refund",
+	"schema": "public",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-00000000005b"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-00000000005b": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a5",
+					"5a3f0a8e-000b-4c6e-9a51-00000000005c",
+					"5a3f0a8e-000b-4c6e-9a51-00000000005d"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Review the refund",
+					"description": "Approving sends the money back to the shopper's card right away, and they are mailed. This can't be undone."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-00000000005c": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-00000000005b",
+				"attributes": {
+					"name": "decision_note",
+					"label": "Note (optional)",
+					"required": false
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-00000000005d": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-00000000005b",
+				"attributes": {
+					"label": "Submit",
+					"onClick": {
+						"$file": "review-refund.submit.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a5": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-00000000005b",
+				"attributes": {
+					"name": "decision",
+					"label": "Decision",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Approve",
+								"value": "approve"
+							},
+							{
+								"label": "Reject",
+								"value": "reject"
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"description": "Refund process: approve or reject this refund request",
+	"param_schema": null
+}

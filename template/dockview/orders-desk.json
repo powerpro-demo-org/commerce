@@ -1,0 +1,4214 @@
+{
+	"id": "5a3f0a8e-0006-4c6e-9a51-000000000101",
+	"name": "Orders desk",
+	"panels": [
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000067",
+			"name": "Summary",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000067",
+				"title": "Summary",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000068",
+			"name": "Open orders by age",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000068",
+				"title": "Open orders by age",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000069",
+			"name": "Orders per hour, today vs last week",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-00000000019f",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000069",
+				"title": "Orders per hour, today vs last week",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		}
+	],
+	"options": null,
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"name": "Orders desk: summary",
+			"query": {
+				"query": {
+					"$file": "orders-desk.orders-desk-summary.query.graphql"
+				},
+				"variables": {
+					"today": "{{ today }}",
+					"twoHoursAgo": "{{ now | addHours(-2) }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "Cancel requests, orders stuck before fulfillment, payments not captured, orders today -- live",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"panel": {
+					"hideHeader": true
+				},
+				"stats": [
+					{
+						"id": "cancel",
+						"title": "Cancel requests",
+						"value": "cancelRequests.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "cancel-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018e"
+										},
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "cancel-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "cancel-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "cancel-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "cancel-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "cancel-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "cancel-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "cancel-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "stuck",
+						"title": "Not released after 2h",
+						"value": "notReleased.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "stuck-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018f"
+										},
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "stuck-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "stuck-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "stuck-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "stuck-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "stuck-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "stuck-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "stuck-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "capture",
+						"title": "Payment not captured",
+						"value": "notCaptured.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "capture-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000190"
+										},
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent"
+									},
+									"children": [
+										{
+											"id": "capture-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "capture-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "capture-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "capture-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "capture-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "capture-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "capture-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "today",
+						"title": "Placed today",
+						"value": "placedToday.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "today-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000191"
+										},
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent"
+									},
+									"children": [
+										{
+											"id": "today-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "today-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "today-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "today-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "today-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "today-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "today-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Stat"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018e",
+			"name": "Cancel requests",
+			"query": {
+				"query": {
+					"$file": "orders-desk.cancel-requests.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"cancel_requested_at": {
+							"is": "NOT_NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"cancel_requested_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"connection": null,
+			"description": "Shoppers who asked to cancel, not decided yet, oldest first",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000187"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"handle": {
+						"id": "handle",
+						"type": "custom",
+						"props": {
+							"title": "Handle",
+							"value": "Handle",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000007",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018f",
+			"name": "Not released after 2h",
+			"query": {
+				"query": {
+					"$file": "orders-desk.not-released-after-2h.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"placed_at": {
+							"lt": "{{ now | addHours(-2) }}"
+						},
+						"order_managed_by": {
+							"eq": "merchant"
+						},
+						"fulfilled_by_channel": {
+							"eq": false
+						},
+						"fulfillment_released_at": {
+							"is": "NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"connection": null,
+			"description": "Placed over 2 hours ago and not handed to fulfillment yet",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000187"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000190",
+			"name": "Payment not captured",
+			"query": {
+				"query": {
+					"$file": "orders-desk.payment-not-captured.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "authorized"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_order_payment",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"connection": null,
+			"description": "Orders whose payment is authorized but not taken yet",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "order.email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "total",
+						"udt_name": "numeric"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"captured": {
+						"id": "captured",
+						"type": "data",
+						"props": {
+							"title": "Captured",
+							"visible": true
+						},
+						"dataKey": "captured",
+						"udt_name": "numeric"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "order.placed_at",
+						"udt_name": "timestamptz"
+					},
+					"authorized": {
+						"id": "authorized",
+						"type": "data",
+						"props": {
+							"title": "Authorized",
+							"visible": true
+						},
+						"dataKey": "authorized",
+						"udt_name": "numeric"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "order.display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000187"
+						},
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"email",
+					"status",
+					"total",
+					"authorized",
+					"captured"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000191",
+			"name": "Placed today",
+			"query": {
+				"query": {
+					"$file": "orders-desk.placed-today.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"neq": "draft"
+						},
+						"placed_at": {
+							"gte": "{{ today }}"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "DescNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"connection": null,
+			"description": "Orders placed today, newest first",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000187"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"name": "Order",
+			"query": {
+				"query": {
+					"$file": "orders-desk.order.query.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.order_id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000192",
+			"connection": null,
+			"description": "One order: its summary and what else is on it (opened from the lists beside it)",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"layout": "stack",
+				"itemConfig": {
+					"layers": [
+						{
+							"id": "order-card",
+							"name": "Order",
+							"type": "div",
+							"props": {
+								"className": "flex flex-col gap-5"
+							},
+							"children": [
+								{
+									"id": "card-main",
+									"name": "Summary",
+									"type": "div",
+									"props": {
+										"className": "flex flex-col gap-4 p-1"
+									},
+									"children": [
+										{
+											"id": "card-head",
+											"name": "Head",
+											"type": "div",
+											"props": {
+												"className": "flex items-center justify-between gap-3"
+											},
+											"children": [
+												{
+													"id": "card-title",
+													"name": "Title",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "\"Order #\" + thisRow.display_id"
+														},
+														"className": "text-lg font-semibold text-foreground"
+													},
+													"children": []
+												},
+												{
+													"id": "card-badge",
+													"name": "Badge",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.fulfillment_status"
+														},
+														"className": "rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "card-fields",
+											"name": "Fields",
+											"type": "div",
+											"props": {
+												"className": "flex flex-col gap-2 text-sm"
+											},
+											"children": [
+												{
+													"id": "f-customer-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-customer-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Customer",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-customer-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.email"
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-channel-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-channel-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Channel",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-channel-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.sales_channel ? thisRow.sales_channel.name : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-placed-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-placed-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Placed",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-placed-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.placed_at ? String(thisRow.placed_at).slice(0,16).replace(\"T\", \" \") : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-total-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-total-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Total",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-total-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.order_payment ? thisRow.order_payment.currency_code.toUpperCase() + \" \" + Number(thisRow.order_payment.total).toFixed(2) : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-payment-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-payment-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Payment",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-payment-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.order_payment ? thisRow.order_payment.status : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-fulfillment-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-fulfillment-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Fulfillment",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-fulfillment-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.fulfillment_status"
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										},
+										{
+											"id": "card-actions",
+											"name": "Actions",
+											"type": "div",
+											"props": {
+												"className": "flex flex-wrap gap-2"
+											},
+											"children": [
+												{
+													"id": "btn-refund",
+													"name": "Request refund",
+													"type": "Button",
+													"props": {
+														"onClick": {
+															"kind": "open-form",
+															"formId": "5a3f0a8e-000a-4c6e-9a51-000000000019",
+															"seedRow": true
+														}
+													},
+													"children": [
+														{
+															"id": "btn-refund-t",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Request refund",
+																"className": ""
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "btn-cancel",
+													"name": "Handle cancel request",
+													"type": "Button",
+													"props": {
+														"onClick": {
+															"kind": "open-form",
+															"formId": "5a3f0a8e-000a-4c6e-9a51-000000000007",
+															"seedRow": true
+														},
+														"variant": "outline",
+														"visible": {
+															"__js": "!!thisRow.cancel_requested_at"
+														}
+													},
+													"children": [
+														{
+															"id": "btn-cancel-t",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Handle cancel request",
+																"className": ""
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"id": "card-tabs",
+									"name": "Also on this order",
+									"type": "Tabs",
+									"props": {
+										"className": "gap-2",
+										"defaultValue": "lines"
+									},
+									"children": [
+										{
+											"id": "card-tabs-list",
+											"name": "Tab labels",
+											"type": "TabsList",
+											"props": {
+												"className": "flex justify-start gap-1 overflow-x-auto"
+											},
+											"children": [
+												{
+													"id": "tab-lines-label",
+													"name": "Lines",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "lines",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-lines-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Lines"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-payments-label",
+													"name": "Payments",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "payments",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-payments-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Payments"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-fulfillments-label",
+													"name": "Fulfillments",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "fulfillments",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-fulfillments-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Fulfillments"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-refunds-label",
+													"name": "Refund requests",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "refunds",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-refunds-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Refund requests"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-process-label",
+													"name": "Order process",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "process",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-process-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Order process"
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										},
+										{
+											"id": "tab-lines",
+											"name": "Lines",
+											"type": "TabsContent",
+											"props": {
+												"value": "lines"
+											},
+											"children": [
+												{
+													"id": "tab-lines-view",
+													"name": "Lines list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018b"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-payments",
+											"name": "Payments",
+											"type": "TabsContent",
+											"props": {
+												"value": "payments"
+											},
+											"children": [
+												{
+													"id": "tab-payments-view",
+													"name": "Payments list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018c"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-fulfillments",
+											"name": "Fulfillments",
+											"type": "TabsContent",
+											"props": {
+												"value": "fulfillments"
+											},
+											"children": [
+												{
+													"id": "tab-fulfillments-view",
+													"name": "Fulfillments list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018a"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-refunds",
+											"name": "Refund requests",
+											"type": "TabsContent",
+											"props": {
+												"value": "refunds"
+											},
+											"children": [
+												{
+													"id": "tab-refunds-view",
+													"name": "Refund requests list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-00000000018d"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-process",
+											"name": "Order process",
+											"type": "TabsContent",
+											"props": {
+												"value": "process"
+											},
+											"children": [
+												{
+													"id": "tab-process-view",
+													"name": "Order process list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000188"
+													},
+													"children": []
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Collection"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000188",
+			"name": "Order process",
+			"query": {
+				"query": {
+					"$file": "orders-desk.order-process.query.graphql"
+				},
+				"variables": {
+					"row_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "bpmn_instance",
+			"schema": "public",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"connection": null,
+			"description": "The processes this row started, with their status",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"id": {
+						"id": "id",
+						"type": "data",
+						"props": {
+							"title": "Instance",
+							"visible": true
+						},
+						"dataKey": "id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000189"
+						},
+						"udt_name": "uuid"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Status",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"process": {
+						"id": "process",
+						"type": "data",
+						"props": {
+							"title": "Process",
+							"visible": true
+						},
+						"dataKey": "bpmn.name",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Started",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"updated_at": {
+						"id": "updated_at",
+						"type": "data",
+						"props": {
+							"title": "Updated",
+							"visible": true
+						},
+						"dataKey": "updated_at",
+						"udt_name": "timestamptz"
+					}
+				},
+				"columnOrder": [
+					"process",
+					"status",
+					"created_at",
+					"updated_at",
+					"id"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"manage": {
+						"id": "manage",
+						"type": "custom",
+						"props": {
+							"title": "Manage",
+							"value": "Manage",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000002",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000189",
+			"name": "Process diagram",
+			"query": {
+				"query": {
+					"$file": "orders-desk.process-diagram.query.graphql"
+				},
+				"variables": {
+					"version_id": "{{ thisRow.bpmn_version_id }}",
+					"instance_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "bpmn_instance",
+			"schema": "public",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000188",
+			"connection": null,
+			"description": "The instance's process diagram with its steps",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Bpmn"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018a",
+			"name": "Fulfillments",
+			"query": {
+				"query": {
+					"$file": "orders-desk.fulfillments.query.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_fulfillment_admin",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"connection": null,
+			"description": "The order's fulfillments",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Status",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Created",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"items_summary": {
+						"id": "items_summary",
+						"type": "data",
+						"props": {
+							"title": "Items",
+							"visible": true
+						},
+						"dataKey": "items_summary",
+						"udt_name": "text"
+					},
+					"location_name": {
+						"id": "location_name",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location_name",
+						"udt_name": "text"
+					},
+					"provider_name": {
+						"id": "provider_name",
+						"type": "data",
+						"props": {
+							"title": "Provider",
+							"visible": true
+						},
+						"dataKey": "provider_name",
+						"udt_name": "text"
+					},
+					"failure_reason": {
+						"id": "failure_reason",
+						"type": "data",
+						"props": {
+							"title": "Why it failed",
+							"visible": true
+						},
+						"dataKey": "failure_reason",
+						"udt_name": "text"
+					},
+					"tracking_number": {
+						"id": "tracking_number",
+						"type": "data",
+						"props": {
+							"title": "Tracking",
+							"visible": true
+						},
+						"dataKey": "tracking_number",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"location_name",
+					"provider_name",
+					"status",
+					"items_summary",
+					"tracking_number",
+					"failure_reason",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"update": {
+						"id": "update",
+						"type": "custom",
+						"props": {
+							"title": "Update",
+							"value": "Update",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000011",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018b",
+			"name": "Lines",
+			"query": {
+				"query": {
+					"$file": "orders-desk.lines.query.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order_line_item",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"connection": null,
+			"description": "What was ordered",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "sku",
+						"udt_name": "text"
+					},
+					"quantity": {
+						"id": "quantity",
+						"type": "data",
+						"props": {
+							"title": "Quantity",
+							"visible": true
+						},
+						"dataKey": "quantity",
+						"udt_name": "int4"
+					},
+					"unit_price": {
+						"id": "unit_price",
+						"type": "data",
+						"props": {
+							"title": "Unit price",
+							"visible": true
+						},
+						"dataKey": "unit_price",
+						"udt_name": "numeric"
+					},
+					"product_title": {
+						"id": "product_title",
+						"type": "data",
+						"props": {
+							"title": "Product",
+							"visible": true
+						},
+						"dataKey": "product_title",
+						"udt_name": "text"
+					},
+					"variant_title": {
+						"id": "variant_title",
+						"type": "data",
+						"props": {
+							"title": "Variant",
+							"visible": true
+						},
+						"dataKey": "variant_title",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"product_title",
+					"variant_title",
+					"sku",
+					"quantity",
+					"unit_price"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018c",
+			"name": "Payments",
+			"query": {
+				"query": {
+					"$file": "orders-desk.payments.query.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order_transaction",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"connection": null,
+			"description": "Money in and out",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"kind": {
+						"id": "kind",
+						"type": "data",
+						"props": {
+							"title": "Kind",
+							"visible": true
+						},
+						"dataKey": "kind",
+						"udt_name": "text"
+					},
+					"note": {
+						"id": "note",
+						"type": "data",
+						"props": {
+							"title": "Note",
+							"visible": true
+						},
+						"dataKey": "note",
+						"udt_name": "text"
+					},
+					"amount": {
+						"id": "amount",
+						"type": "data",
+						"props": {
+							"title": "Amount",
+							"visible": true
+						},
+						"dataKey": "amount",
+						"udt_name": "numeric"
+					},
+					"reason": {
+						"id": "reason",
+						"type": "data",
+						"props": {
+							"title": "Refund reason",
+							"visible": true
+						},
+						"dataKey": "payment_refund.reason",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "When",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					}
+				},
+				"columnOrder": [
+					"kind",
+					"amount",
+					"reason",
+					"note",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000018d",
+			"name": "Refund requests",
+			"query": {
+				"query": {
+					"$file": "orders-desk.refund-requests.query.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "refund_request",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000187",
+			"connection": null,
+			"description": "Refunds asked for on this order",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"amount": {
+						"id": "amount",
+						"type": "data",
+						"props": {
+							"title": "Amount",
+							"visible": true
+						},
+						"dataKey": "amount",
+						"udt_name": "numeric"
+					},
+					"reason": {
+						"id": "reason",
+						"type": "data",
+						"props": {
+							"title": "Reason",
+							"visible": true
+						},
+						"dataKey": "reason",
+						"udt_name": "text"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Request",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"failure": {
+						"id": "failure",
+						"type": "data",
+						"props": {
+							"title": "Why it failed",
+							"visible": true
+						},
+						"dataKey": "refund.failure",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Requested",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"refund_status": {
+						"id": "refund_status",
+						"type": "data",
+						"props": {
+							"title": "Refund",
+							"visible": true
+						},
+						"dataKey": "refund.status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"amount",
+					"reason",
+					"status",
+					"refund_status",
+					"failure",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"name": "Open orders by age",
+			"query": {
+				"query": {
+					"$file": "orders-desk.open-orders-by-age.query.graphql"
+				},
+				"variables": {
+					"dayAgo": "{{ now | addHours(-24) }}",
+					"oneHourAgo": "{{ now | addHours(-1) }}",
+					"twoHoursAgo": "{{ now | addHours(-2) }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "Orders placed and not handed to fulfillment, by how long they have waited -- live",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"series": {
+					"value": {
+						"measure": "value",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Count"
+						}
+					}
+				},
+				"values": [
+					{
+						"id": "lt1h",
+						"title": "< 1h",
+						"value": "lt1h.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-00000000019a"
+					},
+					{
+						"id": "h1to2",
+						"title": "1-2h",
+						"value": "h1to2.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-00000000019b"
+					},
+					{
+						"id": "h2to24",
+						"tone": "warning",
+						"title": "2-24h",
+						"value": "h2to24.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-00000000019c"
+					},
+					{
+						"id": "gt24h",
+						"tone": "critical",
+						"title": "> 24h",
+						"value": "gt24h.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-00000000019d"
+					}
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019a",
+			"name": "Open orders < 1h",
+			"query": {
+				"query": {
+					"$file": "orders-desk.open-orders-1h.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"placed_at": {
+							"gte": "{{ now | addHours(-1) }}"
+						},
+						"order_managed_by": {
+							"eq": "merchant"
+						},
+						"fulfilled_by_channel": {
+							"eq": false
+						},
+						"fulfillment_released_at": {
+							"is": "NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"connection": null,
+			"description": "Not handed to fulfillment, placed < 1h ago",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000193"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019b",
+			"name": "Open orders 1-2h",
+			"query": {
+				"query": {
+					"$file": "orders-desk.open-orders-1-2h.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"placed_at": {
+							"lt": "{{ now | addHours(-1) }}",
+							"gte": "{{ now | addHours(-2) }}"
+						},
+						"order_managed_by": {
+							"eq": "merchant"
+						},
+						"fulfilled_by_channel": {
+							"eq": false
+						},
+						"fulfillment_released_at": {
+							"is": "NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"connection": null,
+			"description": "Not handed to fulfillment, placed 1-2h ago",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000193"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019c",
+			"name": "Open orders 2-24h",
+			"query": {
+				"query": {
+					"$file": "orders-desk.open-orders-2-24h.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"placed_at": {
+							"lt": "{{ now | addHours(-2) }}",
+							"gte": "{{ now | addHours(-24) }}"
+						},
+						"order_managed_by": {
+							"eq": "merchant"
+						},
+						"fulfilled_by_channel": {
+							"eq": false
+						},
+						"fulfillment_released_at": {
+							"is": "NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"connection": null,
+			"description": "Not handed to fulfillment, placed 2-24h ago",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000193"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019d",
+			"name": "Open orders > 24h",
+			"query": {
+				"query": {
+					"$file": "orders-desk.open-orders-24h.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"status": {
+							"eq": "pending"
+						},
+						"placed_at": {
+							"lt": "{{ now | addHours(-24) }}"
+						},
+						"order_managed_by": {
+							"eq": "merchant"
+						},
+						"fulfilled_by_channel": {
+							"eq": false
+						},
+						"fulfillment_released_at": {
+							"is": "NULL"
+						}
+					},
+					"orderBy": [
+						{
+							"placed_at": "AscNullsLast"
+						}
+					]
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"connection": null,
+			"description": "Not handed to fulfillment, placed > 24h ago",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"email": {
+						"id": "email",
+						"type": "data",
+						"props": {
+							"title": "Customer",
+							"visible": true
+						},
+						"dataKey": "email",
+						"udt_name": "text"
+					},
+					"total": {
+						"id": "total",
+						"type": "data",
+						"props": {
+							"title": "Total",
+							"visible": true
+						},
+						"dataKey": "order_payment.total",
+						"udt_name": "numeric"
+					},
+					"channel": {
+						"id": "channel",
+						"type": "data",
+						"props": {
+							"title": "Channel",
+							"visible": true
+						},
+						"dataKey": "sales_channel.name",
+						"udt_name": "text"
+					},
+					"payment": {
+						"id": "payment",
+						"type": "data",
+						"props": {
+							"title": "Payment",
+							"visible": true
+						},
+						"dataKey": "order_payment.status",
+						"udt_name": "text"
+					},
+					"ship_by": {
+						"id": "ship_by",
+						"type": "data",
+						"props": {
+							"title": "Ship by",
+							"visible": true
+						},
+						"dataKey": "ship_by",
+						"udt_name": "timestamptz"
+					},
+					"placed_at": {
+						"id": "placed_at",
+						"type": "data",
+						"props": {
+							"title": "Placed",
+							"visible": true
+						},
+						"dataKey": "placed_at",
+						"udt_name": "timestamptz"
+					},
+					"display_id": {
+						"id": "display_id",
+						"type": "data",
+						"props": {
+							"title": "Order",
+							"visible": true
+						},
+						"dataKey": "display_id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000193"
+						},
+						"udt_name": "int4"
+					},
+					"fulfillment_status": {
+						"id": "fulfillment_status",
+						"type": "data",
+						"props": {
+							"title": "Fulfillment",
+							"visible": true
+						},
+						"dataKey": "fulfillment_status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"display_id",
+					"placed_at",
+					"ship_by",
+					"channel",
+					"email",
+					"fulfillment_status",
+					"total",
+					"payment"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"name": "Order",
+			"query": {
+				"query": {
+					"$file": "orders-desk.order.query-2.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.order_id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-00000000019e",
+			"connection": null,
+			"description": "One order: its summary and what else is on it (opened from the lists beside it)",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"layout": "stack",
+				"itemConfig": {
+					"layers": [
+						{
+							"id": "order-card",
+							"name": "Order",
+							"type": "div",
+							"props": {
+								"className": "flex flex-col gap-5"
+							},
+							"children": [
+								{
+									"id": "card-main",
+									"name": "Summary",
+									"type": "div",
+									"props": {
+										"className": "flex flex-col gap-4 p-1"
+									},
+									"children": [
+										{
+											"id": "card-head",
+											"name": "Head",
+											"type": "div",
+											"props": {
+												"className": "flex items-center justify-between gap-3"
+											},
+											"children": [
+												{
+													"id": "card-title",
+													"name": "Title",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "\"Order #\" + thisRow.display_id"
+														},
+														"className": "text-lg font-semibold text-foreground"
+													},
+													"children": []
+												},
+												{
+													"id": "card-badge",
+													"name": "Badge",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.fulfillment_status"
+														},
+														"className": "rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "card-fields",
+											"name": "Fields",
+											"type": "div",
+											"props": {
+												"className": "flex flex-col gap-2 text-sm"
+											},
+											"children": [
+												{
+													"id": "f-customer-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-customer-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Customer",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-customer-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.email"
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-channel-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-channel-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Channel",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-channel-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.sales_channel ? thisRow.sales_channel.name : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-placed-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-placed-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Placed",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-placed-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.placed_at ? String(thisRow.placed_at).slice(0,16).replace(\"T\", \" \") : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-total-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-total-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Total",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-total-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.order_payment ? thisRow.order_payment.currency_code.toUpperCase() + \" \" + Number(thisRow.order_payment.total).toFixed(2) : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-payment-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-payment-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Payment",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-payment-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.order_payment ? thisRow.order_payment.status : \"\""
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "f-fulfillment-row",
+													"name": "Field",
+													"type": "div",
+													"props": {
+														"className": "flex gap-3"
+													},
+													"children": [
+														{
+															"id": "f-fulfillment-k",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Fulfillment",
+																"className": "w-28 shrink-0 text-muted-foreground"
+															},
+															"children": []
+														},
+														{
+															"id": "f-fulfillment-v",
+															"name": "Value",
+															"type": "span",
+															"props": {
+																"children": {
+																	"__js": "thisRow.fulfillment_status"
+																},
+																"className": "text-foreground"
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										},
+										{
+											"id": "card-actions",
+											"name": "Actions",
+											"type": "div",
+											"props": {
+												"className": "flex flex-wrap gap-2"
+											},
+											"children": [
+												{
+													"id": "btn-refund",
+													"name": "Request refund",
+													"type": "Button",
+													"props": {
+														"onClick": {
+															"kind": "open-form",
+															"formId": "5a3f0a8e-000a-4c6e-9a51-000000000019",
+															"seedRow": true
+														}
+													},
+													"children": [
+														{
+															"id": "btn-refund-t",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Request refund",
+																"className": ""
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "btn-cancel",
+													"name": "Handle cancel request",
+													"type": "Button",
+													"props": {
+														"onClick": {
+															"kind": "open-form",
+															"formId": "5a3f0a8e-000a-4c6e-9a51-000000000007",
+															"seedRow": true
+														},
+														"variant": "outline",
+														"visible": {
+															"__js": "!!thisRow.cancel_requested_at"
+														}
+													},
+													"children": [
+														{
+															"id": "btn-cancel-t",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Handle cancel request",
+																"className": ""
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"id": "card-tabs",
+									"name": "Also on this order",
+									"type": "Tabs",
+									"props": {
+										"className": "gap-2",
+										"defaultValue": "lines"
+									},
+									"children": [
+										{
+											"id": "card-tabs-list",
+											"name": "Tab labels",
+											"type": "TabsList",
+											"props": {
+												"className": "flex justify-start gap-1 overflow-x-auto"
+											},
+											"children": [
+												{
+													"id": "tab-lines-label",
+													"name": "Lines",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "lines",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-lines-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Lines"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-payments-label",
+													"name": "Payments",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "payments",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-payments-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Payments"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-fulfillments-label",
+													"name": "Fulfillments",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "fulfillments",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-fulfillments-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Fulfillments"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-refunds-label",
+													"name": "Refund requests",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "refunds",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-refunds-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Refund requests"
+															},
+															"children": []
+														}
+													]
+												},
+												{
+													"id": "tab-process-label",
+													"name": "Order process",
+													"type": "TabsTrigger",
+													"props": {
+														"value": "process",
+														"className": "flex-none rounded-md px-3 text-sm"
+													},
+													"children": [
+														{
+															"id": "tab-process-label-text",
+															"name": "Label",
+															"type": "span",
+															"props": {
+																"children": "Order process"
+															},
+															"children": []
+														}
+													]
+												}
+											]
+										},
+										{
+											"id": "tab-lines",
+											"name": "Lines",
+											"type": "TabsContent",
+											"props": {
+												"value": "lines"
+											},
+											"children": [
+												{
+													"id": "tab-lines-view",
+													"name": "Lines list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000197"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-payments",
+											"name": "Payments",
+											"type": "TabsContent",
+											"props": {
+												"value": "payments"
+											},
+											"children": [
+												{
+													"id": "tab-payments-view",
+													"name": "Payments list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000198"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-fulfillments",
+											"name": "Fulfillments",
+											"type": "TabsContent",
+											"props": {
+												"value": "fulfillments"
+											},
+											"children": [
+												{
+													"id": "tab-fulfillments-view",
+													"name": "Fulfillments list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000196"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-refunds",
+											"name": "Refund requests",
+											"type": "TabsContent",
+											"props": {
+												"value": "refunds"
+											},
+											"children": [
+												{
+													"id": "tab-refunds-view",
+													"name": "Refund requests list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000199"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "tab-process",
+											"name": "Order process",
+											"type": "TabsContent",
+											"props": {
+												"value": "process"
+											},
+											"children": [
+												{
+													"id": "tab-process-view",
+													"name": "Order process list",
+													"type": "DrilldownView",
+													"props": {
+														"className": "h-96 overflow-hidden rounded-lg border",
+														"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000194"
+													},
+													"children": []
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Collection"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000194",
+			"name": "Order process",
+			"query": {
+				"query": {
+					"$file": "orders-desk.order-process.query-2.graphql"
+				},
+				"variables": {
+					"row_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "bpmn_instance",
+			"schema": "public",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"connection": null,
+			"description": "The processes this row started, with their status",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"id": {
+						"id": "id",
+						"type": "data",
+						"props": {
+							"title": "Instance",
+							"visible": true
+						},
+						"dataKey": "id",
+						"onClick": {
+							"kind": "open-drill-down",
+							"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000195"
+						},
+						"udt_name": "uuid"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Status",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"process": {
+						"id": "process",
+						"type": "data",
+						"props": {
+							"title": "Process",
+							"visible": true
+						},
+						"dataKey": "bpmn.name",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Started",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"updated_at": {
+						"id": "updated_at",
+						"type": "data",
+						"props": {
+							"title": "Updated",
+							"visible": true
+						},
+						"dataKey": "updated_at",
+						"udt_name": "timestamptz"
+					}
+				},
+				"columnOrder": [
+					"process",
+					"status",
+					"created_at",
+					"updated_at",
+					"id"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"manage": {
+						"id": "manage",
+						"type": "custom",
+						"props": {
+							"title": "Manage",
+							"value": "Manage",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000002",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000195",
+			"name": "Process diagram",
+			"query": {
+				"query": {
+					"$file": "orders-desk.process-diagram.query-2.graphql"
+				},
+				"variables": {
+					"version_id": "{{ thisRow.bpmn_version_id }}",
+					"instance_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "bpmn_instance",
+			"schema": "public",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000194",
+			"connection": null,
+			"description": "The instance's process diagram with its steps",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Bpmn"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000196",
+			"name": "Fulfillments",
+			"query": {
+				"query": {
+					"$file": "orders-desk.fulfillments.query-2.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_fulfillment_admin",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"connection": null,
+			"description": "The order's fulfillments",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Status",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Created",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"items_summary": {
+						"id": "items_summary",
+						"type": "data",
+						"props": {
+							"title": "Items",
+							"visible": true
+						},
+						"dataKey": "items_summary",
+						"udt_name": "text"
+					},
+					"location_name": {
+						"id": "location_name",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location_name",
+						"udt_name": "text"
+					},
+					"provider_name": {
+						"id": "provider_name",
+						"type": "data",
+						"props": {
+							"title": "Provider",
+							"visible": true
+						},
+						"dataKey": "provider_name",
+						"udt_name": "text"
+					},
+					"failure_reason": {
+						"id": "failure_reason",
+						"type": "data",
+						"props": {
+							"title": "Why it failed",
+							"visible": true
+						},
+						"dataKey": "failure_reason",
+						"udt_name": "text"
+					},
+					"tracking_number": {
+						"id": "tracking_number",
+						"type": "data",
+						"props": {
+							"title": "Tracking",
+							"visible": true
+						},
+						"dataKey": "tracking_number",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"location_name",
+					"provider_name",
+					"status",
+					"items_summary",
+					"tracking_number",
+					"failure_reason",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"update": {
+						"id": "update",
+						"type": "custom",
+						"props": {
+							"title": "Update",
+							"value": "Update",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-000000000011",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000197",
+			"name": "Lines",
+			"query": {
+				"query": {
+					"$file": "orders-desk.lines.query-2.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order_line_item",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"connection": null,
+			"description": "What was ordered",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "sku",
+						"udt_name": "text"
+					},
+					"quantity": {
+						"id": "quantity",
+						"type": "data",
+						"props": {
+							"title": "Quantity",
+							"visible": true
+						},
+						"dataKey": "quantity",
+						"udt_name": "int4"
+					},
+					"unit_price": {
+						"id": "unit_price",
+						"type": "data",
+						"props": {
+							"title": "Unit price",
+							"visible": true
+						},
+						"dataKey": "unit_price",
+						"udt_name": "numeric"
+					},
+					"product_title": {
+						"id": "product_title",
+						"type": "data",
+						"props": {
+							"title": "Product",
+							"visible": true
+						},
+						"dataKey": "product_title",
+						"udt_name": "text"
+					},
+					"variant_title": {
+						"id": "variant_title",
+						"type": "data",
+						"props": {
+							"title": "Variant",
+							"visible": true
+						},
+						"dataKey": "variant_title",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"product_title",
+					"variant_title",
+					"sku",
+					"quantity",
+					"unit_price"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000198",
+			"name": "Payments",
+			"query": {
+				"query": {
+					"$file": "orders-desk.payments.query-2.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "order_transaction",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"connection": null,
+			"description": "Money in and out",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"kind": {
+						"id": "kind",
+						"type": "data",
+						"props": {
+							"title": "Kind",
+							"visible": true
+						},
+						"dataKey": "kind",
+						"udt_name": "text"
+					},
+					"note": {
+						"id": "note",
+						"type": "data",
+						"props": {
+							"title": "Note",
+							"visible": true
+						},
+						"dataKey": "note",
+						"udt_name": "text"
+					},
+					"amount": {
+						"id": "amount",
+						"type": "data",
+						"props": {
+							"title": "Amount",
+							"visible": true
+						},
+						"dataKey": "amount",
+						"udt_name": "numeric"
+					},
+					"reason": {
+						"id": "reason",
+						"type": "data",
+						"props": {
+							"title": "Refund reason",
+							"visible": true
+						},
+						"dataKey": "payment_refund.reason",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "When",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					}
+				},
+				"columnOrder": [
+					"kind",
+					"amount",
+					"reason",
+					"note",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000199",
+			"name": "Refund requests",
+			"query": {
+				"query": {
+					"$file": "orders-desk.refund-requests.query-2.graphql"
+				},
+				"variables": {
+					"order_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "refund_request",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000193",
+			"connection": null,
+			"description": "Refunds asked for on this order",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"amount": {
+						"id": "amount",
+						"type": "data",
+						"props": {
+							"title": "Amount",
+							"visible": true
+						},
+						"dataKey": "amount",
+						"udt_name": "numeric"
+					},
+					"reason": {
+						"id": "reason",
+						"type": "data",
+						"props": {
+							"title": "Reason",
+							"visible": true
+						},
+						"dataKey": "reason",
+						"udt_name": "text"
+					},
+					"status": {
+						"id": "status",
+						"type": "data",
+						"props": {
+							"title": "Request",
+							"visible": true
+						},
+						"dataKey": "status",
+						"udt_name": "text"
+					},
+					"failure": {
+						"id": "failure",
+						"type": "data",
+						"props": {
+							"title": "Why it failed",
+							"visible": true
+						},
+						"dataKey": "refund.failure",
+						"udt_name": "text"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Requested",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"refund_status": {
+						"id": "refund_status",
+						"type": "data",
+						"props": {
+							"title": "Refund",
+							"visible": true
+						},
+						"dataKey": "refund.status",
+						"udt_name": "text"
+					}
+				},
+				"columnOrder": [
+					"amount",
+					"reason",
+					"status",
+					"refund_status",
+					"failure",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-00000000019f",
+			"name": "Orders per hour",
+			"query": {
+				"query": {
+					"$file": "orders-desk.orders-per-hour.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Orders placed per hour (UTC), today and the same weekday last week",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"placed_today": {
+						"measure": "placed_today",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Today"
+						}
+					},
+					"placed_last_week": {
+						"measure": "placed_last_week",
+						"visible": true,
+						"seriesType": "Line",
+						"seriesProps": {
+							"name": "Same day last week"
+						}
+					}
+				},
+				"dimension": "hour",
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		}
+	],
+	"home_roles": [
+		{
+			"role": "Customer service",
+			"panel_id": "5a3f0a8e-0008-4c6e-9a51-000000000067"
+		}
+	],
+	"description": "Keep every order moving from placed to released for fulfillment",
+	"permissions": [
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000064",
+			"role": "Owner / manager",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000065",
+			"role": "Customer service",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000066",
+			"role": "Channel operator",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+		}
+	],
+	"default_layout": {
+		"grid": {
+			"root": {
+				"data": [
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000067",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000067"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000067"
+								},
+								"size": 1200,
+								"type": "leaf"
+							}
+						],
+						"size": 200,
+						"type": "branch"
+					},
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000068",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000068"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000068"
+								},
+								"size": 600,
+								"type": "leaf"
+							},
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000069",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000069"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000069"
+								},
+								"size": 600,
+								"type": "leaf"
+							}
+						],
+						"size": 600,
+						"type": "branch"
+					}
+				],
+				"type": "branch"
+			},
+			"width": 1200,
+			"height": 800,
+			"orientation": "VERTICAL"
+		},
+		"panels": {}
+	},
+	"form_permissions": [
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000007"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000002"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		},
+		{
+			"role": "Customer service",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000011"
+		}
+	]
+}

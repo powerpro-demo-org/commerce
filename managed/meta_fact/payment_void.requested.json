@@ -1,0 +1,24 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000f",
+	"kind": "row",
+	"name": "payment_void.requested",
+	"table": "payment_void",
+	"filter": {
+		"status": "pending"
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [
+		"INSERT"
+	],
+	"description": "An authorization is to be released at the payment provider",
+	"json_schema": null,
+	"table_schema": "commerce",
+	"monitor_check": null,
+	"changed_columns": []
+}

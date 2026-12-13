@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002a",
+	"name": "storefront_checkout_start",
+	"engine": "js",
+	"script": {
+		"$file": "storefront_checkout_start.script.js"
+	},
+	"fact_id": null,
+	"description": "Place the shopper's order, or send them to pay first",
+	"max_attempts": 5
+}

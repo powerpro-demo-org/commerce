@@ -1,0 +1,5 @@
+{
+	"id": "0a989491-e07f-5595-8ba0-1b14f616c5bf",
+	"name": "amazon-channel",
+	"description": "Set up or check an Amazon sales channel in commerce -- its connection, its marketplace, and Amazon's order push through the org's own AWS account (SQS queue, EventBridge Pipe, API destination). Use when the person wants Amazon orders to arrive, asks why they arrive late or only hourly, or got \"Amazon notifications missed\"."
+}

@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "tax_rate_sum",
+	"formula": "COALESCE(SUM(cart_line_item_tax_line, rate), 0)"
+}

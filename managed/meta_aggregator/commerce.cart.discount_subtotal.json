@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart",
+	"column": "discount_subtotal",
+	"formula": "COALESCE(SUM(cart_line_item, discount_subtotal), 0) + COALESCE(SUM(cart_shipping_method, discount_subtotal), 0)"
+}

@@ -1,0 +1,20 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000011",
+	"kind": "schedule",
+	"name": "amazon.orders_pull_due",
+	"table": null,
+	"filter": {},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": "7 * * * *",
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "Hourly: pull Amazon orders that didn't reach us",
+	"json_schema": null,
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

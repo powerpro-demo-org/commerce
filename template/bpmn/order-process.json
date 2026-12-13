@@ -1,0 +1,925 @@
+{
+	"id": "5a3f0a8e-0001-4c6e-9a51-000000000001",
+	"name": "Order Process",
+	"versions": [
+		{
+			"id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+			"name": "v2",
+			"edges": [
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000700",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000700",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000700",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000701",
+					"name": "marketplace ships it",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000702",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000702",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return context.vars.order.payment_collected_by === \"channel\" && context.vars.order.fulfilled_by_channel === true;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000702",
+					"name": "marketplace",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return context.vars.order.payment_collected_by === \"channel\" && context.vars.order.fulfilled_by_channel !== true;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000703",
+					"name": "we collect",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000705",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000706",
+					"name": "refused",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return !!context.vars.capture?.refused;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000707",
+					"name": "captured",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000708",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000709",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070a",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070b",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070c",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070d",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070f",
+					"name": "released",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000710",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000710",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000710",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000711",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000712",
+					"name": "asked meanwhile",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return !!context.vars.release?.cancelRequested;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a0",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a1",
+					"name": "cancel",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return context.vars.decision === \"cancel\";"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a2",
+					"name": "retry",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a3",
+					"name": "refused",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a3",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a3",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return !!context.vars.canceled?.refused;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a4",
+					"name": "canceled",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000070d",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000070d",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009"
+				}
+			],
+			"nodes": [
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000700",
+					"name": "Order placed",
+					"type": "bpmn:startEvent",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000001",
+					"keep_for": null,
+					"writes_as": "order",
+					"ui_payload": {
+						"type": "StartEventNode",
+						"position": {
+							"x": 40,
+							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"name": "Which channel?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 130,
+							"y": 75
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000702",
+					"name": "Done (marketplace ships it)",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 180,
+							"y": 340
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"name": "Capture payment",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 480,
+							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "order-process.v2.capture-payment.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"name": "Captured?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 620,
+							"y": 75
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"name": "Cancel window",
+					"type": "bpmn:eventBasedGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 740,
+							"y": 75
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+					"name": "Window over",
+					"type": "bpmn:interMediateEvent:timer",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 860,
+							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"timer": {
+							"kind": "timeDuration",
+							"mode": "fixed",
+							"value": "PT1H"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+					"name": "Cancel requested",
+					"type": "bpmn:interMediateEvent:message",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+					"keep_for": "P7D",
+					"writes_as": "cancelRequest",
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 860,
+							"y": 220
+						}
+					},
+					"correlation": "subject_row",
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"name": "Refund in full",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 860,
+							"y": 320
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "order-process.v2.refund-in-full.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"name": "Cancel order",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 860,
+							"y": 440
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "order-process.v2.cancel-order.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070d",
+					"name": "Canceled",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1260,
+							"y": 440
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"name": "Release fulfillments",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 1000,
+							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "order-process.v2.release-fulfillments.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"name": "Cancel asked?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 1120,
+							"y": 75
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"name": "All shipped",
+					"type": "bpmn:interMediateEvent:message",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000003",
+					"keep_for": "P30D",
+					"writes_as": "fulfilled",
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 1240,
+							"y": 80
+						}
+					},
+					"correlation": "subject_row",
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000710",
+					"name": "Done",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1360,
+							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"name": "Capture failed",
+					"type": "bpmn:userTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"size": {
+							"width": 140,
+							"height": 80
+						},
+						"type": "TaskNode",
+						"position": {
+							"x": 600,
+							"y": -60
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001d"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"name": "Retry or cancel?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 500,
+							"y": -55
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"name": "Canceled?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 1000,
+							"y": 435
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a3",
+					"name": "Not canceled",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1030,
+							"y": 560
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				}
+			],
+			"bpmn_id": "5a3f0a8e-0001-4c6e-9a51-000000000001",
+			"scenarios": [
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000100",
+					"name": "storefront order",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact",
+							"setup": {
+								"$file": "order-process.v2.storefront-order.0.setup.js"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000700"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000101",
+					"name": "window passes",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fire"
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000708"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000102",
+					"name": "shopper cancels",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact"
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000709"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000103",
+					"name": "all shipped",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact"
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-00000000070f"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-0000000001a0",
+					"name": "cancel",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "complete",
+							"payload": {
+								"decision": "cancel"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0"
+				}
+			],
+			"permissions": [
+				{
+					"id": "5a3f0a8e-0012-4c6f-9a51-000000000010",
+					"role": "Finance",
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0"
+				}
+			],
+			"start_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000700"
+		}
+	]
+}

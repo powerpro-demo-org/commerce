@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002f",
+	"name": "storefront_address_place",
+	"engine": "js",
+	"script": {
+		"$file": "storefront_address_place.script.js"
+	},
+	"fact_id": null,
+	"description": "The address of a suggestion the shopper picked",
+	"max_attempts": 5
+}

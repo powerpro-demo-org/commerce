@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order",
+	"column": "fulfillment_status",
+	"formula": "CASE WHEN status != 'pending' OR fulfilled_by_channel THEN NULL WHEN fulfillment_released_at IS NULL THEN 'unfulfilled' WHEN COUNT(fulfillment[status == 'requested' OR status == 'submitted' OR status == 'failed']) == 0 THEN 'fulfilled' ELSE 'unfulfilled' END"
+}

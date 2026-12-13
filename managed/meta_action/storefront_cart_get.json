@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001e",
+	"name": "storefront_cart_get",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_cart_get.script.sql"
+	},
+	"fact_id": null,
+	"description": "The shopper's cart (StoreCart), or null before they start one",
+	"max_attempts": 5
+}

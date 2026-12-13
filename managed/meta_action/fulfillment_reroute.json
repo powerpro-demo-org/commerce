@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000018",
+	"name": "fulfillment_reroute",
+	"engine": "sql",
+	"script": {
+		"$file": "fulfillment_reroute.script.sql"
+	},
+	"fact_id": null,
+	"description": "Ship a fulfillment's lines from another location: a new fulfillment there, the old one canceled",
+	"max_attempts": 5
+}

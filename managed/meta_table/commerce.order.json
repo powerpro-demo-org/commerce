@@ -1,0 +1,29 @@
+{
+	"lines": [
+		{
+			"via": "order_id",
+			"table": "commerce.order_line_item"
+		},
+		{
+			"via": "order_id",
+			"table": "commerce.order_shipping_method"
+		},
+		{
+			"via": "item_id",
+			"table": "commerce.order_line_item_adjustment"
+		},
+		{
+			"via": "item_id",
+			"table": "commerce.order_line_item_tax_line"
+		},
+		{
+			"via": "shipping_method_id",
+			"table": "commerce.order_shipping_method_adjustment"
+		},
+		{
+			"via": "shipping_method_id",
+			"table": "commerce.order_shipping_method_tax_line"
+		}
+	],
+	"document": "commerce.order"
+}

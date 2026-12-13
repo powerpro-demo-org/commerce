@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000030",
+	"name": "google_address",
+	"engine": "js",
+	"script": {
+		"$file": "google_address.script.js"
+	},
+	"fact_id": null,
+	"description": "Google's postal address in the storefront's address shape",
+	"max_attempts": 5
+}

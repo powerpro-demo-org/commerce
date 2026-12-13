@@ -1,0 +1,32 @@
+{
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000301",
+	"name": "Storefront: regions",
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000301",
+			"name": "Storefront: regions",
+			"query": {
+				"query": "{ store_regions }",
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "region",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "The markets the store sells in (StoreRegion[])",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"columns": {},
+				"columnOrder": [],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		}
+	]
+}

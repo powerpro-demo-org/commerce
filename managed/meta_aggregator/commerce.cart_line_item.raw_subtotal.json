@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "raw_subtotal",
+	"formula": "CASE WHEN is_tax_inclusive THEN unit_price * quantity / (1 + tax_rate_sum / 100) ELSE unit_price * quantity END"
+}

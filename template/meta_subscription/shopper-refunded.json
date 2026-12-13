@@ -1,0 +1,16 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000008",
+	"body": {
+		"$file": "shopper-refunded.body.md"
+	},
+	"name": "Shopper: refunded",
+	"roles": [],
+	"title": "Your refund from {{ org.name }}",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-00000000000d",
+	"recipient": "payment.order.customer",
+	"description": "Tells the shopper money went back to them",
+	"dockview_id": null,
+	"default_mode": "on",
+	"readers_only": false
+}

@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "raw_original_total",
+	"formula": "raw_subtotal + raw_subtotal * tax_rate_sum / 100"
+}

@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000022",
+	"name": "storefront_cart_update_line",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_cart_update_line.script.sql"
+	},
+	"fact_id": null,
+	"description": "Change a cart line's quantity (0 removes it)",
+	"max_attempts": 5
+}

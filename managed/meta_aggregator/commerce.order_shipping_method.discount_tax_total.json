@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order_shipping_method",
+	"column": "discount_tax_total",
+	"formula": "original_tax_total - tax_total"
+}

@@ -1,0 +1,13 @@
+{
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000002",
+	"name": "Fulfillment",
+	"forms": [],
+	"actions": [],
+	"portals": [
+		"operations"
+	],
+	"queries": [],
+	"is_public": false,
+	"is_default": false,
+	"description": "Ship parcels; reminded about fulfillments that can't ship"
+}

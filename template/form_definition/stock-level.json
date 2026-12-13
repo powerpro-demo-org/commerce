@@ -1,0 +1,69 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+	"type": "row_action",
+	"table": "inventory_level",
+	"title": "Stock level",
+	"schema": "commerce",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b3"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b3": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b4",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b5",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b6",
+					"5a3f0a8e-000b-4c6e-9a51-0000000000b7"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Stock level",
+					"description": "Stocked is what is on the shelf, held stock included. Without a reorder point, the board reorders by days of cover."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b4": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000b3",
+				"attributes": {
+					"name": "stocked_quantity",
+					"label": "Stocked (counted)",
+					"required": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b5": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000b3",
+				"attributes": {
+					"name": "incoming_quantity",
+					"label": "Incoming",
+					"required": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b6": {
+				"type": "textInput",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000b3",
+				"attributes": {
+					"name": "reorder_point",
+					"label": "Reorder point (empty: go by days of cover)",
+					"required": false
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000b7": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-0000000000b3",
+				"attributes": {
+					"label": "Save",
+					"onClick": {
+						"$file": "stock-level.save.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			}
+		}
+	},
+	"description": "Stock level: counted, incoming, reorder point",
+	"param_schema": null
+}

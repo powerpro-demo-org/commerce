@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000017",
+	"name": "fulfillment_submit",
+	"engine": "sql",
+	"script": {
+		"$file": "fulfillment_submit.script.sql"
+	},
+	"fact_id": null,
+	"description": "Hand a released fulfillment to its provider: submitted (manual: on staff's list)",
+	"max_attempts": 5
+}

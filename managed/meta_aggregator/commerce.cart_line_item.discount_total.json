@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_line_item",
+	"column": "discount_total",
+	"formula": "discount_subtotal + discount_tax_total"
+}

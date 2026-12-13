@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002b",
+	"name": "storefront_checkout_return",
+	"engine": "js",
+	"script": {
+		"$file": "storefront_checkout_return.script.js"
+	},
+	"fact_id": null,
+	"description": "Place the order a Stripe Checkout Session paid for, as the shopper comes back",
+	"max_attempts": 5
+}

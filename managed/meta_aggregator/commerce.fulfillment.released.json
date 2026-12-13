@@ -1,0 +1,5 @@
+{
+	"table": "commerce.fulfillment",
+	"column": "released",
+	"formula": "order.fulfillment_released_at IS NOT NULL"
+}

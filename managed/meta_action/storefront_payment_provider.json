@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000027",
+	"name": "storefront_payment_provider",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_payment_provider.script.sql"
+	},
+	"fact_id": null,
+	"description": "Choose how the cart is paid",
+	"max_attempts": 5
+}

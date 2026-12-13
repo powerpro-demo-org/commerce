@@ -1,0 +1,7 @@
+{
+	"id": "644229ad-b3dd-51d5-a221-74ad3ea2796d",
+	"name": "customer_orders.yml",
+	"content": {
+		"$file": "customer_orders.yml.content.yml"
+	}
+}

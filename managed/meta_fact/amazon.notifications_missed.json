@@ -1,0 +1,42 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000016",
+	"kind": "declared",
+	"name": "amazon.notifications_missed",
+	"table": null,
+	"filter": {},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": null,
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "Amazon orders arrived by the hourly pull, not by push",
+	"json_schema": {
+		"type": "object",
+		"required": [
+			"channelId",
+			"channel",
+			"count"
+		],
+		"properties": {
+			"count": {
+				"type": "integer",
+				"description": "How many orders the pull brought in"
+			},
+			"channel": {
+				"type": "string",
+				"description": "Its name"
+			},
+			"channelId": {
+				"type": "string",
+				"format": "uuid",
+				"description": "The Amazon sales_channel"
+			}
+		}
+	},
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order_line_item",
+	"column": "original_tax_total",
+	"formula": "COALESCE(SUM(order_line_item_tax_line, original_amount), 0)"
+}

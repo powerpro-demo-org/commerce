@@ -1,0 +1,18 @@
+{
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000001",
+	"body": {
+		"$file": "parcel-can-t-ship.body.md"
+	},
+	"name": "Parcel can't ship",
+	"roles": [
+		"Fulfillment"
+	],
+	"title": "Can't ship from {{ event.location.name }}",
+	"enabled": true,
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000007",
+	"recipient": null,
+	"description": "A fulfillment failed at its warehouse",
+	"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000102",
+	"default_mode": "on",
+	"readers_only": false
+}

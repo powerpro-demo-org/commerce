@@ -1,0 +1,7 @@
+{
+	"id": "fc7f36a5-219b-5edd-a3ac-64abc66a5c9f",
+	"name": "fulfillments.yml",
+	"content": {
+		"$file": "fulfillments.yml.content.yml"
+	}
+}

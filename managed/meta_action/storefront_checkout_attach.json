@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000029",
+	"name": "storefront_checkout_attach",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_checkout_attach.script.sql"
+	},
+	"fact_id": null,
+	"description": "Keep the provider's checkout page on the cart's payment session",
+	"max_attempts": 5
+}

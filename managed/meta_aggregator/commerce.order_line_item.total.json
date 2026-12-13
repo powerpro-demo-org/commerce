@@ -1,0 +1,5 @@
+{
+	"table": "commerce.order_line_item",
+	"column": "total",
+	"formula": "subtotal - discount_subtotal + tax_total"
+}

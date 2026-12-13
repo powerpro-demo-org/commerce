@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "raw_subtotal",
+	"formula": "CASE WHEN is_tax_inclusive THEN amount / (1 + tax_rate_sum / 100) ELSE amount END"
+}

@@ -1,0 +1,7 @@
+{
+	"id": "c653e151-e175-5e72-bc2f-90bfb8123133",
+	"name": "customers.yml",
+	"content": {
+		"$file": "customers.yml.content.yml"
+	}
+}

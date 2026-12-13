@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "discount_subtotal",
+	"formula": "CASE WHEN is_tax_inclusive THEN ROUND(raw_discount + raw_discount * tax_rate_sum / 100, digits) - (original_tax_total - tax_total) ELSE ROUND(raw_discount, digits) END"
+}

@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000009",
+	"name": "channel_order_import",
+	"engine": "sql",
+	"script": {
+		"$file": "channel_order_import.script.sql"
+	},
+	"fact_id": null,
+	"description": "Record an order a marketplace took: draft, its lines as charged, then pending",
+	"max_attempts": 5
+}

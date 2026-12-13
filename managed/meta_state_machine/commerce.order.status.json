@@ -1,0 +1,126 @@
+{
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000001",
+	"table": "commerce.order",
+	"column": "status",
+	"states": [
+		{
+			"name": "draft"
+		},
+		{
+			"name": "pending",
+			"locksDocument": true
+		},
+		{
+			"name": "canceled",
+			"stamp": "canceled_at",
+			"locksDocument": true
+		}
+	],
+	"columns": {
+		"email": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"cart_id": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"region_id": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"currency_id": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"external_id": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"billing_address": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"sales_channel_id": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"shipping_address": {
+			"text": "old.status == 'draft' OR (old.status == 'pending' AND old.fulfillment_released_at IS NULL)",
+			"engine": "formula",
+			"message": "This order's shipping address can no longer change: it was handed over for shipping"
+		},
+		"cancel_requested_at": {
+			"text": {
+				"$file": "commerce.order.status.text.sql"
+			},
+			"engine": "sql",
+			"message": "This order can no longer be canceled"
+		},
+		"fulfilled_by_channel": {
+			"text": "old.status == 'draft'",
+			"engine": "formula",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"fulfillment_released_at": {
+			"text": "old.fulfillment_released_at IS NULL AND status != 'canceled' AND cancel_requested_at IS NULL",
+			"engine": "formula",
+			"message": "An order is released once, and never once it is canceled or the shopper asked to cancel it"
+		}
+	},
+	"transitions": [
+		{
+			"to": "draft",
+			"from": null,
+			"conditions": []
+		},
+		{
+			"to": "pending",
+			"from": "draft",
+			"conditions": [
+				{
+					"text": "COUNT(order_line_item) > 0",
+					"engine": "formula",
+					"message": "An order needs at least one line"
+				},
+				{
+					"text": {
+						"$file": "commerce.order.status.draft.1.text.sql"
+					},
+					"engine": "sql",
+					"message": "Add a complete shipping address"
+				},
+				{
+					"text": "sales_channel.payment_collected_by == 'channel' OR SUM(payment, amount) == total",
+					"engine": "formula",
+					"message": "The payment doesn't match the order's total"
+				}
+			]
+		},
+		{
+			"to": "canceled",
+			"from": "pending",
+			"conditions": [
+				{
+					"text": {
+						"$file": "commerce.order.status.pending.0.text.sql"
+					},
+					"engine": "sql",
+					"message": "This order's payment was captured; refund it in full before canceling"
+				},
+				{
+					"text": "COUNT(fulfillment[status != 'requested' AND status != 'canceled']) == 0",
+					"engine": "formula",
+					"message": "This order was already handed over for shipping and can no longer be canceled"
+				}
+			]
+		}
+	]
+}

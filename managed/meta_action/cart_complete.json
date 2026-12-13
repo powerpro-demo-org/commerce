@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000008",
+	"name": "cart_complete",
+	"engine": "sql",
+	"script": {
+		"$file": "cart_complete.script.sql"
+	},
+	"fact_id": null,
+	"description": "Place the order of a cart: draft, its lines, the payment, then pending",
+	"max_attempts": 5
+}

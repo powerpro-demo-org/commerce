@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000007",
+	"name": "reserve_on_placed",
+	"engine": "sql",
+	"script": {
+		"$file": "reserve_on_placed.script.sql"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000001",
+	"description": "An order was placed: choose where it ships from and hold its stock",
+	"max_attempts": 5
+}

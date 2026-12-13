@@ -1,0 +1,2635 @@
+{
+	"id": "5a3f0a8e-0006-4c6e-9a51-000000000104",
+	"name": "Catalog & stock",
+	"panels": [
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000071",
+			"name": "Summary",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000071",
+				"title": "Summary",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000072",
+			"name": "Days of cover, items that sell",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000072",
+				"title": "Days of cover, items that sell",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000073",
+			"name": "Top sellers, 30 days (units)",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e9",
+			"ui_config": {
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000073",
+				"title": "Top sellers, 30 days (units)",
+				"params": {},
+				"tabComponent": "MetaPanel",
+				"contentComponent": "MetaPanel"
+			},
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		}
+	],
+	"options": null,
+	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"name": "Catalog & stock: summary",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.catalog-stock-summary.query.graphql"
+				},
+				"variables": {
+					"days": "14"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "Out of stock while selling, to reorder, oversold, with stock incoming -- live, per item and location",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"panel": {
+					"hideHeader": true
+				},
+				"stats": [
+					{
+						"id": "out",
+						"title": "Out of stock, still selling",
+						"value": "outSelling.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "out-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-0000000001dd"
+										},
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "out-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "out-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "out-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "out-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "out-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "out-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "out-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "reorder",
+						"title": "Reorder now",
+						"value": "reorder.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "reorder-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-0000000001de"
+										},
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "reorder-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "reorder-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "reorder-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "reorder-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "reorder-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "reorder-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "reorder-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "oversold",
+						"title": "Oversold",
+						"value": "oversold.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "oversold-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-0000000001df"
+										},
+										"className": {
+											"__js": "\"flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent\" + (thisRow.value > 0 ? \" border-warning/70\" : \"\")"
+										}
+									},
+									"children": [
+										{
+											"id": "oversold-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": {
+													"__js": "\"truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground\" + (thisRow.value > 0 ? \" text-warning\" : \"\")"
+												}
+											},
+											"children": []
+										},
+										{
+											"id": "oversold-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "oversold-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "oversold-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "oversold-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "oversold-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "oversold-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"id": "incoming",
+						"title": "Items with stock incoming",
+						"value": "incoming.totalCount",
+						"itemConfig": {
+							"layers": [
+								{
+									"id": "incoming-card",
+									"name": "Card",
+									"type": "div",
+									"props": {
+										"onClick": {
+											"kind": "open-drill-down",
+											"drilldownId": "5a3f0a8e-0007-4c6e-9a51-0000000001e0"
+										},
+										"className": "flex size-full min-w-0 flex-col justify-center gap-1.5 rounded-xl border bg-card px-5 py-4 text-left [container-type:size] group relative cursor-pointer hover:bg-accent"
+									},
+									"children": [
+										{
+											"id": "incoming-card-title",
+											"name": "Title",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.title"
+												},
+												"className": "truncate text-[clamp(0.625rem,min(9cqh,5cqw),1.125rem)] text-muted-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "incoming-card-number",
+											"name": "Number",
+											"type": "span",
+											"props": {
+												"children": {
+													"__js": "thisRow.value === null ? '-' : thisRow.value.toLocaleString()"
+												},
+												"className": "truncate text-[clamp(1rem,min(34cqh,16cqw),4.5rem)] font-semibold leading-none tabular-nums text-foreground"
+											},
+											"children": []
+										},
+										{
+											"id": "incoming-card-change",
+											"name": "Change",
+											"type": "div",
+											"props": {
+												"visible": {
+													"__js": "thisRow.delta !== undefined && thisRow.delta !== null"
+												},
+												"className": "flex min-w-0 items-baseline gap-1.5 text-[clamp(0.625rem,min(8cqh,4.5cqw),0.875rem)]"
+											},
+											"children": [
+												{
+													"id": "incoming-card-change-value",
+													"name": "Change value",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "[{ '1': '▲', '-1': '▼' }[Math.sign(thisRow.delta)], (thisRow.delta > 0 ? '+' : '') + (thisRow.deltaPct === null ? thisRow.delta.toLocaleString() : (thisRow.deltaPct * 100).toFixed(1) + '%')].filter(Boolean).join(' ')"
+														},
+														"className": {
+															"__js": "'shrink-0 font-semibold tabular-nums ' + { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' }[thisRow.deltaTone]"
+														}
+													},
+													"children": []
+												},
+												{
+													"id": "incoming-card-change-against",
+													"name": "Compared to",
+													"type": "span",
+													"props": {
+														"children": {
+															"__js": "thisRow.comparedTo ?? ''"
+														},
+														"className": "truncate text-muted-foreground"
+													},
+													"children": []
+												}
+											]
+										},
+										{
+											"id": "incoming-card-trend",
+											"name": "Trend",
+											"type": "DataSparkline",
+											"props": {
+												"label": {
+													"__js": "thisRow.title"
+												},
+												"value": {
+													"__js": "thisRow.trend"
+												},
+												"visible": {
+													"__js": "Array.isArray(thisRow.trend) && thisRow.trend.length > 1"
+												},
+												"className": "mt-1 h-[clamp(1rem,22cqh,3rem)]"
+											},
+											"children": []
+										},
+										{
+											"id": "incoming-opens",
+											"name": "Opens",
+											"type": "Icon",
+											"props": {
+												"size": "small",
+												"color": "mutedForeground",
+												"iconName": "ArrowUpRight",
+												"className": "absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100"
+											},
+											"children": []
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Stat"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001dd",
+			"name": "Out of stock, still selling",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.out-of-stock-still-selling.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"avg_daily_sales": {
+							"gt": "0"
+						},
+						"available_quantity": {
+							"lte": 0
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"connection": null,
+			"description": "Sells here, nothing available",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001de",
+			"name": "Reorder now",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.reorder-now.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"or": [
+							{
+								"below_reorder_point": {
+									"eq": true
+								}
+							},
+							{
+								"and": [
+									{
+										"reorder_point": {
+											"is": "NULL"
+										}
+									},
+									{
+										"days_of_cover": {
+											"lt": "14"
+										}
+									}
+								]
+							}
+						]
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"connection": null,
+			"description": "Below its reorder point, or fewer than 14 days of cover when it has none",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001df",
+			"name": "Oversold",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.oversold.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"available_quantity": {
+							"lt": 0
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"connection": null,
+			"description": "More held for orders than is on the shelf",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e0",
+			"name": "Incoming",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.incoming.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"incoming_quantity": {
+							"gt": 0
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+			"connection": null,
+			"description": "Stock on its way (typed in by hand: no purchase orders yet)",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"name": "Days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.days-of-cover.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": null,
+			"connection": null,
+			"description": "Items that sell, by days of cover: (stocked + incoming - held) / units a day over 28 days -- live",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"series": {
+					"value": {
+						"measure": "value",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Count"
+						}
+					}
+				},
+				"values": [
+					{
+						"id": "none",
+						"tone": "critical",
+						"title": "0",
+						"value": "none.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e2"
+					},
+					{
+						"id": "d1to7",
+						"tone": "critical",
+						"title": "1-7",
+						"value": "d1to7.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e3"
+					},
+					{
+						"id": "d8to14",
+						"tone": "warning",
+						"title": "8-14",
+						"value": "d8to14.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e4"
+					},
+					{
+						"id": "d15to30",
+						"title": "15-30",
+						"value": "d15to30.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e5"
+					},
+					{
+						"id": "d31to90",
+						"title": "31-90",
+						"value": "d31to90.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e6"
+					},
+					{
+						"id": "over90",
+						"tone": "warning",
+						"title": "> 90 (slow)",
+						"value": "over90.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e7"
+					}
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e2",
+			"name": "0 days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.0-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"lte": "0"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with 0 days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e3",
+			"name": "1-7 days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.1-7-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"gt": "0",
+							"lte": "7"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with 1-7 days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e4",
+			"name": "8-14 days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.8-14-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"gt": "7",
+							"lte": "14"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with 8-14 days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e5",
+			"name": "15-30 days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.15-30-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"gt": "14",
+							"lte": "30"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with 15-30 days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e6",
+			"name": "31-90 days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.31-90-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"gt": "30",
+							"lte": "90"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with 31-90 days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e7",
+			"name": "> 90 (slow) days of cover",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.90-slow-days-of-cover.query.graphql"
+				},
+				"variables": {
+					"where": {
+						"days_of_cover": {
+							"gt": "90"
+						},
+						"avg_daily_sales": {
+							"gt": "0"
+						}
+					}
+				},
+				"engine_type": "Platform"
+			},
+			"table": "v_inventory_level",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+			"connection": null,
+			"description": "Items that sell with > 90 (slow) days of cover",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"sku": {
+						"id": "sku",
+						"type": "data",
+						"props": {
+							"title": "SKU",
+							"visible": true
+						},
+						"dataKey": "inventory_item.sku",
+						"udt_name": "text"
+					},
+					"title": {
+						"id": "title",
+						"type": "data",
+						"props": {
+							"title": "Item",
+							"visible": true
+						},
+						"dataKey": "inventory_item.title",
+						"udt_name": "text"
+					},
+					"location": {
+						"id": "location",
+						"type": "data",
+						"props": {
+							"title": "Location",
+							"visible": true
+						},
+						"dataKey": "location.name",
+						"udt_name": "text"
+					},
+					"days_of_cover": {
+						"id": "days_of_cover",
+						"type": "data",
+						"props": {
+							"title": "Days of cover",
+							"visible": true
+						},
+						"dataKey": "days_of_cover",
+						"udt_name": "numeric"
+					},
+					"reorder_point": {
+						"id": "reorder_point",
+						"type": "data",
+						"props": {
+							"title": "Reorder point",
+							"visible": true
+						},
+						"dataKey": "reorder_point",
+						"udt_name": "int4"
+					},
+					"avg_daily_sales": {
+						"id": "avg_daily_sales",
+						"type": "data",
+						"props": {
+							"title": "Sold a day",
+							"visible": true
+						},
+						"dataKey": "avg_daily_sales",
+						"udt_name": "numeric"
+					},
+					"stocked_quantity": {
+						"id": "stocked_quantity",
+						"type": "data",
+						"props": {
+							"title": "Stocked",
+							"visible": true
+						},
+						"dataKey": "stocked_quantity",
+						"udt_name": "int4"
+					},
+					"incoming_quantity": {
+						"id": "incoming_quantity",
+						"type": "data",
+						"props": {
+							"title": "Incoming",
+							"visible": true
+						},
+						"dataKey": "incoming_quantity",
+						"udt_name": "int4"
+					},
+					"reserved_quantity": {
+						"id": "reserved_quantity",
+						"type": "data",
+						"props": {
+							"title": "Held",
+							"visible": true
+						},
+						"dataKey": "reserved_quantity",
+						"udt_name": "int4"
+					},
+					"available_quantity": {
+						"id": "available_quantity",
+						"type": "data",
+						"props": {
+							"title": "Available",
+							"visible": true
+						},
+						"dataKey": "available_quantity",
+						"udt_name": "int4"
+					}
+				},
+				"columnOrder": [
+					"sku",
+					"title",
+					"location",
+					"stocked_quantity",
+					"reserved_quantity",
+					"available_quantity",
+					"incoming_quantity",
+					"reorder_point",
+					"avg_daily_sales",
+					"days_of_cover"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {
+					"edit": {
+						"id": "edit",
+						"type": "custom",
+						"props": {
+							"title": "Edit",
+							"value": "Edit",
+							"visible": true,
+							"cellDisplay": {
+								"type": "button",
+								"props": {
+									"variant": "outline"
+								}
+							}
+						},
+						"onClick": {
+							"kind": "open-form",
+							"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+							"seedRow": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e9",
+			"name": "Top sellers",
+			"query": {
+				"query": {
+					"$file": "catalog-stock.top-sellers.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Units sold per item, orders placed in the last 30 days, the top 10",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"quantity": {
+						"measure": "quantity",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Units"
+						}
+					}
+				},
+				"dimension": "item_title",
+				"horizontal": true,
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		}
+	],
+	"home_roles": [
+		{
+			"role": "Channel operator",
+			"panel_id": "5a3f0a8e-0008-4c6e-9a51-000000000071"
+		},
+		{
+			"role": "Purchasing",
+			"panel_id": "5a3f0a8e-0008-4c6e-9a51-000000000071"
+		}
+	],
+	"description": "Keep what sells in stock, reorder in time, stop selling what is gone",
+	"permissions": [
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006b",
+			"role": "Owner / manager",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006c",
+			"role": "Channel operator",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006d",
+			"role": "Fulfillment",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006e",
+			"role": "Purchasing",
+			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000104"
+		}
+	],
+	"default_layout": {
+		"grid": {
+			"root": {
+				"data": [
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000071",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000071"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000071"
+								},
+								"size": 1200,
+								"type": "leaf"
+							}
+						],
+						"size": 200,
+						"type": "branch"
+					},
+					{
+						"data": [
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000072",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000072"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000072"
+								},
+								"size": 600,
+								"type": "leaf"
+							},
+							{
+								"data": {
+									"id": "5a3f0a8e-0008-4c6e-9a51-000000000073",
+									"views": [
+										"5a3f0a8e-0008-4c6e-9a51-000000000073"
+									],
+									"activeView": "5a3f0a8e-0008-4c6e-9a51-000000000073"
+								},
+								"size": 600,
+								"type": "leaf"
+							}
+						],
+						"size": 600,
+						"type": "branch"
+					}
+				],
+				"type": "branch"
+			},
+			"width": 1200,
+			"height": 800,
+			"orientation": "VERTICAL"
+		},
+		"panels": {}
+	},
+	"form_permissions": [
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Owner / manager",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Channel operator",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Fulfillment",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		},
+		{
+			"role": "Purchasing",
+			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001f"
+		}
+	]
+}

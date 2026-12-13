@@ -1,0 +1,61 @@
+{
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000012",
+	"kind": "received",
+	"name": "stripe.checkout_completed",
+	"table": null,
+	"filter": {
+		"type": "checkout.session.completed"
+	},
+	"schema": "commerce",
+	"cooldown": null,
+	"endpoint": "stripe/events",
+	"held_for": null,
+	"schedule": null,
+	"threshold": null,
+	"held_since": null,
+	"operations": [],
+	"description": "Stripe: a Checkout Session was completed",
+	"json_schema": {
+		"type": "object",
+		"required": [
+			"id",
+			"type",
+			"data"
+		],
+		"properties": {
+			"id": {
+				"type": "string",
+				"description": "Stripe event id (evt_...)"
+			},
+			"data": {
+				"type": "object",
+				"required": [
+					"object"
+				],
+				"properties": {
+					"object": {
+						"type": "object",
+						"required": [
+							"id",
+							"object"
+						],
+						"properties": {
+							"id": {
+								"type": "string"
+							},
+							"object": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			},
+			"type": {
+				"type": "string"
+			}
+		}
+	},
+	"table_schema": null,
+	"monitor_check": null,
+	"changed_columns": []
+}

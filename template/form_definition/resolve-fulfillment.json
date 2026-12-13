@@ -1,0 +1,90 @@
+{
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000014",
+	"type": "row_action",
+	"table": "bpmn_user_task_inbox",
+	"title": "Resolve fulfillment",
+	"schema": "public",
+	"uischema": {
+		"root": [
+			"5a3f0a8e-000b-4c6e-9a51-000000000033"
+		],
+		"entities": {
+			"5a3f0a8e-000b-4c6e-9a51-000000000033": {
+				"type": "popup",
+				"children": [
+					"5a3f0a8e-000b-4c6e-9a51-0000000000a7",
+					"5a3f0a8e-000b-4c6e-9a51-000000000034",
+					"5a3f0a8e-000b-4c6e-9a51-000000000035"
+				],
+				"attributes": {
+					"type": "dialog",
+					"title": "Resolve the failed fulfillment",
+					"description": "Retry submits it again. Reroute moves its lines and their stock to another location, which ships them instead."
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000034": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000033",
+				"attributes": {
+					"name": "reroute_location_id",
+					"label": "Ship from",
+					"required": true,
+					"hidden_js": "return ![\"reroute\"].includes(context.thisRow?.decision);",
+					"required_js": "return [\"reroute\"].includes(context.thisRow?.decision);",
+					"selectorOptions": {
+						"labelField": "location_name",
+						"sourceType": "database",
+						"valueField": "location_id",
+						"allowCustom": false,
+						"graphqlConfig": {
+							"query": {
+								"$file": "resolve-fulfillment.ship-from.query.graphql"
+							},
+							"variables": {
+								"fulfillmentId": "{{thisRow.bpmn_instance.row_id}}"
+							},
+							"physical_schema_name": "commerce"
+						},
+						"manualOptions": []
+					}
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-000000000035": {
+				"type": "button",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000033",
+				"attributes": {
+					"label": "Submit",
+					"onClick": {
+						"$file": "resolve-fulfillment.submit.onclick.js"
+					},
+					"variant": "default",
+					"closeOnSuccess": true
+				}
+			},
+			"5a3f0a8e-000b-4c6e-9a51-0000000000a7": {
+				"type": "selectionField",
+				"parentId": "5a3f0a8e-000b-4c6e-9a51-000000000033",
+				"attributes": {
+					"name": "decision",
+					"label": "Decision",
+					"required": true,
+					"selectorOptions": {
+						"sourceType": "manual",
+						"manualOptions": [
+							{
+								"label": "Retry",
+								"value": "retry"
+							},
+							{
+								"label": "Ship from another location",
+								"value": "reroute"
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"description": "Fulfillment process: retry, or ship from another location",
+	"param_schema": null
+}

@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000c",
+	"name": "amazon_order_import",
+	"engine": "js",
+	"script": {
+		"$file": "amazon_order_import.script.js"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000010",
+	"description": "Read an Amazon order and import it",
+	"max_attempts": 5
+}

@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002e",
+	"name": "storefront_address_suggest",
+	"engine": "js",
+	"script": {
+		"$file": "storefront_address_suggest.script.js"
+	},
+	"fact_id": null,
+	"description": "Suggest street addresses as the shopper types",
+	"max_attempts": 5
+}

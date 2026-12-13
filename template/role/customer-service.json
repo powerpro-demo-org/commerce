@@ -1,0 +1,13 @@
+{
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000004",
+	"name": "Customer service",
+	"forms": [],
+	"actions": [],
+	"portals": [
+		"operations"
+	],
+	"queries": [],
+	"is_public": false,
+	"is_default": false,
+	"description": "Answer shoppers: orders, cancel requests, refund requests"
+}

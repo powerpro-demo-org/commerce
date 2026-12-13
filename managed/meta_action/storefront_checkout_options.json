@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000025",
+	"name": "storefront_checkout_options",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_checkout_options.script.sql"
+	},
+	"fact_id": null,
+	"description": "What checkout offers the cart: shipping options and payment providers",
+	"max_attempts": 5
+}

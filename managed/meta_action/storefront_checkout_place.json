@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000028",
+	"name": "storefront_checkout_place",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_checkout_place.script.sql"
+	},
+	"fact_id": null,
+	"description": "Place the order of the shopper's cart, or say what paying needs",
+	"max_attempts": 5
+}

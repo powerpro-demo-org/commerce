@@ -1,0 +1,17 @@
+{
+	"id": "5a3f0a8e-0014-4c6e-9a51-000000000001",
+	"name": "storefront",
+	"description": "The storefront's shoppers",
+	"email_column": "email",
+	"email_layout": {
+		"$file": "storefront.email_layout.html"
+	},
+	"sign_in_body": {
+		"$file": "storefront.sign_in_body.md"
+	},
+	"account_table": "customer",
+	"guest_role_id": "5a3f0a8e-000d-4c6e-9a51-000000000008",
+	"account_role_id": "5a3f0a8e-000d-4c6e-9a51-000000000009",
+	"sign_in_subject": "Your sign-in code for {{ org.name }}",
+	"account_table_schema": "commerce"
+}

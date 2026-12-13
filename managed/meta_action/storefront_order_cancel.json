@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002c",
+	"name": "storefront_order_cancel",
+	"engine": "sql",
+	"script": {
+		"$file": "storefront_order_cancel.script.sql"
+	},
+	"fact_id": null,
+	"description": "Ask to cancel one of the shopper's orders",
+	"max_attempts": 5
+}

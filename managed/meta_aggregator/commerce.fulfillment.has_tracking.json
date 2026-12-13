@@ -1,0 +1,5 @@
+{
+	"table": "commerce.fulfillment",
+	"column": "has_tracking",
+	"formula": "tracking_number IS NOT NULL"
+}

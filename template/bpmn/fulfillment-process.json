@@ -1,0 +1,856 @@
+{
+	"id": "5a3f0a8e-0001-4c6e-9a51-000000000002",
+	"name": "Fulfillment Process",
+	"versions": [
+		{
+			"id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+			"name": "v2",
+			"edges": [
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000600",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000600",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000600",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000601",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000602",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000603",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000607",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000608",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000609",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000060a",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060a",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060a",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000060b",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060b",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060b",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060e",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060f",
+					"name": "reroute",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return context.vars.decision === \"reroute\";"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000610",
+					"name": "retry",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000611",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000612",
+					"name": "refused",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return !!context.vars.reroute?.refused;"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000613",
+					"name": "rerouted",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000612",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000612",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a0",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a1",
+					"name": "we manage it",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {
+						"condition_js": "return context.vars.shipped.order_managed_by === \"merchant\";"
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a2",
+					"name": "the channel manages it",
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a4",
+					"name": null,
+					"source_id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"target_id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"ui_payload": {
+						"type": "BpmnEdge",
+						"source": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+							"magnet": "body"
+						},
+						"target": {
+							"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+							"magnet": "body"
+						}
+					},
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104"
+				}
+			],
+			"nodes": [
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000600",
+					"name": "Fulfillment requested",
+					"type": "bpmn:startEvent",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000004",
+					"keep_for": null,
+					"writes_as": "fulfillment",
+					"ui_payload": {
+						"type": "StartEventNode",
+						"position": {
+							"x": 40,
+							"y": 100
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"name": "Submit",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 160,
+							"y": 100
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "fulfillment-process.v2.submit.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"name": "Wait for the provider",
+					"type": "bpmn:eventBasedGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 320,
+							"y": 95
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+					"name": "Shipped",
+					"type": "bpmn:interMediateEvent:message",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000005",
+					"keep_for": "P30D",
+					"writes_as": "shipped",
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 460,
+							"y": 40
+						}
+					},
+					"correlation": "subject_row",
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+					"name": "Can't ship",
+					"type": "bpmn:interMediateEvent:message",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000007",
+					"keep_for": "P30D",
+					"writes_as": "failure",
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 460,
+							"y": 240
+						}
+					},
+					"correlation": "subject_row",
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"name": "Confirm shipment to the channel",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 700,
+							"y": 110
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "fulfillment-process.v2.confirm-shipment-to-the-channel.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"name": "Wait for delivery",
+					"type": "bpmn:eventBasedGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 900,
+							"y": 35
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+					"name": "Delivered",
+					"type": "bpmn:interMediateEvent:message",
+					"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000006",
+					"keep_for": "P30D",
+					"writes_as": "delivered",
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 1020,
+							"y": 0
+						}
+					},
+					"correlation": "subject_row",
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+					"name": "30 days",
+					"type": "bpmn:interMediateEvent:timer",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "IntermediateEventNode",
+						"position": {
+							"x": 1020,
+							"y": 120
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"timer": {
+							"kind": "timeDuration",
+							"mode": "fixed",
+							"value": "P30D"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060a",
+					"name": "Done",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1140,
+							"y": 0
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060b",
+					"name": "Done (no delivery report)",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1140,
+							"y": 120
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"name": "Fulfillment failed",
+					"type": "bpmn:userTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"size": {
+							"width": 140,
+							"height": 80
+						},
+						"type": "TaskNode",
+						"position": {
+							"x": 580,
+							"y": 220
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000014"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"name": "Retry or reroute?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 780,
+							"y": 235
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"name": "Reroute",
+					"type": "bpmn:scriptTask",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "TaskNode",
+						"position": {
+							"x": 900,
+							"y": 240
+						}
+					},
+					"correlation": null,
+					"engine_payload": {
+						"script": {
+							"body": {
+								"$file": "fulfillment-process.v2.reroute.body.js"
+							},
+							"language": "javascript"
+						}
+					},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"name": "Rerouted?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 1040,
+							"y": 235
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000612",
+					"name": "Done (rerouted)",
+					"type": "bpmn:endEvent",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "EndEventNode",
+						"position": {
+							"x": 1160,
+							"y": 240
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"name": "Who manages the order?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 580,
+							"y": 35
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+					"form_definition_id": null
+				}
+			],
+			"bpmn_id": "5a3f0a8e-0001-4c6e-9a51-000000000002",
+			"scenarios": [
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000104",
+					"name": "storefront order released",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact",
+							"setup": {
+								"$file": "fulfillment-process.v2.storefront-order-released.0.setup.js"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000600"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000105",
+					"name": "ships",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact",
+							"setup": {
+								"$file": "fulfillment-process.v2.ships.0.setup.js"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000603"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000106",
+					"name": "out of stock",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact",
+							"setup": {
+								"$file": "fulfillment-process.v2.out-of-stock.0.setup.js"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000604"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000107",
+					"name": "delivered",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fact",
+							"setup": {
+								"$file": "fulfillment-process.v2.delivered.0.setup.js"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000608"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000108",
+					"name": "no delivery report",
+					"input": null,
+					"enabled": true,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "fire"
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000609"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000109",
+					"name": "retry",
+					"input": null,
+					"enabled": false,
+					"position": 0,
+					"behaviour": [
+						{
+							"kind": "complete",
+							"payload": {
+								"decision": "retry"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c"
+				},
+				{
+					"id": "5a3f0a8e-0005-4c6f-9a51-000000000110",
+					"name": "reroute to East warehouse",
+					"input": null,
+					"enabled": true,
+					"position": 1,
+					"behaviour": [
+						{
+							"kind": "complete",
+							"payload": {
+								"decision": "reroute",
+								"rerouteTo": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee"
+							}
+						}
+					],
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c"
+				}
+			],
+			"permissions": [
+				{
+					"id": "5a3f0a8e-0012-4c6f-9a51-000000000003",
+					"role": "Fulfillment",
+					"bpmn_node_id": "5a3f0a8e-0003-4c6f-9a51-00000000060c"
+				}
+			],
+			"start_node_id": "5a3f0a8e-0003-4c6f-9a51-000000000600"
+		}
+	]
+}

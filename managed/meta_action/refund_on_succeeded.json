@@ -1,0 +1,11 @@
+{
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000006",
+	"name": "refund_on_succeeded",
+	"engine": "sql",
+	"script": {
+		"$file": "refund_on_succeeded.script.sql"
+	},
+	"fact_id": "5a3f0a8e-000f-4c6e-9a51-00000000000d",
+	"description": "A refund succeeded: the ledger gets its -",
+	"max_attempts": 5
+}

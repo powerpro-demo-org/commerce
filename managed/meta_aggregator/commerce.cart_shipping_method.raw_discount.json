@@ -1,0 +1,5 @@
+{
+	"table": "commerce.cart_shipping_method",
+	"column": "raw_discount",
+	"formula": "COALESCE(SUM(cart_shipping_method_adjustment[NOT is_tax_inclusive], amount), 0) + COALESCE(SUM(cart_shipping_method_adjustment[is_tax_inclusive], amount), 0) / (1 + tax_rate_sum / 100)"
+}
