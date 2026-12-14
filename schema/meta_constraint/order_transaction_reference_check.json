@@ -1,0 +1,12 @@
+{
+	"id": "f4523b44-e107-4da2-85e3-b7dead09cf9f",
+	"kind": "check",
+	"name": "order_transaction_reference_check",
+	"columns": [],
+	"table_id": "dc33f376-ea0a-4e03-a8b9-41e48c17e0f6",
+	"expression": {
+		"$file": "order_transaction_reference_check.expression.sql"
+	},
+	"description": null,
+	"physical_id": "order_transaction_reference_check"
+}

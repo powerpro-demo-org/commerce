@@ -1,0 +1,10 @@
+{
+	"id": "b83194fc-29d0-4aa0-8a43-b3f57326a43c",
+	"kind": "check",
+	"name": "currency_decimal_digits_range",
+	"columns": [],
+	"table_id": "aefb891d-5656-4a0a-b1f3-572eca3bc54a",
+	"expression": "((decimal_digits >= 0) AND (decimal_digits <= 4))",
+	"description": null,
+	"physical_id": "currency_decimal_digits_range"
+}

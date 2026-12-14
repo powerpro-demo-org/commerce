@@ -1,0 +1,6 @@
+{
+	"id": "14ad1468-5f8d-446a-a57a-7004d4b9d551",
+	"name": "cart_promotion",
+	"description": "Codes the shopper entered. Automatic promotions are not listed here: they are candidates on every recompute. Kept separately from adjustments so a code that currently discounts nothing (threshold not met yet) stays on the cart.",
+	"physical_id": "cart_promotion"
+}

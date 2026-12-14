@@ -1,0 +1,13 @@
+{
+	"id": "3b6c0fde-9269-41bd-b923-1de88cfe2596",
+	"kind": "unique",
+	"name": "order_sales_channel_external_id_key",
+	"columns": [
+		"sales_channel_id",
+		"external_id"
+	],
+	"table_id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"expression": null,
+	"description": null,
+	"physical_id": "order_sales_channel_external_id_key"
+}

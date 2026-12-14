@@ -1,0 +1,13 @@
+{
+	"id": "918bd5bf-b2f7-4cdb-a47e-48bc7b3eb8ce",
+	"name": "payment_session_status",
+	"values": [
+		"pending",
+		"requires_more",
+		"authorized",
+		"error",
+		"canceled"
+	],
+	"description": null,
+	"physical_id": "payment_session_status"
+}

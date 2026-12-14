@@ -1,0 +1,12 @@
+{
+	"id": "42b50275-4ad6-46ef-bb29-3ef10f11c507",
+	"name": "shipping_option",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "e7253139-96e8-4b6a-a956-99a96bb13178",
+	"target_id": "d82a480a-4b14-4fc6-856b-2cd1f0691f68",
+	"reverse_name": "order_shipping_method",
+	"relationship_type": "one-to-many",
+	"source_column_name": "shipping_option_id",
+	"target_column_name": "id"
+}

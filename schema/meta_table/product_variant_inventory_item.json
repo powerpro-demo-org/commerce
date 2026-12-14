@@ -1,0 +1,6 @@
+{
+	"id": "eafc6af3-ae2e-4bec-ac53-6ddeec650504",
+	"name": "product_variant_inventory_item",
+	"description": "Selling one unit of the variant consumes required_quantity of the item. A variant with manage_inventory = true and no link here is not stocked anywhere: it can't be sold.",
+	"physical_id": "product_variant_inventory_item"
+}

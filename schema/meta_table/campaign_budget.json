@@ -1,0 +1,6 @@
+{
+	"id": "658aff41-606a-4998-826c-7d26b964e26e",
+	"name": "campaign_budget",
+	"description": "One budget per campaign. Per-customer budgets are not modelled yet.",
+	"physical_id": "campaign_budget"
+}

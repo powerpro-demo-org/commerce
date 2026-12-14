@@ -1,0 +1,10 @@
+{
+	"id": "6eec65e9-2949-43f6-aa58-bdfabb90a27c",
+	"kind": "check",
+	"name": "product_handle_format",
+	"columns": [],
+	"table_id": "f99cdd60-1549-418a-af65-7b801c38720f",
+	"expression": "(handle ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)",
+	"description": null,
+	"physical_id": "product_handle_format"
+}

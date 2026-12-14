@@ -1,0 +1,15 @@
+{
+	"id": "358fa0fb-f772-4b26-86bb-36ee9f5a8894",
+	"name": "promotion_rule_operator",
+	"values": [
+		"eq",
+		"ne",
+		"in",
+		"gt",
+		"gte",
+		"lt",
+		"lte"
+	],
+	"description": null,
+	"physical_id": "promotion_rule_operator"
+}

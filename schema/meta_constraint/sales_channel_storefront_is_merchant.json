@@ -1,0 +1,10 @@
+{
+	"id": "4b37cc24-dd17-4755-b6fa-94f69faaf2b9",
+	"kind": "check",
+	"name": "sales_channel_storefront_is_merchant",
+	"columns": [],
+	"table_id": "9761f0b6-eea0-4455-b30d-20a7032f8ede",
+	"expression": "((kind <> 'storefront'::commerce.sales_channel_kind) OR ((payment_collected_by = 'merchant'::commerce.sales_channel_party) AND (order_managed_by = 'merchant'::commerce.sales_channel_party)))",
+	"description": null,
+	"physical_id": "sales_channel_storefront_is_merchant"
+}

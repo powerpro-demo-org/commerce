@@ -1,0 +1,10 @@
+{
+	"id": "6908753a-39e2-473f-b9cd-9cb5b2ad7265",
+	"kind": "check",
+	"name": "order_line_item_quantity_positive",
+	"columns": [],
+	"table_id": "f8a726c8-3ad2-4074-b48d-2bf0ddc9f24c",
+	"expression": "(quantity > 0)",
+	"description": null,
+	"physical_id": "order_line_item_quantity_positive"
+}

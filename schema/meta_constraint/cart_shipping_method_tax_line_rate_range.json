@@ -1,0 +1,10 @@
+{
+	"id": "e119dfe6-9f9d-4034-87fb-d50e599b9c47",
+	"kind": "check",
+	"name": "cart_shipping_method_tax_line_rate_range",
+	"columns": [],
+	"table_id": "30625e05-f0d1-40e6-8a09-fce6d38d48da",
+	"expression": "((rate >= (0)::numeric) AND (rate <= (100)::numeric))",
+	"description": null,
+	"physical_id": "cart_shipping_method_tax_line_rate_range"
+}

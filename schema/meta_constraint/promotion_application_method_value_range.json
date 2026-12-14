@@ -1,0 +1,10 @@
+{
+	"id": "2717c02a-ad1d-484e-8d11-87cf01c6c016",
+	"kind": "check",
+	"name": "promotion_application_method_value_range",
+	"columns": [],
+	"table_id": "5dc9ece6-15fb-4a26-87ea-e19f83759ada",
+	"expression": "((value >= (0)::numeric) AND ((type <> 'percentage'::commerce.promotion_value_type) OR (value <= (100)::numeric)))",
+	"description": null,
+	"physical_id": "promotion_application_method_value_range"
+}

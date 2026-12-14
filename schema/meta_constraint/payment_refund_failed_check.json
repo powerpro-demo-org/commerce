@@ -1,0 +1,10 @@
+{
+	"id": "55d42885-c847-4788-8b09-67848544ff7d",
+	"kind": "check",
+	"name": "payment_refund_failed_check",
+	"columns": [],
+	"table_id": "90f2c691-4acc-412e-88dc-ebfadec9abcd",
+	"expression": "((status = 'failed'::text) = ((failed_at IS NOT NULL) AND (failure IS NOT NULL)))",
+	"description": null,
+	"physical_id": "payment_refund_failed_check"
+}

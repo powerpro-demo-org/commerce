@@ -1,0 +1,6 @@
+{
+	"id": "20464c07-6c63-4fd0-a83a-0112bb91e416",
+	"name": "cart_shipping_method",
+	"description": "One shipping method per cart in v1 (the API replaces it); the table allows more for split shipments later.",
+	"physical_id": "cart_shipping_method"
+}

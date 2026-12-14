@@ -1,0 +1,10 @@
+{
+	"id": "b263009e-17d9-4578-9ea1-0bc7c3cb6f4c",
+	"kind": "check",
+	"name": "product_variant_options_is_object",
+	"columns": [],
+	"table_id": "5120be25-72d9-4655-be70-8491bfef8f5a",
+	"expression": "(jsonb_typeof(options) = 'object'::text)",
+	"description": null,
+	"physical_id": "product_variant_options_is_object"
+}

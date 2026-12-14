@@ -1,0 +1,12 @@
+{
+	"id": "143d7b5b-da46-406b-9635-c8ad34870735",
+	"kind": "unique",
+	"name": "customer_email_key",
+	"columns": [
+		"email"
+	],
+	"table_id": "0fb520be-1315-4acf-ae7b-1f71ffde53d9",
+	"expression": null,
+	"description": null,
+	"physical_id": "customer_email_key"
+}

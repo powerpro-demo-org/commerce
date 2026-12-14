@@ -1,0 +1,10 @@
+{
+	"id": "534e76b4-62b0-4399-8f29-1075d6ea0f9c",
+	"kind": "check",
+	"name": "fulfillment_failure_reason_length",
+	"columns": [],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": "(char_length(failure_reason) <= 500)",
+	"description": "failure_reason is too long (at most 500 characters)",
+	"physical_id": "fulfillment_failure_reason_length"
+}

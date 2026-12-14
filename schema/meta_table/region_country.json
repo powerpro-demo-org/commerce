@@ -1,0 +1,6 @@
+{
+	"id": "69128893-bdba-4ccd-b6ab-13d4bac7747d",
+	"name": "region_country",
+	"description": "A country belongs to at most one live region. Soft-deleting a region must soft-delete its countries in the same transaction (the region delete operation does this), otherwise the country stays claimed.",
+	"physical_id": "region_country"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "8e9c9e70-a3d6-4606-a76f-8ab8ac9ba4fb",
+	"name": "campaign_budget_type",
+	"values": [
+		"usage",
+		"spend"
+	],
+	"description": null,
+	"physical_id": "campaign_budget_type"
+}

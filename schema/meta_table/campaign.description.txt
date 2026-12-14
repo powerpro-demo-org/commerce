@@ -1,0 +1,3 @@
+commerce: promotions -- campaign, campaign_budget, promotion, promotion_application_method, promotion_rule.
+ Shaped for commerce/lib `computePromotionActions` (promotion.ts): one row set here maps 1:1 onto a `PromotionInput`. Standard promotions only (fixed / percentage on order, items or shipping); buy-get is not supported yet -- add it with ALTER TYPE promotion_type ADD VALUE when promotion.ts learns it.
+ Usage counters (promotion.used, campaign_budget.used) are written only when an order is placed, with a conditional UPDATE (... WHERE used < limit) so concurrent checkouts cannot overshoot. Carts never write them.

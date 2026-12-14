@@ -1,0 +1,10 @@
+{
+	"id": "f6f4abc1-4e59-485b-84ec-46d31f9e908e",
+	"kind": "check",
+	"name": "promotion_application_method_fixed_currency",
+	"columns": [],
+	"table_id": "5dc9ece6-15fb-4a26-87ea-e19f83759ada",
+	"expression": "((type <> 'fixed'::commerce.promotion_value_type) OR (currency_id IS NOT NULL))",
+	"description": null,
+	"physical_id": "promotion_application_method_fixed_currency"
+}

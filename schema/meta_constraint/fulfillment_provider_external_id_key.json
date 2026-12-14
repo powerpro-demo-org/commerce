@@ -1,0 +1,13 @@
+{
+	"id": "bdff03ef-3d73-46d7-a69f-7e9d85d113be",
+	"kind": "unique",
+	"name": "fulfillment_provider_external_id_key",
+	"columns": [
+		"provider_id",
+		"external_id"
+	],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": null,
+	"description": null,
+	"physical_id": "fulfillment_provider_external_id_key"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "d674bc32-649b-4896-a4ca-842e0f2c5cf0",
+	"name": "variant",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "0a7eb25b-90e8-40a7-b847-b4cf647a74cb",
+	"target_id": "8a727083-6b40-4511-8e9c-a774905f4f5b",
+	"reverse_name": "price",
+	"relationship_type": "one-to-many",
+	"source_column_name": "variant_id",
+	"target_column_name": "id"
+}

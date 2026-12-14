@@ -1,0 +1,12 @@
+{
+	"id": "6ab8fb3e-19f5-4775-aa29-e4d9f9d59f20",
+	"name": "sales_channel_kind",
+	"values": [
+		"storefront",
+		"amazon",
+		"tiktok_shop",
+		"other"
+	],
+	"description": null,
+	"physical_id": "sales_channel_kind"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "07df9413-2b41-4443-b926-9e1bc1ba9664",
+	"kind": "check",
+	"name": "refund_request_decision_note_length",
+	"columns": [],
+	"table_id": "d47218a7-3cd0-4ffe-8fa1-2b4187aefd68",
+	"expression": "(char_length(decision_note) <= 1000)",
+	"description": "decision_note is too long (at most 1000 characters)",
+	"physical_id": "refund_request_decision_note_length"
+}

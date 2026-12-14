@@ -1,0 +1,10 @@
+{
+	"id": "394962b5-5f95-4787-bb4c-771a0634dd55",
+	"name": "sales_channel_party",
+	"values": [
+		"merchant",
+		"channel"
+	],
+	"description": null,
+	"physical_id": "sales_channel_party"
+}

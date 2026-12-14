@@ -1,0 +1,6 @@
+{
+	"id": "cf09bcc9-5816-400a-8ddd-a7959fbad824",
+	"name": "promotion_rule",
+	"description": "scope = eligibility: matched against cart-level attributes (PromotionInput.rules). scope = target: matched against each line's attributes (method.targetRules). Rules are children of a promotion: no soft delete, removed with it.",
+	"physical_id": "promotion_rule"
+}

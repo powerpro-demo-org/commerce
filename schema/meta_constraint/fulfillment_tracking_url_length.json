@@ -1,0 +1,10 @@
+{
+	"id": "7f0a052b-4bc5-45a2-9f1e-5263f0d7c391",
+	"kind": "check",
+	"name": "fulfillment_tracking_url_length",
+	"columns": [],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": "(char_length(tracking_url) <= 2000)",
+	"description": "tracking_url is too long (at most 2000 characters)",
+	"physical_id": "fulfillment_tracking_url_length"
+}

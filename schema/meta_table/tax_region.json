@@ -1,0 +1,8 @@
+{
+	"id": "bc37a842-e228-4d8b-94b2-05fa4c384f94",
+	"name": "tax_region",
+	"description": {
+		"$file": "tax_region.description.txt"
+	},
+	"physical_id": "tax_region"
+}

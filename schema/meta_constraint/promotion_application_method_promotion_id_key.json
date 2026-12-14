@@ -1,0 +1,12 @@
+{
+	"id": "076d8759-d906-452d-a1ec-9c5d0f1c625b",
+	"kind": "unique",
+	"name": "promotion_application_method_promotion_id_key",
+	"columns": [
+		"promotion_id"
+	],
+	"table_id": "5dc9ece6-15fb-4a26-87ea-e19f83759ada",
+	"expression": null,
+	"description": null,
+	"physical_id": "promotion_application_method_promotion_id_key"
+}

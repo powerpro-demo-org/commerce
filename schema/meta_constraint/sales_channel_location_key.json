@@ -1,0 +1,13 @@
+{
+	"id": "1246d2a8-aeee-4688-8cfa-7039ec1b9fec",
+	"kind": "unique",
+	"name": "sales_channel_location_key",
+	"columns": [
+		"sales_channel_id",
+		"location_id"
+	],
+	"table_id": "6716b78f-9cdc-4a38-b708-5dc25adf87f0",
+	"expression": null,
+	"description": null,
+	"physical_id": "sales_channel_location_key"
+}

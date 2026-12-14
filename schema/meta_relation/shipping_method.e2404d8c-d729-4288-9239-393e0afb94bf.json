@@ -1,0 +1,12 @@
+{
+	"id": "e2404d8c-d729-4288-9239-393e0afb94bf",
+	"name": "shipping_method",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "7352cf38-424c-4bf8-9680-d131dda097d2",
+	"target_id": "aa7976ad-57ab-4377-9139-d3923df31b03",
+	"reverse_name": "order_shipping_method_adjustment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "shipping_method_id",
+	"target_column_name": "id"
+}

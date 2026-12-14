@@ -1,0 +1,8 @@
+{
+	"id": "15aa6119-9f15-46dc-8c9c-a5468012150d",
+	"name": "cart",
+	"description": {
+		"$file": "cart.description.txt"
+	},
+	"physical_id": "cart"
+}

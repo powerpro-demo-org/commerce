@@ -1,0 +1,6 @@
+{
+	"id": "aefb891d-5656-4a0a-b1f3-572eca3bc54a",
+	"name": "currency",
+	"description": "Sole source of truth for currency precision. commerce/lib holds no currency table; callers read decimal_digits from here and pass it in.",
+	"physical_id": "currency"
+}

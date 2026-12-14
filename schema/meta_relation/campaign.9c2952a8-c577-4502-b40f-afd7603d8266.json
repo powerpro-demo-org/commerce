@@ -1,0 +1,12 @@
+{
+	"id": "9c2952a8-c577-4502-b40f-afd7603d8266",
+	"name": "campaign",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "74ba3802-97a9-48ed-b0a6-17f1e0f19cef",
+	"target_id": "5802223c-7fe2-479a-992a-9fc12f8fb780",
+	"reverse_name": "promotion",
+	"relationship_type": "one-to-many",
+	"source_column_name": "campaign_id",
+	"target_column_name": "id"
+}

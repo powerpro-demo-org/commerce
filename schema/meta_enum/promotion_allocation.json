@@ -1,0 +1,11 @@
+{
+	"id": "312cacd9-309e-4c2c-b565-f61fad453d7e",
+	"name": "promotion_allocation",
+	"values": [
+		"each",
+		"across",
+		"once"
+	],
+	"description": null,
+	"physical_id": "promotion_allocation"
+}

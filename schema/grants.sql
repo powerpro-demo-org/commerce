@@ -1,0 +1,13 @@
+GRANT SELECT (id, code) ON TABLE commerce.currency TO cube_reader;
+GRANT SELECT (id, created_at) ON TABLE commerce.customer TO cube_reader;
+GRANT SELECT (id, created_at, deleted_at) ON TABLE commerce.product_variant TO cube_reader;
+GRANT SELECT (id, created_at, order_id, amount, reason, status, decided_at) ON TABLE commerce.refund_request TO cube_reader;
+GRANT SELECT (id, created_at, order_id, status, shipped_at, delivered_at, failed_at, has_tracking) ON TABLE commerce.fulfillment TO cube_reader;
+GRANT SELECT (id, created_at, status, deleted_at) ON TABLE commerce.product TO cube_reader;
+GRANT SELECT (id, display_id, placed_at, day, channel_name, channel_kind, source, currency_code, items, gross, refunded, fees, net) ON TABLE commerce.v_order_sales TO cube_reader;
+GRANT SELECT (id, display_id, status, currency_id, canceled_at, customer_id, cancel_requested_at, cancel_reason, sales_channel_id, placed_at, total, ship_by, fulfillment_released_at, fulfillment_status) ON TABLE commerce."order" TO cube_reader;
+GRANT SELECT (id, kind, name, is_active, late_ship_limit, valid_tracking_min, seller_cancel_limit) ON TABLE commerce.sales_channel TO cube_reader;
+GRANT SELECT (id, order_id, variant_id, product_id, product_title, variant_title, sku, quantity, total) ON TABLE commerce.order_line_item TO cube_reader;
+GRANT SELECT (id, stocked_quantity, reserved_quantity, available_quantity) ON TABLE commerce.v_inventory_level TO cube_reader;
+GRANT SELECT (order_id, total, captured, refunded, status, currency_code) ON TABLE commerce.v_order_payment TO cube_reader;
+GRANT USAGE ON SCHEMA commerce TO cube_reader;

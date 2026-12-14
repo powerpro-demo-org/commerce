@@ -1,0 +1,10 @@
+{
+	"id": "4df93474-f2db-44d4-bb18-eb0a6af67108",
+	"kind": "check",
+	"name": "region_country_country_code_format",
+	"columns": [],
+	"table_id": "69128893-bdba-4ccd-b6ab-13d4bac7747d",
+	"expression": "(country_code ~ '^[a-z]{2}$'::text)",
+	"description": null,
+	"physical_id": "region_country_country_code_format"
+}

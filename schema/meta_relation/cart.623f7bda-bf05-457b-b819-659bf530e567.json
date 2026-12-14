@@ -1,0 +1,12 @@
+{
+	"id": "623f7bda-bf05-457b-b819-659bf530e567",
+	"name": "cart",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "9f4d5001-ae8a-4452-98a6-2abec1c2e184",
+	"target_id": "5e6315e0-e1b5-4c37-a2e1-290ce04a5e65",
+	"reverse_name": "order",
+	"relationship_type": "one-to-many",
+	"source_column_name": "cart_id",
+	"target_column_name": "id"
+}

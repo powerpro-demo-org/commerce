@@ -1,0 +1,10 @@
+{
+	"id": "055247ae-695a-4dbb-a382-7989ae87cad6",
+	"kind": "check",
+	"name": "payment_capture_amount_positive",
+	"columns": [],
+	"table_id": "046206b1-ae73-44c0-82a7-aa7d863d2fde",
+	"expression": "(amount > (0)::numeric)",
+	"description": null,
+	"physical_id": "payment_capture_amount_positive"
+}

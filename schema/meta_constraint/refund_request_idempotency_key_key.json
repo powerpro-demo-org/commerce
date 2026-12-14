@@ -1,0 +1,12 @@
+{
+	"id": "f4afcda9-8253-42ff-8ddd-edd13fa78c48",
+	"kind": "unique",
+	"name": "refund_request_idempotency_key_key",
+	"columns": [
+		"idempotency_key"
+	],
+	"table_id": "d47218a7-3cd0-4ffe-8fa1-2b4187aefd68",
+	"expression": null,
+	"description": null,
+	"physical_id": "refund_request_idempotency_key_key"
+}

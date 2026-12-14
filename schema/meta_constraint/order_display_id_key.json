@@ -1,0 +1,12 @@
+{
+	"id": "5e5a7a14-88ff-4ad7-b263-66c6140640ff",
+	"kind": "unique",
+	"name": "order_display_id_key",
+	"columns": [
+		"display_id"
+	],
+	"table_id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"expression": null,
+	"description": null,
+	"physical_id": "order_display_id_key"
+}

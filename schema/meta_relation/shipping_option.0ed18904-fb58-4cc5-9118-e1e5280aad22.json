@@ -1,0 +1,12 @@
+{
+	"id": "0ed18904-fb58-4cc5-9118-e1e5280aad22",
+	"name": "shipping_option",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "c109b780-8abb-473d-a4a8-e9a0d99be3b0",
+	"target_id": "d82a480a-4b14-4fc6-856b-2cd1f0691f68",
+	"reverse_name": "tax_rate_rule",
+	"relationship_type": "one-to-many",
+	"source_column_name": "shipping_option_id",
+	"target_column_name": "id"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "77b96cc6-f703-4ef0-97ae-1d0564ef2f3b",
+	"name": "realm_session",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "e58adc35-e880-443b-ada1-5d319ff43cdf",
+	"target_id": "bb89f0c6-24aa-4b76-82fd-ad3c43a56940",
+	"reverse_name": "commerce_cart",
+	"relationship_type": "one-to-many",
+	"source_column_name": "realm_session_id",
+	"target_column_name": "id"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "26b426f3-3c54-4c52-b480-f1ed5caa3621",
+	"name": "customer",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "76d73741-3d96-4006-9c76-14382fc57eb9",
+	"target_id": "b817092b-5580-4bc6-87b1-8b76db35624f",
+	"reverse_name": "order",
+	"relationship_type": "one-to-many",
+	"source_column_name": "customer_id",
+	"target_column_name": "id"
+}

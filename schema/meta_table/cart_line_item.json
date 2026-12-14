@@ -1,0 +1,6 @@
+{
+	"id": "77984dce-31f0-4a5f-b1a4-e14213a24c21",
+	"name": "cart_line_item",
+	"description": "Lines are hard-deleted when removed: a cart is a draft, history lives on the order.",
+	"physical_id": "cart_line_item"
+}

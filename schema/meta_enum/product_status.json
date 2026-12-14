@@ -1,0 +1,11 @@
+{
+	"id": "98a201bc-4bfb-4916-b1cd-016f017900fa",
+	"name": "product_status",
+	"values": [
+		"draft",
+		"published",
+		"archived"
+	],
+	"description": null,
+	"physical_id": "product_status"
+}

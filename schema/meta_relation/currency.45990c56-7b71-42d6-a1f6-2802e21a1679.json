@@ -1,0 +1,12 @@
+{
+	"id": "45990c56-7b71-42d6-a1f6-2802e21a1679",
+	"name": "currency",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "f6a27826-4b91-44e1-bf76-c032cde85357",
+	"target_id": "59706d3c-f50d-4728-9738-eb3e56c99c39",
+	"reverse_name": "campaign_budget",
+	"relationship_type": "one-to-many",
+	"source_column_name": "currency_id",
+	"target_column_name": "id"
+}

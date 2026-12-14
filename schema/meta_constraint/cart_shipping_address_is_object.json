@@ -1,0 +1,10 @@
+{
+	"id": "8b51a5fa-a3d7-411c-b759-6d4438900ff0",
+	"kind": "check",
+	"name": "cart_shipping_address_is_object",
+	"columns": [],
+	"table_id": "15aa6119-9f15-46dc-8c9c-a5468012150d",
+	"expression": "((shipping_address IS NULL) OR (jsonb_typeof(shipping_address) = 'object'::text))",
+	"description": null,
+	"physical_id": "cart_shipping_address_is_object"
+}

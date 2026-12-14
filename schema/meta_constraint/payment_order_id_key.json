@@ -1,0 +1,12 @@
+{
+	"id": "b772ba4b-78f9-4e5a-92b1-d2f7ebcab68e",
+	"kind": "unique",
+	"name": "payment_order_id_key",
+	"columns": [
+		"order_id"
+	],
+	"table_id": "60f47ed3-1962-4c30-831e-3ec58fd935d2",
+	"expression": null,
+	"description": null,
+	"physical_id": "payment_order_id_key"
+}

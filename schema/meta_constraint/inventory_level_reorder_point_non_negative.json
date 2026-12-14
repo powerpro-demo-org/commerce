@@ -1,0 +1,10 @@
+{
+	"id": "c83160d7-80e0-41ea-8746-e56cfbddf66b",
+	"kind": "check",
+	"name": "inventory_level_reorder_point_non_negative",
+	"columns": [],
+	"table_id": "61a19286-7504-4172-8258-1863a361c133",
+	"expression": "(reorder_point >= 0)",
+	"description": "reorder point can't be negative",
+	"physical_id": "inventory_level_reorder_point_non_negative"
+}

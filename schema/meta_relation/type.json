@@ -1,0 +1,12 @@
+{
+	"id": "417e7ab4-324c-4259-85b9-8cb24f260919",
+	"name": "type",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "5c3337c9-1cc2-40b5-85e9-9273071a7da0",
+	"target_id": "c04185ac-c8c9-4f30-a4b3-4a162a092091",
+	"reverse_name": "product",
+	"relationship_type": "one-to-many",
+	"source_column_name": "type_id",
+	"target_column_name": "id"
+}

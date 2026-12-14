@@ -1,0 +1,3 @@
+commerce: tax -- tax_region, tax_rate, tax_rate_rule.
+ Read by commerce/lib `resolveTaxLines` (tax.ts), which holds the resolution rules (province > country; product/shipping-option rule > product-type rule > default; combinable rates add the parent region's best rate). The tables only store the inputs; nothing here decides which rate wins.
+ tax_region is independent of commerce.region on purpose: region is a pricing market (one currency), tax_region is a jurisdiction. They usually line up by country but need not (one EU pricing region, 27 tax regions).

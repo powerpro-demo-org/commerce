@@ -1,0 +1,12 @@
+{
+	"id": "84fc55cb-b50c-4044-84d3-fdb53466487e",
+	"name": "order_line_item",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "27031386-2378-4321-a893-cf6efa74e051",
+	"target_id": "4e2dfe2f-e7e3-4f5b-88eb-2498614a0a59",
+	"reverse_name": "reservation",
+	"relationship_type": "one-to-many",
+	"source_column_name": "order_line_item_id",
+	"target_column_name": "id"
+}

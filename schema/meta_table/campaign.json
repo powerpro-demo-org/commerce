@@ -1,0 +1,8 @@
+{
+	"id": "1168b5f0-3550-452f-9105-e8de2426b4cf",
+	"name": "campaign",
+	"description": {
+		"$file": "campaign.description.txt"
+	},
+	"physical_id": "campaign"
+}

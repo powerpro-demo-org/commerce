@@ -1,0 +1,12 @@
+{
+	"id": "8dd1797b-b8cf-40d9-aa8f-78b035220b1b",
+	"name": "region",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "3ab198b8-ece8-42c7-b13c-1d400e7b596e",
+	"target_id": "abb9566d-7cd3-4739-bd43-304b5a49e158",
+	"reverse_name": "sales_channel",
+	"relationship_type": "one-to-many",
+	"source_column_name": "region_id",
+	"target_column_name": "id"
+}

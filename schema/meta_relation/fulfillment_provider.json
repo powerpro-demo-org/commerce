@@ -1,0 +1,12 @@
+{
+	"id": "0b457a52-1c67-48ec-9b57-88034f55001b",
+	"name": "fulfillment_provider",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "eb6e17ea-419d-440d-9c23-e91c06c9cd3d",
+	"target_id": "3692d5ed-7a8e-4892-aec0-7ae1ba8916dd",
+	"reverse_name": "stock_location",
+	"relationship_type": "one-to-many",
+	"source_column_name": "fulfillment_provider_id",
+	"target_column_name": "id"
+}

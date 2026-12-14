@@ -1,0 +1,6 @@
+{
+	"id": "c8e1499f-6fe4-4c76-af79-38cff4e79acd",
+	"name": "shipping_option",
+	"description": "Flat-rate v1: one amount in the region's currency. Calculated rates / providers / shipping profiles come later. Free-shipping thresholds are promotions (target shipping_methods + an order_total eligibility rule), not options.",
+	"physical_id": "shipping_option"
+}

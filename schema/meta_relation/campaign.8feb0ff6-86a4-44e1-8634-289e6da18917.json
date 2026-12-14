@@ -1,0 +1,12 @@
+{
+	"id": "8feb0ff6-86a4-44e1-8634-289e6da18917",
+	"name": "campaign",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "8e1596a6-cd9b-47a1-876a-3d9de38eb947",
+	"target_id": "5802223c-7fe2-479a-992a-9fc12f8fb780",
+	"reverse_name": "campaign_budget",
+	"relationship_type": "one-to-many",
+	"source_column_name": "campaign_id",
+	"target_column_name": "id"
+}

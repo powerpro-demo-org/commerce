@@ -1,0 +1,10 @@
+{
+	"id": "cab40dcc-2a73-40cb-b8c6-a4abd847f5ca",
+	"kind": "check",
+	"name": "cart_attribution_is_object",
+	"columns": [],
+	"table_id": "15aa6119-9f15-46dc-8c9c-a5468012150d",
+	"expression": "((attribution IS NULL) OR (jsonb_typeof(attribution) = 'object'::text))",
+	"description": null,
+	"physical_id": "cart_attribution_is_object"
+}

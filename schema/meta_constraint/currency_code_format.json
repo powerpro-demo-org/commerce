@@ -1,0 +1,10 @@
+{
+	"id": "dec1ee1e-70f6-40ae-8e8e-6985c253e1c4",
+	"kind": "check",
+	"name": "currency_code_format",
+	"columns": [],
+	"table_id": "aefb891d-5656-4a0a-b1f3-572eca3bc54a",
+	"expression": "(code ~ '^[a-z]{3}$'::text)",
+	"description": null,
+	"physical_id": "currency_code_format"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "f508291a-eef0-4ea8-9387-5f3ff05fe614",
+	"kind": "check",
+	"name": "fulfillment_data_is_object",
+	"columns": [],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": "(jsonb_typeof(data) = 'object'::text)",
+	"description": null,
+	"physical_id": "fulfillment_data_is_object"
+}

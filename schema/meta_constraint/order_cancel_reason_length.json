@@ -1,0 +1,10 @@
+{
+	"id": "853b0789-9083-49db-a177-1da6a1ad7edf",
+	"kind": "check",
+	"name": "order_cancel_reason_length",
+	"columns": [],
+	"table_id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"expression": "(char_length(cancel_reason) <= 200)",
+	"description": "cancel_reason is too long (at most 200 characters)",
+	"physical_id": "order_cancel_reason_length"
+}

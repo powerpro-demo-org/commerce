@@ -1,0 +1,10 @@
+{
+	"id": "4cfa8e23-1f4e-4232-b38b-b0135105134e",
+	"kind": "check",
+	"name": "refund_request_decided",
+	"columns": [],
+	"table_id": "d47218a7-3cd0-4ffe-8fa1-2b4187aefd68",
+	"expression": "((status = 'canceled'::commerce.refund_request_status) OR ((status = ANY (ARRAY['approved'::commerce.refund_request_status, 'rejected'::commerce.refund_request_status])) = (decided_at IS NOT NULL)))",
+	"description": null,
+	"physical_id": "refund_request_decided"
+}

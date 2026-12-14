@@ -1,0 +1,10 @@
+{
+	"id": "7c48c564-56a9-43f9-b429-cf822cf29fb9",
+	"name": "order_fulfillment_status",
+	"values": [
+		"unfulfilled",
+		"fulfilled"
+	],
+	"description": null,
+	"physical_id": "order_fulfillment_status"
+}

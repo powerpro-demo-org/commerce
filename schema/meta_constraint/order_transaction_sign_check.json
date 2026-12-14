@@ -1,0 +1,12 @@
+{
+	"id": "b1e651f2-9349-4336-b63d-9b51849462f0",
+	"kind": "check",
+	"name": "order_transaction_sign_check",
+	"columns": [],
+	"table_id": "dc33f376-ea0a-4e03-a8b9-41e48c17e0f6",
+	"expression": {
+		"$file": "order_transaction_sign_check.expression.sql"
+	},
+	"description": null,
+	"physical_id": "order_transaction_sign_check"
+}

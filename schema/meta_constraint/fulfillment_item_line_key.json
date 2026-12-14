@@ -1,0 +1,13 @@
+{
+	"id": "9c700b4e-9ea7-478c-a55a-b0202c207bcb",
+	"kind": "unique",
+	"name": "fulfillment_item_line_key",
+	"columns": [
+		"fulfillment_id",
+		"order_line_item_id"
+	],
+	"table_id": "a88ae4f1-055c-423b-bf68-8e0bc41786b0",
+	"expression": null,
+	"description": null,
+	"physical_id": "fulfillment_item_line_key"
+}

@@ -1,0 +1,6 @@
+{
+	"id": "6eac1422-37d1-4f46-8f67-7efeb7975c1f",
+	"name": "inventory_item",
+	"description": "A stockable thing. Usually one per variant; a bundle variant links several.",
+	"physical_id": "inventory_item"
+}

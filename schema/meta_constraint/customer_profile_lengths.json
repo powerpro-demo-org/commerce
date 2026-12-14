@@ -1,0 +1,10 @@
+{
+	"id": "de0eebe3-870a-437e-8d53-e3f41227dbb0",
+	"kind": "check",
+	"name": "customer_profile_lengths",
+	"columns": [],
+	"table_id": "0fb520be-1315-4acf-ae7b-1f71ffde53d9",
+	"expression": "((char_length(first_name) <= 100) AND (char_length(last_name) <= 100) AND (char_length(phone) <= 40))",
+	"description": null,
+	"physical_id": "customer_profile_lengths"
+}

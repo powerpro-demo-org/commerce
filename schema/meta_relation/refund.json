@@ -1,0 +1,12 @@
+{
+	"id": "53e7de8e-644e-462b-b2de-106bca01d735",
+	"name": "refund",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "1fc3e7a1-c2ba-4827-be4d-92baeddf8b0a",
+	"target_id": "f4ad228e-d57c-4439-b640-d06d65ccdd73",
+	"reverse_name": "order_transaction",
+	"relationship_type": "one-to-many",
+	"source_column_name": "refund_id",
+	"target_column_name": "id"
+}

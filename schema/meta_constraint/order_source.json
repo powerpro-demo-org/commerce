@@ -1,0 +1,10 @@
+{
+	"id": "fd81ee80-0f89-4945-b467-833dee179437",
+	"kind": "check",
+	"name": "order_source",
+	"columns": [],
+	"table_id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"expression": "((cart_id IS NULL) <> (external_id IS NULL))",
+	"description": null,
+	"physical_id": "order_source"
+}

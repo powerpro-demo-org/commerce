@@ -1,0 +1,10 @@
+{
+	"id": "cf66753a-0f90-4e2e-a36a-468cdaecad5a",
+	"kind": "check",
+	"name": "fulfillment_carrier_length",
+	"columns": [],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": "(char_length(carrier) <= 100)",
+	"description": "carrier is too long (at most 100 characters)",
+	"physical_id": "fulfillment_carrier_length"
+}

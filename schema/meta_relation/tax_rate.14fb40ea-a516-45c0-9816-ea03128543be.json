@@ -1,0 +1,12 @@
+{
+	"id": "14fb40ea-a516-45c0-9816-ea03128543be",
+	"name": "tax_rate",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "b0bf2855-5b40-428d-99ef-6ce58bcecfc0",
+	"target_id": "6b0d2e9b-f275-46e0-be50-b5b9a9456a32",
+	"reverse_name": "cart_shipping_method_tax_line",
+	"relationship_type": "one-to-many",
+	"source_column_name": "tax_rate_id",
+	"target_column_name": "id"
+}

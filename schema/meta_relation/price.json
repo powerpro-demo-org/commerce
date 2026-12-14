@@ -1,0 +1,12 @@
+{
+	"id": "a157a6b6-3869-4a95-b488-f9901ef9df60",
+	"name": "price",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "9805f009-c0af-45d8-93d1-e2129a013cf9",
+	"target_id": "54c21fb8-9a46-4884-b96f-e1aabfae2cd2",
+	"reverse_name": "price_rule",
+	"relationship_type": "one-to-many",
+	"source_column_name": "price_id",
+	"target_column_name": "id"
+}

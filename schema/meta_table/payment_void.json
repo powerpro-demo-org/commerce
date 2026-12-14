@@ -1,0 +1,6 @@
+{
+	"id": "c7072d4d-f8bd-42c7-81b3-d09066e68a58",
+	"name": "payment_void",
+	"description": "Releasing an authorization at the provider (Stripe: canceling the PaymentIntent). Nobody waits for it: canceling an order writes payment.canceled_at (we gave the authorization up) and a pending void -- the row fact payment_void.requested, whose js action (managed/meta_action/payment_void_on_requested) calls the provider through api.connections after commit and writes the answer back. A succeeded void changes nothing else.",
+	"physical_id": "payment_void"
+}

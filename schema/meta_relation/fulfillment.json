@@ -1,0 +1,12 @@
+{
+	"id": "3cd9ee6b-2858-454b-b975-1767a4605ac3",
+	"name": "fulfillment",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "f5c1fdee-11cf-43d5-9e90-c2cd252588eb",
+	"target_id": "3d3c77ee-32e6-4e4b-ac81-aa46afbc9af1",
+	"reverse_name": "fulfillment_item",
+	"relationship_type": "one-to-many",
+	"source_column_name": "fulfillment_id",
+	"target_column_name": "id"
+}

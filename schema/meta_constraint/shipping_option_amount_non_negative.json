@@ -1,0 +1,10 @@
+{
+	"id": "2a2831ac-d42d-4301-8d83-fa9d4c627068",
+	"kind": "check",
+	"name": "shipping_option_amount_non_negative",
+	"columns": [],
+	"table_id": "c8e1499f-6fe4-4c76-af79-38cff4e79acd",
+	"expression": "(amount >= (0)::numeric)",
+	"description": null,
+	"physical_id": "shipping_option_amount_non_negative"
+}

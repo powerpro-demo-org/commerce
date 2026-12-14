@@ -1,0 +1,12 @@
+{
+	"id": "78642041-fa4e-42de-b334-489a0d3a341f",
+	"name": "requested_by",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "299e10b1-0c7b-43b8-a607-9704a54ed196",
+	"target_id": "767fdda2-c484-4118-828b-8fb52ea341e7",
+	"reverse_name": "commerce_refund_request_by_requested_by",
+	"relationship_type": "one-to-many",
+	"source_column_name": "requested_by",
+	"target_column_name": "id"
+}

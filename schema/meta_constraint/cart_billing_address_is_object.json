@@ -1,0 +1,10 @@
+{
+	"id": "58e089ce-8cc6-40ff-a602-cbe8409ea52e",
+	"kind": "check",
+	"name": "cart_billing_address_is_object",
+	"columns": [],
+	"table_id": "15aa6119-9f15-46dc-8c9c-a5468012150d",
+	"expression": "((billing_address IS NULL) OR (jsonb_typeof(billing_address) = 'object'::text))",
+	"description": null,
+	"physical_id": "cart_billing_address_is_object"
+}

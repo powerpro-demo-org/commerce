@@ -1,0 +1,10 @@
+{
+	"id": "066878a7-d889-492f-b91d-9ce8f94d5209",
+	"kind": "check",
+	"name": "customer_address_is_object",
+	"columns": [],
+	"table_id": "8c68afc0-1bce-4ec8-a53e-4bb20c823b85",
+	"expression": "(jsonb_typeof(address) = 'object'::text)",
+	"description": null,
+	"physical_id": "customer_address_is_object"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "a3136428-7de2-4a3e-a14e-617927a1d126",
+	"kind": "check",
+	"name": "product_variant_inventory_item_required_quantity_positive",
+	"columns": [],
+	"table_id": "eafc6af3-ae2e-4bec-ac53-6ddeec650504",
+	"expression": "(required_quantity > 0)",
+	"description": null,
+	"physical_id": "product_variant_inventory_item_required_quantity_positive"
+}

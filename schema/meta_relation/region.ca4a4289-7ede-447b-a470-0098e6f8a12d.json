@@ -1,0 +1,12 @@
+{
+	"id": "ca4a4289-7ede-447b-a470-0098e6f8a12d",
+	"name": "region",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "00286482-292e-4138-8932-92f6b6baa0ac",
+	"target_id": "abb9566d-7cd3-4739-bd43-304b5a49e158",
+	"reverse_name": "shipping_option",
+	"relationship_type": "one-to-many",
+	"source_column_name": "region_id",
+	"target_column_name": "id"
+}

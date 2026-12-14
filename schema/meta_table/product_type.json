@@ -1,0 +1,6 @@
+{
+	"id": "56ccf4f2-c008-470f-beee-e0549aef4f73",
+	"name": "product_type",
+	"description": "A product's tax/promotion class (\"Tea\", \"Supplement\", \"Gift card\"): tax_rate_rule and promotion target rules can match on it instead of listing every product.",
+	"physical_id": "product_type"
+}

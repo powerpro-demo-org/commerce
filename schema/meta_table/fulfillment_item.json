@@ -1,0 +1,6 @@
+{
+	"id": "a88ae4f1-055c-423b-bf68-8e0bc41786b0",
+	"name": "fulfillment_item",
+	"description": "A whole order line ships from one location (a bundle's items are never split between parcels).",
+	"physical_id": "fulfillment_item"
+}

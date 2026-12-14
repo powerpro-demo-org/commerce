@@ -1,0 +1,13 @@
+{
+	"id": "cdc66ae0-7b4e-4091-9560-b2409c9262eb",
+	"kind": "unique",
+	"name": "cart_promotion_key",
+	"columns": [
+		"cart_id",
+		"promotion_id"
+	],
+	"table_id": "14ad1468-5f8d-446a-a57a-7004d4b9d551",
+	"expression": null,
+	"description": null,
+	"physical_id": "cart_promotion_key"
+}

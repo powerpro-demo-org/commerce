@@ -1,0 +1,12 @@
+{
+	"id": "57937887-f61e-4aec-bd65-5db9397077e1",
+	"name": "promotion",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "918c4d95-bea8-480e-8929-3d194e488853",
+	"target_id": "e4202efd-cc41-4631-a29f-9c001877316f",
+	"reverse_name": "order_shipping_method_adjustment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "promotion_id",
+	"target_column_name": "id"
+}

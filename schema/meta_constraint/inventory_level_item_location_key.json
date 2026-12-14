@@ -1,0 +1,13 @@
+{
+	"id": "8917071a-6fcb-4fe4-9eb1-a429a774b14c",
+	"kind": "unique",
+	"name": "inventory_level_item_location_key",
+	"columns": [
+		"inventory_item_id",
+		"location_id"
+	],
+	"table_id": "61a19286-7504-4172-8258-1863a361c133",
+	"expression": null,
+	"description": null,
+	"physical_id": "inventory_level_item_location_key"
+}

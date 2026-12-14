@@ -1,0 +1,10 @@
+{
+	"id": "28d3afd4-576a-47f0-bf25-03f064710f67",
+	"kind": "check",
+	"name": "sales_channel_config_is_object",
+	"columns": [],
+	"table_id": "9761f0b6-eea0-4455-b30d-20a7032f8ede",
+	"expression": "(jsonb_typeof(config) = 'object'::text)",
+	"description": null,
+	"physical_id": "sales_channel_config_is_object"
+}

@@ -1,0 +1,6 @@
+{
+	"id": "12154d81-15e6-4f33-b2f0-619d7e38257f",
+	"name": "cart_line_item_adjustment",
+	"description": "Adjustments and tax lines are replaced wholesale on every recompute: insert-only rows.",
+	"physical_id": "cart_line_item_adjustment"
+}

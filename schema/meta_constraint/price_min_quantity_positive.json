@@ -1,0 +1,10 @@
+{
+	"id": "7f1f9f8a-56c8-4fdd-a3d9-8d08b62ef623",
+	"kind": "check",
+	"name": "price_min_quantity_positive",
+	"columns": [],
+	"table_id": "078185ca-6721-4030-888c-24f048987d00",
+	"expression": "((min_quantity IS NULL) OR (min_quantity >= 1))",
+	"description": null,
+	"physical_id": "price_min_quantity_positive"
+}

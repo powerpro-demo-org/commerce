@@ -1,0 +1,12 @@
+{
+	"id": "35545cc8-3e1a-44f5-b29a-1d5c2850e726",
+	"name": "location",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "27081780-ab2d-47bf-bcf4-1d9bedfc9ae5",
+	"target_id": "589776dd-e459-4a9b-af1a-3058feba1300",
+	"reverse_name": "inventory_level",
+	"relationship_type": "one-to-many",
+	"source_column_name": "location_id",
+	"target_column_name": "id"
+}

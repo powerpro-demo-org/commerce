@@ -1,0 +1,20 @@
+{
+	"id": "6b19d609-dfb2-9b80-a4ce-06ec5da8dcb6",
+	"kind": "storefront",
+	"name": "Online store",
+	"config": {},
+	"timezone": "America/Los_Angeles",
+	"is_active": true,
+	"region_id": null,
+	"updated_at": "2026-12-13T10:55:19.321136+00:00",
+	"currency_id": null,
+	"handling_days": 1,
+	"late_ship_limit": null,
+	"order_managed_by": "merchant",
+	"order_cutoff_time": "14:00:00",
+	"valid_tracking_min": null,
+	"orders_pulled_until": null,
+	"seller_cancel_limit": null,
+	"payment_collected_by": "merchant",
+	"connection_physical_id": null
+}

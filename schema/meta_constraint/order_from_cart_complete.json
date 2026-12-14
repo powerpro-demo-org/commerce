@@ -1,0 +1,10 @@
+{
+	"id": "c26708a3-93bd-4a3a-95e1-8174379de02c",
+	"kind": "check",
+	"name": "order_from_cart_complete",
+	"columns": [],
+	"table_id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"expression": "((cart_id IS NULL) OR ((email IS NOT NULL) AND (shipping_address IS NOT NULL)))",
+	"description": null,
+	"physical_id": "order_from_cart_complete"
+}

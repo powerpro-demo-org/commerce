@@ -1,0 +1,12 @@
+{
+	"id": "bc57f4a6-a906-464e-9a5c-e9877010e989",
+	"kind": "unique",
+	"name": "payment_collection_cart_id_key",
+	"columns": [
+		"cart_id"
+	],
+	"table_id": "9c602e5e-ecf6-4232-8acc-9bf1e3c633ae",
+	"expression": null,
+	"description": null,
+	"physical_id": "payment_collection_cart_id_key"
+}

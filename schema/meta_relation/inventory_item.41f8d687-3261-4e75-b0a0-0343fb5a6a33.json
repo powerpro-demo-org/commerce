@@ -1,0 +1,12 @@
+{
+	"id": "41f8d687-3261-4e75-b0a0-0343fb5a6a33",
+	"name": "inventory_item",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "faa382ee-3695-455a-bcec-f50f1768116f",
+	"target_id": "fd8c9588-688b-4d7d-be91-0773eee38db6",
+	"reverse_name": "inventory_level",
+	"relationship_type": "one-to-many",
+	"source_column_name": "inventory_item_id",
+	"target_column_name": "id"
+}

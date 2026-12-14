@@ -1,0 +1,12 @@
+{
+	"id": "42a93bce-11c7-4b45-8a50-e5a2de084d82",
+	"name": "product_type",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "8e5f8773-01ce-4f30-ae79-6546a0eceb00",
+	"target_id": "c04185ac-c8c9-4f30-a4b3-4a162a092091",
+	"reverse_name": "tax_rate_rule",
+	"relationship_type": "one-to-many",
+	"source_column_name": "product_type_id",
+	"target_column_name": "id"
+}

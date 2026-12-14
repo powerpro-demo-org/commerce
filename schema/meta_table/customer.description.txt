@@ -1,0 +1,2 @@
+commerce: customers -- customer, customer_address.
+ Shoppers' own accounts (design doc D3: never Supabase Auth, which is the team's): the account table of the realm storefront (managed/realm/storefront.json, A5.5). The platform signs them in -- a code mailed to the address, the first sign-in adds the row -- and keeps their sessions (public.realm_session); public.realm_account_id() is the signed-in one. Their own rows are theirs by RLS: the door's forms write as form_writer with the session's claims.

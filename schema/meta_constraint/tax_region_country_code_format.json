@@ -1,0 +1,10 @@
+{
+	"id": "8050fa1c-4096-480f-ad69-359eedc810f5",
+	"kind": "check",
+	"name": "tax_region_country_code_format",
+	"columns": [],
+	"table_id": "bc37a842-e228-4d8b-94b2-05fa4c384f94",
+	"expression": "(country_code ~ '^[a-z]{2}$'::text)",
+	"description": null,
+	"physical_id": "tax_region_country_code_format"
+}

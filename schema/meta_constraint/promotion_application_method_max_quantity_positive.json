@@ -1,0 +1,10 @@
+{
+	"id": "7807e351-5cae-4ecd-9c0b-2371b8b60a41",
+	"kind": "check",
+	"name": "promotion_application_method_max_quantity_positive",
+	"columns": [],
+	"table_id": "5dc9ece6-15fb-4a26-87ea-e19f83759ada",
+	"expression": "((max_quantity IS NULL) OR (max_quantity >= 1))",
+	"description": null,
+	"physical_id": "promotion_application_method_max_quantity_positive"
+}

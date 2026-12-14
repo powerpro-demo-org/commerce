@@ -1,0 +1,10 @@
+{
+	"id": "af2bbf98-7399-4102-82c0-c85fa680cab3",
+	"kind": "check",
+	"name": "inventory_level_stocked_non_negative",
+	"columns": [],
+	"table_id": "61a19286-7504-4172-8258-1863a361c133",
+	"expression": "(stocked_quantity >= 0)",
+	"description": null,
+	"physical_id": "inventory_level_stocked_non_negative"
+}

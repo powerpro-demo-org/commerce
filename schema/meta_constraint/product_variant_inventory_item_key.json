@@ -1,0 +1,13 @@
+{
+	"id": "923898d2-b8f7-45dd-bcfa-06372cf9a2da",
+	"kind": "unique",
+	"name": "product_variant_inventory_item_key",
+	"columns": [
+		"variant_id",
+		"inventory_item_id"
+	],
+	"table_id": "eafc6af3-ae2e-4bec-ac53-6ddeec650504",
+	"expression": null,
+	"description": null,
+	"physical_id": "product_variant_inventory_item_key"
+}

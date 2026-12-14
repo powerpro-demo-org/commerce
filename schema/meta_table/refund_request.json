@@ -1,0 +1,6 @@
+{
+	"id": "d47218a7-3cd0-4ffe-8fa1-2b4187aefd68",
+	"name": "refund_request",
+	"description": "Why money goes back, a fixed choice so \"refunded by reason\" adds up (TASK-83); the words are in note. canceled: the order process refunding an order canceled in its window (never offered to staff).",
+	"physical_id": "refund_request"
+}

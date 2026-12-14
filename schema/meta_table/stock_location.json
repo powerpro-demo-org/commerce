@@ -1,0 +1,6 @@
+{
+	"id": "aa17bd40-8369-4097-92b3-01cbc4ad9c82",
+	"name": "stock_location",
+	"description": "v1 has one location in practice; the tables keep location so a second warehouse needs no migration.",
+	"physical_id": "stock_location"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "f9914d4c-edd7-4b10-ad99-35a61caadbe1",
+	"name": "currency",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "acb46813-e9a1-40ac-9a03-60e7e6dc6cd6",
+	"target_id": "59706d3c-f50d-4728-9738-eb3e56c99c39",
+	"reverse_name": "order",
+	"relationship_type": "one-to-many",
+	"source_column_name": "currency_id",
+	"target_column_name": "id"
+}

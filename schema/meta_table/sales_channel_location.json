@@ -1,0 +1,6 @@
+{
+	"id": "6716b78f-9cdc-4a38-b708-5dc25adf87f0",
+	"name": "sales_channel_location",
+	"description": "The stock locations a channel sells from: what its available quantity is computed from and where its orders may ship from (OMS O2 / O4).",
+	"physical_id": "sales_channel_location"
+}

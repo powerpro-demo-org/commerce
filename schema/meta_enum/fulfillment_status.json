@@ -1,0 +1,14 @@
+{
+	"id": "63c97b16-5297-4ad5-89e5-9c91c33d4d84",
+	"name": "fulfillment_status",
+	"values": [
+		"requested",
+		"submitted",
+		"shipped",
+		"delivered",
+		"canceled",
+		"failed"
+	],
+	"description": null,
+	"physical_id": "fulfillment_status"
+}

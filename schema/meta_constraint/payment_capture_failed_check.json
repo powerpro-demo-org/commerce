@@ -1,0 +1,10 @@
+{
+	"id": "eddf5a52-f335-4466-af50-318006125904",
+	"kind": "check",
+	"name": "payment_capture_failed_check",
+	"columns": [],
+	"table_id": "046206b1-ae73-44c0-82a7-aa7d863d2fde",
+	"expression": "((status = 'failed'::text) = ((failed_at IS NOT NULL) AND (failure IS NOT NULL)))",
+	"description": null,
+	"physical_id": "payment_capture_failed_check"
+}

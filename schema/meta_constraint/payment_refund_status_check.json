@@ -1,0 +1,10 @@
+{
+	"id": "b3a6c102-3da1-4f49-b3e3-785d2b5da4ac",
+	"kind": "check",
+	"name": "payment_refund_status_check",
+	"columns": [],
+	"table_id": "90f2c691-4acc-412e-88dc-ebfadec9abcd",
+	"expression": "(status = ANY (ARRAY['pending'::text, 'succeeded'::text, 'failed'::text]))",
+	"description": null,
+	"physical_id": "payment_refund_status_check"
+}

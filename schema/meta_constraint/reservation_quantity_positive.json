@@ -1,0 +1,10 @@
+{
+	"id": "a6623965-2141-4bcb-9f90-6c80ca206b79",
+	"kind": "check",
+	"name": "reservation_quantity_positive",
+	"columns": [],
+	"table_id": "788d6edf-d286-4338-a699-6e92c242acf7",
+	"expression": "(quantity > 0)",
+	"description": null,
+	"physical_id": "reservation_quantity_positive"
+}

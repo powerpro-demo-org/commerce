@@ -1,0 +1,10 @@
+{
+	"id": "5c8603fb-d539-4d3c-82d6-b848dadc4011",
+	"kind": "check",
+	"name": "tax_region_level",
+	"columns": [],
+	"table_id": "bc37a842-e228-4d8b-94b2-05fa4c384f94",
+	"expression": "((province_code IS NULL) = (parent_id IS NULL))",
+	"description": null,
+	"physical_id": "tax_region_level"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "3b39eeae-e84a-4569-b14a-918a96139052",
+	"name": "location",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "8e5765e3-2ac8-4163-835b-63900ea76383",
+	"target_id": "589776dd-e459-4a9b-af1a-3058feba1300",
+	"reverse_name": "sales_channel_location",
+	"relationship_type": "one-to-many",
+	"source_column_name": "location_id",
+	"target_column_name": "id"
+}

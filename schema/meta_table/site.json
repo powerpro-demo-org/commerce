@@ -1,0 +1,6 @@
+{
+	"id": "19715e93-fed1-4809-8fac-fc456cdcab22",
+	"name": "site",
+	"description": "One row per org database (1 org = 1 brand): what the storefront needs before it renders any page. `template` picks the page templates (commerce/storefront-ui/src/templates/<name>); `theme` overrides that template's token defaults (backlog/docs/designs/2026-09-29-storefront-template- architecture.zh.md §5; keys are token names without the leading \"--\", e.g. \"primary\"). Unknown keys and unsafe values are dropped by the storefront, not here.",
+	"physical_id": "site"
+}

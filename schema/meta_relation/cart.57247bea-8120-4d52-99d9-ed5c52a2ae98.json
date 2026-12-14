@@ -1,0 +1,12 @@
+{
+	"id": "57247bea-8120-4d52-99d9-ed5c52a2ae98",
+	"name": "cart",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "f460f08d-ff5c-4305-baf9-f899f8c6aad1",
+	"target_id": "5e6315e0-e1b5-4c37-a2e1-290ce04a5e65",
+	"reverse_name": "payment_collection",
+	"relationship_type": "one-to-many",
+	"source_column_name": "cart_id",
+	"target_column_name": "id"
+}

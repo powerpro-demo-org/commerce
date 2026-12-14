@@ -1,0 +1,3 @@
+commerce: cart -- cart, cart_promotion, cart_line_item (+ adjustment, tax_line), cart_shipping_method (+ adjustment, tax_line).
+ A cart stores its PRICED STATE: each line's unit price, its tax lines and its adjustments, all rewritten together by every cart mutation (one transaction, SELECT ... FOR UPDATE on the cart row; see design doc §7.1). Totals are never stored -- commerce/lib `computeCartTotals` derives them on read.
+ Display fields (product title, thumbnail, variant options) are NOT copied onto lines: the cart API joins the catalog on read. Snapshots belong to the order, written at placement.

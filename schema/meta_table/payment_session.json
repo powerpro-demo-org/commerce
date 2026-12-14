@@ -1,0 +1,6 @@
+{
+	"id": "a94006e3-62d1-496d-9396-fdc46cd46343",
+	"name": "payment_session",
+	"description": "At most one live (not canceled) session per collection: choosing again cancels the previous one.",
+	"physical_id": "payment_session"
+}

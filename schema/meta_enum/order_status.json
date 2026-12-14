@@ -1,0 +1,11 @@
+{
+	"id": "669f07d3-d2d1-46f8-8268-c25661807880",
+	"name": "order_status",
+	"values": [
+		"draft",
+		"pending",
+		"canceled"
+	],
+	"description": null,
+	"physical_id": "order_status"
+}

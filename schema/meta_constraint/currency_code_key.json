@@ -1,0 +1,12 @@
+{
+	"id": "1df38982-028e-4a47-a50e-3499a1c8195d",
+	"kind": "unique",
+	"name": "currency_code_key",
+	"columns": [
+		"code"
+	],
+	"table_id": "aefb891d-5656-4a0a-b1f3-572eca3bc54a",
+	"expression": null,
+	"description": null,
+	"physical_id": "currency_code_key"
+}

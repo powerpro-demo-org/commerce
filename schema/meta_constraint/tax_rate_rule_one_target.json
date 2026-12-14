@@ -1,0 +1,10 @@
+{
+	"id": "30737623-9a6d-4144-bdc1-e5e7254b2981",
+	"kind": "check",
+	"name": "tax_rate_rule_one_target",
+	"columns": [],
+	"table_id": "9d86153a-2589-4c27-ba98-aed3e3a0b874",
+	"expression": "(num_nonnulls(product_id, product_type_id, shipping_option_id) = 1)",
+	"description": null,
+	"physical_id": "tax_rate_rule_one_target"
+}

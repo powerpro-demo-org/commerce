@@ -1,0 +1,6 @@
+{
+	"id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"name": "fulfillment",
+	"description": "requested -> submitted | canceled; submitted -> shipped | failed | canceled; shipped -> delivered; failed -> canceled (rerouted). Enforced by the 89-fulfillment functions, the only writers.",
+	"physical_id": "fulfillment"
+}

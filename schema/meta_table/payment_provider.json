@@ -1,0 +1,6 @@
+{
+	"id": "72293a0d-e072-466d-a21d-62f91470df82",
+	"name": "payment_provider",
+	"description": "Which providers checkout offers. The base schema seeds none: the sample data adds the no-charge test provider (code 'system'), so a real org never offers it by accident. code = which implementation: commerce's actions dispatch on it ('stripe': the stripe connector, managed/meta_action), SQL settles 'system' itself.",
+	"physical_id": "payment_provider"
+}

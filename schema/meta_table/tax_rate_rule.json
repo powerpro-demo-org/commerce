@@ -1,0 +1,6 @@
+{
+	"id": "9d86153a-2589-4c27-ba98-aed3e3a0b874",
+	"name": "tax_rate_rule",
+	"description": "Rules are children of a rate: no soft delete, removed with it. A rule targets exactly one product, product type or shipping option (one FK column each); shipping_option's FK is added in 45-shipping (it comes later).",
+	"physical_id": "tax_rate_rule"
+}

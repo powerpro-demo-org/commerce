@@ -1,5 +1,5 @@
 /*
- * Table-driven samples for the storefront helpers. Money math itself lives in Postgres (schema/60-calc).
+ * Table-driven samples for the storefront helpers. Money math itself lives in Postgres (commerce schema/function, docs/commerce/60-calc.md).
  * Run with: pnpm tsx commerce/lib/run-samples.ts
  */
 import type { SampleResult } from "./sample-result";

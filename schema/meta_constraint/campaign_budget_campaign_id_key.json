@@ -1,0 +1,12 @@
+{
+	"id": "04b12ab7-df3d-4f3a-aab9-0cb375d3df47",
+	"kind": "unique",
+	"name": "campaign_budget_campaign_id_key",
+	"columns": [
+		"campaign_id"
+	],
+	"table_id": "658aff41-606a-4998-826c-7d26b964e26e",
+	"expression": null,
+	"description": null,
+	"physical_id": "campaign_budget_campaign_id_key"
+}

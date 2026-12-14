@@ -1,0 +1,10 @@
+{
+	"id": "7ed66aaa-dcf6-4201-80d7-51048b351351",
+	"kind": "check",
+	"name": "campaign_budget_spend_currency",
+	"columns": [],
+	"table_id": "658aff41-606a-4998-826c-7d26b964e26e",
+	"expression": "((type <> 'spend'::commerce.campaign_budget_type) OR (currency_id IS NOT NULL))",
+	"description": null,
+	"physical_id": "campaign_budget_spend_currency"
+}

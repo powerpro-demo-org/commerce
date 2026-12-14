@@ -1,0 +1,10 @@
+{
+	"id": "a9e3c261-5c3f-460a-a476-4659c4facb01",
+	"kind": "check",
+	"name": "customer_email_lowercase",
+	"columns": [],
+	"table_id": "0fb520be-1315-4acf-ae7b-1f71ffde53d9",
+	"expression": "(email = lower(email))",
+	"description": null,
+	"physical_id": "customer_email_lowercase"
+}

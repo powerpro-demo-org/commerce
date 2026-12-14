@@ -1,0 +1,10 @@
+{
+	"id": "294b2690-cc04-4896-855c-7273addd6fbf",
+	"kind": "check",
+	"name": "cart_line_item_adjustment_amount_non_negative",
+	"columns": [],
+	"table_id": "12154d81-15e6-4f33-b2f0-619d7e38257f",
+	"expression": "(amount >= (0)::numeric)",
+	"description": null,
+	"physical_id": "cart_line_item_adjustment_amount_non_negative"
+}

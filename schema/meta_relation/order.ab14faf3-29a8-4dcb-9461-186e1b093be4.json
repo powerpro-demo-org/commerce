@@ -1,0 +1,12 @@
+{
+	"id": "ab14faf3-29a8-4dcb-9461-186e1b093be4",
+	"name": "order",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "094088de-cfee-48b7-88d2-286b7db6e524",
+	"target_id": "7e2429e6-b5f6-415b-9979-75dfa4945025",
+	"reverse_name": "payment_collection",
+	"relationship_type": "one-to-many",
+	"source_column_name": "order_id",
+	"target_column_name": "id"
+}

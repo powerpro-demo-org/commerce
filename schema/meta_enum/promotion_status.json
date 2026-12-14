@@ -1,0 +1,11 @@
+{
+	"id": "10c61312-4c75-4a5e-b964-f3d173322adc",
+	"name": "promotion_status",
+	"values": [
+		"draft",
+		"active",
+		"inactive"
+	],
+	"description": null,
+	"physical_id": "promotion_status"
+}

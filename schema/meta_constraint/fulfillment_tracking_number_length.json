@@ -1,0 +1,10 @@
+{
+	"id": "cdcb7a48-1154-401b-86a8-3559b72faafc",
+	"kind": "check",
+	"name": "fulfillment_tracking_number_length",
+	"columns": [],
+	"table_id": "2c5936e6-a6f3-4233-9b7f-25a48e71eb78",
+	"expression": "(char_length(tracking_number) <= 200)",
+	"description": "tracking_number is too long (at most 200 characters)",
+	"physical_id": "fulfillment_tracking_number_length"
+}

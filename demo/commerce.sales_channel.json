@@ -1,21 +1,5 @@
 [
 	{
-		"id": "6b19d609-dfb2-9b80-a4ce-06ec5da8dcb6",
-		"kind": "storefront",
-		"name": "Online store",
-		"payment_collected_by": "merchant",
-		"order_managed_by": "merchant",
-		"region_id": null,
-		"currency_id": null,
-		"config": {},
-		"handling_days": 1,
-		"order_cutoff_time": "14:00:00",
-		"timezone": "America/Los_Angeles",
-		"late_ship_limit": null,
-		"valid_tracking_min": null,
-		"seller_cancel_limit": null
-	},
-	{
 		"id": "c8a9cfa9-8b5d-4792-9adf-25fe8ffb4533",
 		"kind": "other",
 		"name": "Test Marketplace",

@@ -1,0 +1,8 @@
+{
+	"id": "0fb520be-1315-4acf-ae7b-1f71ffde53d9",
+	"name": "customer",
+	"description": {
+		"$file": "customer.description.txt"
+	},
+	"physical_id": "customer"
+}

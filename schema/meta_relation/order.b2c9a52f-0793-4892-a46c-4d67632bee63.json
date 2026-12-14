@@ -1,0 +1,12 @@
+{
+	"id": "b2c9a52f-0793-4892-a46c-4d67632bee63",
+	"name": "order",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "684064d7-1875-4b14-a212-6aa762176a7c",
+	"target_id": "7e2429e6-b5f6-415b-9979-75dfa4945025",
+	"reverse_name": "fulfillment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "order_id",
+	"target_column_name": "id"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "2cd6b974-c424-48f8-b4bf-6bb82e9f7d56",
+	"name": "refund_request_status",
+	"values": [
+		"requested",
+		"approved",
+		"rejected",
+		"canceled"
+	],
+	"description": null,
+	"physical_id": "refund_request_status"
+}

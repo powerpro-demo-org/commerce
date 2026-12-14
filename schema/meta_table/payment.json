@@ -1,0 +1,8 @@
+{
+	"id": "60f47ed3-1962-4c30-831e-3ec58fd935d2",
+	"name": "payment",
+	"description": {
+		"$file": "payment.description.txt"
+	},
+	"physical_id": "payment"
+}

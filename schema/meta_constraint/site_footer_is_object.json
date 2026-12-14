@@ -1,0 +1,10 @@
+{
+	"id": "f01737a2-4439-440b-a138-60e79c8fd583",
+	"kind": "check",
+	"name": "site_footer_is_object",
+	"columns": [],
+	"table_id": "19715e93-fed1-4809-8fac-fc456cdcab22",
+	"expression": "(jsonb_typeof(footer) = 'object'::text)",
+	"description": null,
+	"physical_id": "site_footer_is_object"
+}

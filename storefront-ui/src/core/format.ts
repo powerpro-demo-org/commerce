@@ -5,7 +5,7 @@ export const DEFAULT_LOCALE = "en-US";
 
 /**
  * Display only. Amounts are already decimal strings at the currency's precision, so Number() is safe
- * here; never do arithmetic on the result (money math lives in Postgres, commerce 60-calc).
+ * here; never do arithmetic on the result (money math lives in Postgres, commerce schema/function, docs/commerce/60-calc.md).
  */
 export function formatMoney(amount: string, currencyCode: string, locale: string = DEFAULT_LOCALE): string {
 	return new Intl.NumberFormat(locale, { style: "currency", currency: currencyCode.toUpperCase() }).format(Number(amount));

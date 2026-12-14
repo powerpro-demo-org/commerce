@@ -1,0 +1,8 @@
+{
+	"id": "9761f0b6-eea0-4455-b30d-20a7032f8ede",
+	"name": "sales_channel",
+	"description": {
+		"$file": "sales_channel.description.txt"
+	},
+	"physical_id": "sales_channel"
+}

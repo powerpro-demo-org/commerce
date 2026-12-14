@@ -1,0 +1,12 @@
+{
+	"id": "ac2d6212-aada-4ea9-9843-66ec05d1bbc2",
+	"name": "inventory_level",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "d769c2df-c77d-4700-90d1-47698d827847",
+	"target_id": "9b967bdc-48cf-41a9-9c5c-81c48b109d50",
+	"reverse_name": "reservation",
+	"relationship_type": "one-to-many",
+	"source_column_name": "inventory_level_id",
+	"target_column_name": "id"
+}

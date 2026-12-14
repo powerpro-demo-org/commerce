@@ -1,0 +1,12 @@
+{
+	"id": "76e5d8ac-81df-4bb8-ad3e-a9eaa54cba0e",
+	"name": "provider",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "25e91f14-03cc-41c7-ab47-76511439d264",
+	"target_id": "ce47d29b-aec4-4899-a30c-bdbe4b9d9b22",
+	"reverse_name": "payment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "provider_id",
+	"target_column_name": "id"
+}

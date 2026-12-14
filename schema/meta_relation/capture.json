@@ -1,0 +1,12 @@
+{
+	"id": "14ad221b-7829-435c-9a56-47c51e45a6ba",
+	"name": "capture",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "b8f225a1-ed20-46fa-8fb2-844420d98482",
+	"target_id": "5394daf9-36a4-4c18-b219-379ec5f3b736",
+	"reverse_name": "order_transaction",
+	"relationship_type": "one-to-many",
+	"source_column_name": "capture_id",
+	"target_column_name": "id"
+}

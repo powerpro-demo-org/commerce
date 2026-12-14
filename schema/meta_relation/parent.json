@@ -1,0 +1,12 @@
+{
+	"id": "0ec62af7-489a-4f2d-b5f4-f63c9f9f15f4",
+	"name": "parent",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "fc802a7f-23c1-4ba1-8394-8a9ce2ad9e8f",
+	"target_id": "36fb869d-646c-4f17-8508-e86072643be2",
+	"reverse_name": "tax_region",
+	"relationship_type": "one-to-many",
+	"source_column_name": "parent_id",
+	"target_column_name": "id"
+}

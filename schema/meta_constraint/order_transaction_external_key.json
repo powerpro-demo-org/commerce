@@ -1,0 +1,14 @@
+{
+	"id": "f572fb93-2b03-486f-915a-e42b52c37278",
+	"kind": "unique",
+	"name": "order_transaction_external_key",
+	"columns": [
+		"order_id",
+		"kind",
+		"external_id"
+	],
+	"table_id": "dc33f376-ea0a-4e03-a8b9-41e48c17e0f6",
+	"expression": null,
+	"description": null,
+	"physical_id": "order_transaction_external_key"
+}

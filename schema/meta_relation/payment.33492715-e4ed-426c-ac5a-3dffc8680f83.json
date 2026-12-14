@@ -1,0 +1,12 @@
+{
+	"id": "33492715-e4ed-426c-ac5a-3dffc8680f83",
+	"name": "payment",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "0efb39cd-ac61-4d9f-93c3-8d48e6388ea7",
+	"target_id": "df25badb-fefd-432d-a6d5-1855ffde04bc",
+	"reverse_name": "payment_refund",
+	"relationship_type": "one-to-many",
+	"source_column_name": "payment_id",
+	"target_column_name": "id"
+}

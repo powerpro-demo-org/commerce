@@ -1,0 +1,12 @@
+{
+	"id": "706204ba-7dfb-40eb-94ed-aeec95cd78f7",
+	"name": "refund_request",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "84c1b59e-cbaa-4a34-8ad3-2bd4bce901a2",
+	"target_id": "a1d9a46c-6666-46dd-8664-a1c30b8067cc",
+	"reverse_name": "payment_refund",
+	"relationship_type": "one-to-many",
+	"source_column_name": "refund_request_id",
+	"target_column_name": "id"
+}

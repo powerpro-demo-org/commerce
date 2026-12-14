@@ -1,0 +1,12 @@
+{
+	"id": "2746db67-321f-4839-8f2d-287047fd1876",
+	"name": "region",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "48cce324-76cf-43fe-a24a-0dae411d31d9",
+	"target_id": "abb9566d-7cd3-4739-bd43-304b5a49e158",
+	"reverse_name": "cart",
+	"relationship_type": "one-to-many",
+	"source_column_name": "region_id",
+	"target_column_name": "id"
+}

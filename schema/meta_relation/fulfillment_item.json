@@ -1,0 +1,12 @@
+{
+	"id": "d4dd8229-9603-4421-a94d-6b373b557d09",
+	"name": "fulfillment_item",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "97b9403a-ce23-4a57-ba73-374a5ea88bce",
+	"target_id": "461f68f6-b7ee-4eeb-9fb0-25d4fe5740bb",
+	"reverse_name": "reservation",
+	"relationship_type": "one-to-many",
+	"source_column_name": "fulfillment_item_id",
+	"target_column_name": "id"
+}

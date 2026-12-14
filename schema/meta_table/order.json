@@ -1,0 +1,6 @@
+{
+	"id": "b9a3ae67-8d93-4bd2-b098-5a6d0dbaa9d2",
+	"name": "order",
+	"description": "draft (A2d of backlog/docs/plans/2026-11-01-a2-platform-rules-plan.zh.md): an order is written as a draft -- the order, then its lines -- and placed by draft -> pending, which its state machine checks and which locks its lines (line_of).",
+	"physical_id": "order"
+}

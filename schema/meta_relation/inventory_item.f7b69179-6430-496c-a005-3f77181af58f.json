@@ -1,0 +1,12 @@
+{
+	"id": "f7b69179-6430-496c-a005-3f77181af58f",
+	"name": "inventory_item",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "81a197b7-edfa-4828-86b9-a720c360567b",
+	"target_id": "fd8c9588-688b-4d7d-be91-0773eee38db6",
+	"reverse_name": "product_variant_inventory_item",
+	"relationship_type": "one-to-many",
+	"source_column_name": "inventory_item_id",
+	"target_column_name": "id"
+}

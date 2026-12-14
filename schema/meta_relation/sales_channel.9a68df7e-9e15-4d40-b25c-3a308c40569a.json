@@ -1,0 +1,12 @@
+{
+	"id": "9a68df7e-9e15-4d40-b25c-3a308c40569a",
+	"name": "sales_channel",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "01604120-17b7-45f5-b170-a3814ebe052c",
+	"target_id": "8b4be2ef-0d7b-4eb3-9a1e-7a1c46acb1f7",
+	"reverse_name": "sales_channel_location",
+	"relationship_type": "one-to-many",
+	"source_column_name": "sales_channel_id",
+	"target_column_name": "id"
+}

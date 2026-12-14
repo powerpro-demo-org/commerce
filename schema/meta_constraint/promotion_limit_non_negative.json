@@ -1,0 +1,10 @@
+{
+	"id": "cbfc9760-a769-4367-9d0b-386be0873277",
+	"kind": "check",
+	"name": "promotion_limit_non_negative",
+	"columns": [],
+	"table_id": "70b4a066-1cfa-46dc-a81d-75692bd5d69a",
+	"expression": "((\"limit\" IS NULL) OR (\"limit\" >= 0))",
+	"description": null,
+	"physical_id": "promotion_limit_non_negative"
+}

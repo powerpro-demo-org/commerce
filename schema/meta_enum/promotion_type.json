@@ -1,0 +1,9 @@
+{
+	"id": "3d37252c-6cba-4f1e-93d2-a836fa7e21ef",
+	"name": "promotion_type",
+	"values": [
+		"standard"
+	],
+	"description": null,
+	"physical_id": "promotion_type"
+}

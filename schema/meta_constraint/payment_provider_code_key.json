@@ -1,0 +1,12 @@
+{
+	"id": "f74beba8-4b02-4bc2-a37b-3d4b729fcf9e",
+	"kind": "unique",
+	"name": "payment_provider_code_key",
+	"columns": [
+		"code"
+	],
+	"table_id": "72293a0d-e072-466d-a21d-62f91470df82",
+	"expression": null,
+	"description": null,
+	"physical_id": "payment_provider_code_key"
+}

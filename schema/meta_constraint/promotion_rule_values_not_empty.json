@@ -1,0 +1,10 @@
+{
+	"id": "8e45e406-c305-47d3-84f5-b0d203b1e51d",
+	"kind": "check",
+	"name": "promotion_rule_values_not_empty",
+	"columns": [],
+	"table_id": "cf09bcc9-5816-400a-8ddd-a7959fbad824",
+	"expression": "(cardinality(\"values\") >= 1)",
+	"description": null,
+	"physical_id": "promotion_rule_values_not_empty"
+}

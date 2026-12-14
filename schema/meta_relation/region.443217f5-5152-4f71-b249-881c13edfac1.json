@@ -1,0 +1,12 @@
+{
+	"id": "443217f5-5152-4f71-b249-881c13edfac1",
+	"name": "region",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "6f3142e9-219f-444c-a14d-0c67275f16be",
+	"target_id": "abb9566d-7cd3-4739-bd43-304b5a49e158",
+	"reverse_name": "order",
+	"relationship_type": "one-to-many",
+	"source_column_name": "region_id",
+	"target_column_name": "id"
+}

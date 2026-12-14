@@ -1,0 +1,12 @@
+{
+	"id": "0987029e-7b70-4311-863e-13e17b246a67",
+	"name": "order",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "8dc36ffe-7452-4a25-b087-b59469b2625c",
+	"target_id": "7e2429e6-b5f6-415b-9979-75dfa4945025",
+	"reverse_name": "refund_request",
+	"relationship_type": "one-to-many",
+	"source_column_name": "order_id",
+	"target_column_name": "id"
+}

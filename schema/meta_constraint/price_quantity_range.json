@@ -1,0 +1,10 @@
+{
+	"id": "84f2bbeb-ad9f-443e-8463-82cfbb8aa28c",
+	"kind": "check",
+	"name": "price_quantity_range",
+	"columns": [],
+	"table_id": "078185ca-6721-4030-888c-24f048987d00",
+	"expression": "((max_quantity IS NULL) OR (max_quantity >= COALESCE(min_quantity, 1)))",
+	"description": null,
+	"physical_id": "price_quantity_range"
+}

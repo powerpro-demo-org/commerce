@@ -1,0 +1,12 @@
+{
+	"id": "61405d19-fc20-498c-ba74-7f7cc83b1a00",
+	"name": "location",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "51b7af6f-b64f-4b13-a57e-7f722ac262c0",
+	"target_id": "589776dd-e459-4a9b-af1a-3058feba1300",
+	"reverse_name": "location_priority",
+	"relationship_type": "one-to-many",
+	"source_column_name": "location_id",
+	"target_column_name": "id"
+}

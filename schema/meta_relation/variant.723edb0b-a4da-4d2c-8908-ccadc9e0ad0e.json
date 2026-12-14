@@ -1,0 +1,12 @@
+{
+	"id": "723edb0b-a4da-4d2c-8908-ccadc9e0ad0e",
+	"name": "variant",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "65a6b40c-8cdc-423c-b18b-76f168c6f722",
+	"target_id": "8a727083-6b40-4511-8e9c-a774905f4f5b",
+	"reverse_name": "product_variant_inventory_item",
+	"relationship_type": "one-to-many",
+	"source_column_name": "variant_id",
+	"target_column_name": "id"
+}

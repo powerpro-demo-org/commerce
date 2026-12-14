@@ -1,0 +1,12 @@
+{
+	"id": "6aabb399-d1d6-449f-a581-f2c16f98c4bd",
+	"name": "tax_rate",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "1ef967df-1ea3-47ee-8dfa-bd19b73115a0",
+	"target_id": "6b0d2e9b-f275-46e0-be50-b5b9a9456a32",
+	"reverse_name": "tax_rate_rule",
+	"relationship_type": "one-to-many",
+	"source_column_name": "tax_rate_id",
+	"target_column_name": "id"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "6e3bc362-006a-43d2-8915-c9bfb5a4219c",
+	"name": "promotion",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "0cd9c79c-15ec-4fe2-99b6-868e9a40be17",
+	"target_id": "e4202efd-cc41-4631-a29f-9c001877316f",
+	"reverse_name": "cart_line_item_adjustment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "promotion_id",
+	"target_column_name": "id"
+}

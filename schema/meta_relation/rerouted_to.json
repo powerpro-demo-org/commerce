@@ -1,0 +1,12 @@
+{
+	"id": "415ea4d0-cdb6-472b-9b96-b2c756828b04",
+	"name": "rerouted_to",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "927a6211-483e-4b07-b747-19feeb587bb1",
+	"target_id": "3d3c77ee-32e6-4e4b-ac81-aa46afbc9af1",
+	"reverse_name": "fulfillment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "rerouted_to_id",
+	"target_column_name": "id"
+}

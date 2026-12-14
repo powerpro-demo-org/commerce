@@ -1,0 +1,12 @@
+{
+	"id": "8ce34c07-d5be-4d40-8489-5b5d1e0e2362",
+	"name": "session",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "4fca4ad9-47e6-4b57-bbec-92fc2c217253",
+	"target_id": "eac5f2f8-cc77-422c-b03e-2e658c945b23",
+	"reverse_name": "payment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "session_id",
+	"target_column_name": "id"
+}

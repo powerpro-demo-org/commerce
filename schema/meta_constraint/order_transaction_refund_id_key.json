@@ -1,0 +1,12 @@
+{
+	"id": "ae92dc0c-37d3-45bd-8d04-b0609b6e2fb9",
+	"kind": "unique",
+	"name": "order_transaction_refund_id_key",
+	"columns": [
+		"refund_id"
+	],
+	"table_id": "dc33f376-ea0a-4e03-a8b9-41e48c17e0f6",
+	"expression": null,
+	"description": null,
+	"physical_id": "order_transaction_refund_id_key"
+}

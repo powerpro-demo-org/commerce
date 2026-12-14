@@ -1,0 +1,12 @@
+{
+	"id": "bad2b283-cce1-4cac-80ce-d13e0975e2aa",
+	"kind": "unique",
+	"name": "payment_session_id_key",
+	"columns": [
+		"session_id"
+	],
+	"table_id": "60f47ed3-1962-4c30-831e-3ec58fd935d2",
+	"expression": null,
+	"description": null,
+	"physical_id": "payment_session_id_key"
+}

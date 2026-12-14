@@ -1,0 +1,12 @@
+{
+	"id": "5b027d92-cbbd-4bbc-9a29-6d553888e564",
+	"name": "sales_channel",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "71e9f29a-e391-41b2-897c-f2375f7b7acd",
+	"target_id": "8b4be2ef-0d7b-4eb3-9a1e-7a1c46acb1f7",
+	"reverse_name": "order",
+	"relationship_type": "one-to-many",
+	"source_column_name": "sales_channel_id",
+	"target_column_name": "id"
+}

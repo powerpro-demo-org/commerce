@@ -1,0 +1,6 @@
+{
+	"id": "995fa19d-0ada-4bf4-8edc-7ca4745ce419",
+	"name": "location_priority",
+	"description": "Where a channel's orders ship from first: lowest rank first, a row for the order's region before a row for all regions (region_id NULL), locations without a row last. Only the channel's sales_channel_location count.",
+	"physical_id": "location_priority"
+}

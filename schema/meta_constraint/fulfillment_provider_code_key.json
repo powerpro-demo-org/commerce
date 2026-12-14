@@ -1,0 +1,12 @@
+{
+	"id": "6ba872c8-ba0b-4143-b617-7450269e0e48",
+	"kind": "unique",
+	"name": "fulfillment_provider_code_key",
+	"columns": [
+		"code"
+	],
+	"table_id": "d0516916-9080-4083-9ccb-fb47306d2a75",
+	"expression": null,
+	"description": null,
+	"physical_id": "fulfillment_provider_code_key"
+}

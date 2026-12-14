@@ -1,0 +1,8 @@
+{
+	"id": "788d6edf-d286-4338-a699-6e92c242acf7",
+	"name": "reservation",
+	"description": {
+		"$file": "reservation.description.txt"
+	},
+	"physical_id": "reservation"
+}

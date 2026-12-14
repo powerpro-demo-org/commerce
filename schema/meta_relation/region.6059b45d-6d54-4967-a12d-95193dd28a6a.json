@@ -1,0 +1,12 @@
+{
+	"id": "6059b45d-6d54-4967-a12d-95193dd28a6a",
+	"name": "region",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "c80fe417-a36c-49b2-9703-280d7d01bb44",
+	"target_id": "abb9566d-7cd3-4739-bd43-304b5a49e158",
+	"reverse_name": "location_priority",
+	"relationship_type": "one-to-many",
+	"source_column_name": "region_id",
+	"target_column_name": "id"
+}

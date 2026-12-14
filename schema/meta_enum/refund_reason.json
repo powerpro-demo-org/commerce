@@ -1,0 +1,15 @@
+{
+	"id": "2e0be074-44ba-4048-b2f7-e314f8ea912e",
+	"name": "refund_reason",
+	"values": [
+		"damaged",
+		"wrong_item",
+		"not_as_described",
+		"late",
+		"changed_mind",
+		"other",
+		"canceled"
+	],
+	"description": null,
+	"physical_id": "refund_reason"
+}

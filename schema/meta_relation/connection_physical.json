@@ -1,0 +1,12 @@
+{
+	"id": "019d66c0-69b3-4d86-b4d5-56715ebe7cde",
+	"name": "connection_physical",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "fbb01f38-708a-40dc-9f43-b376349a482a",
+	"target_id": "7d5384df-386e-482a-ac86-b05f939fbf04",
+	"reverse_name": "commerce_sales_channel",
+	"relationship_type": "one-to-many",
+	"source_column_name": "connection_physical_id",
+	"target_column_name": "physical_id"
+}

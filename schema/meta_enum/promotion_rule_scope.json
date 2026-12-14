@@ -1,0 +1,10 @@
+{
+	"id": "aed0911b-1fb6-453f-9757-6c7eaba330aa",
+	"name": "promotion_rule_scope",
+	"values": [
+		"eligibility",
+		"target"
+	],
+	"description": null,
+	"physical_id": "promotion_rule_scope"
+}

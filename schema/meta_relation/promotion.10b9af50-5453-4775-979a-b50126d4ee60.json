@@ -1,0 +1,12 @@
+{
+	"id": "10b9af50-5453-4775-979a-b50126d4ee60",
+	"name": "promotion",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "f7c1d28e-7028-44cb-91ee-2df7b6c069ba",
+	"target_id": "e4202efd-cc41-4631-a29f-9c001877316f",
+	"reverse_name": "promotion_rule",
+	"relationship_type": "one-to-many",
+	"source_column_name": "promotion_id",
+	"target_column_name": "id"
+}

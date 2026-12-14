@@ -1,0 +1,6 @@
+{
+	"id": "e4d7c733-c8c0-4c7e-a80b-d49832b3776c",
+	"name": "region",
+	"description": "A region is a pricing/tax market: one currency, a set of countries.",
+	"physical_id": "region"
+}

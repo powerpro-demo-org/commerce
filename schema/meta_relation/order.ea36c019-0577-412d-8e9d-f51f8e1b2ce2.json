@@ -1,0 +1,12 @@
+{
+	"id": "ea36c019-0577-412d-8e9d-f51f8e1b2ce2",
+	"name": "order",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "c7e94fb2-e310-4fd7-a8a5-b658d46d230e",
+	"target_id": "7e2429e6-b5f6-415b-9979-75dfa4945025",
+	"reverse_name": "payment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "order_id",
+	"target_column_name": "id"
+}

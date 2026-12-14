@@ -1,0 +1,10 @@
+{
+	"id": "7eb630ff-f39b-47ed-823f-3f75b1fc3c5e",
+	"kind": "check",
+	"name": "sales_channel_limits_are_fractions",
+	"columns": [],
+	"table_id": "9761f0b6-eea0-4455-b30d-20a7032f8ede",
+	"expression": "(((COALESCE(late_ship_limit, (0)::numeric) >= (0)::numeric) AND (COALESCE(late_ship_limit, (0)::numeric) <= (1)::numeric)) AND ((COALESCE(valid_tracking_min, (0)::numeric) >= (0)::numeric) AND (COALESCE(valid_tracking_min, (0)::numeric) <= (1)::numeric)) AND ((COALESCE(seller_cancel_limit, (0)::numeric) >= (0)::numeric) AND (COALESCE(seller_cancel_limit, (0)::numeric) <= (1)::numeric)))",
+	"description": "a limit is a fraction between 0 and 1 (0.04 = 4%)",
+	"physical_id": "sales_channel_limits_are_fractions"
+}

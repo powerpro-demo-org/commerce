@@ -1,0 +1,12 @@
+{
+	"id": "7117b0e4-4277-4cd3-bdf7-fafb61e04110",
+	"name": "tax_region",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "84638415-1e6d-4447-943d-41fef1d8b011",
+	"target_id": "36fb869d-646c-4f17-8508-e86072643be2",
+	"reverse_name": "tax_rate",
+	"relationship_type": "one-to-many",
+	"source_column_name": "tax_region_id",
+	"target_column_name": "id"
+}

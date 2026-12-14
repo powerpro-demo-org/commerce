@@ -1,0 +1,10 @@
+{
+	"id": "c0aeb804-f1cc-4905-8d8f-b0b3e1437aff",
+	"kind": "check",
+	"name": "payment_provider_code_format",
+	"columns": [],
+	"table_id": "72293a0d-e072-466d-a21d-62f91470df82",
+	"expression": "(code ~ '^[a-z0-9_]+$'::text)",
+	"description": null,
+	"physical_id": "payment_provider_code_format"
+}

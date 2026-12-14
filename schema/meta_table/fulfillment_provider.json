@@ -1,0 +1,6 @@
+{
+	"id": "d0516916-9080-4083-9ccb-fb47306d2a75",
+	"name": "fulfillment_provider",
+	"description": "Who ships a location's orders. code = which implementation commerce.fulfillment_submit (managed/meta_action) hands it to; code 'manual' (the only one today) = staff mark fulfillments shipped by hand (the Fulfillments view).",
+	"physical_id": "fulfillment_provider"
+}

@@ -1,0 +1,12 @@
+{
+	"id": "f83876b8-999c-4652-9999-11725b01e6de",
+	"name": "payment",
+	"on_delete": "CASCADE",
+	"on_update": "NO_ACTION",
+	"source_id": "25001469-93c2-4ce9-a449-c52e79f876f9",
+	"target_id": "df25badb-fefd-432d-a6d5-1855ffde04bc",
+	"reverse_name": "payment_capture",
+	"relationship_type": "one-to-many",
+	"source_column_name": "payment_id",
+	"target_column_name": "id"
+}

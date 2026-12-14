@@ -1,0 +1,10 @@
+{
+	"id": "7df3b12e-8dc1-4151-aad9-4e29bbfd770d",
+	"kind": "check",
+	"name": "inventory_level_incoming_non_negative",
+	"columns": [],
+	"table_id": "61a19286-7504-4172-8258-1863a361c133",
+	"expression": "(incoming_quantity >= 0)",
+	"description": null,
+	"physical_id": "inventory_level_incoming_non_negative"
+}

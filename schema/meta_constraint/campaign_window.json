@@ -1,0 +1,10 @@
+{
+	"id": "a42d0c45-998e-4911-983f-8d0ce39908fb",
+	"kind": "check",
+	"name": "campaign_window",
+	"columns": [],
+	"table_id": "1168b5f0-3550-452f-9105-e8de2426b4cf",
+	"expression": "((ends_at IS NULL) OR (starts_at IS NULL) OR (ends_at > starts_at))",
+	"description": null,
+	"physical_id": "campaign_window"
+}

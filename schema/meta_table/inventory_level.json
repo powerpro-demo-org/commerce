@@ -1,0 +1,6 @@
+{
+	"id": "61a19286-7504-4172-8258-1863a361c133",
+	"name": "inventory_level",
+	"description": "On-hand stock per item and location. What orders hold is NOT stored here: available is computed from the reservation rows (v_inventory_level), so there is no counter to drift.",
+	"physical_id": "inventory_level"
+}

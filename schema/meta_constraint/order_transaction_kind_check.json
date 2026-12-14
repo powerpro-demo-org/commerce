@@ -1,0 +1,10 @@
+{
+	"id": "1598d38f-5e3d-43e7-a2c1-dccc7d5183db",
+	"kind": "check",
+	"name": "order_transaction_kind_check",
+	"columns": [],
+	"table_id": "dc33f376-ea0a-4e03-a8b9-41e48c17e0f6",
+	"expression": "(kind = ANY (ARRAY['capture'::text, 'refund'::text, 'settlement'::text, 'channel_fee'::text, 'channel_refund'::text]))",
+	"description": null,
+	"physical_id": "order_transaction_kind_check"
+}

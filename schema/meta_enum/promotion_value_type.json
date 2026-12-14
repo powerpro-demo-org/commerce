@@ -1,0 +1,10 @@
+{
+	"id": "0a0deae4-5394-435e-865a-c66444df5d8e",
+	"name": "promotion_value_type",
+	"values": [
+		"fixed",
+		"percentage"
+	],
+	"description": null,
+	"physical_id": "promotion_value_type"
+}

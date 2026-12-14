@@ -1,0 +1,12 @@
+{
+	"id": "f0bd3995-4163-4ba3-a79d-182fc299e62c",
+	"name": "variant",
+	"on_delete": "SET_NULL",
+	"on_update": "NO_ACTION",
+	"source_id": "f406b7bb-4132-4cc1-9439-175d79112edc",
+	"target_id": "8a727083-6b40-4511-8e9c-a774905f4f5b",
+	"reverse_name": "order_line_item",
+	"relationship_type": "one-to-many",
+	"source_column_name": "variant_id",
+	"target_column_name": "id"
+}

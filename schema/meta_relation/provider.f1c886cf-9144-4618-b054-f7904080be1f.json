@@ -1,0 +1,12 @@
+{
+	"id": "f1c886cf-9144-4618-b054-f7904080be1f",
+	"name": "provider",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "38424f20-3421-4ade-832f-2f704c123d4a",
+	"target_id": "3692d5ed-7a8e-4892-aec0-7ae1ba8916dd",
+	"reverse_name": "fulfillment",
+	"relationship_type": "one-to-many",
+	"source_column_name": "provider_id",
+	"target_column_name": "id"
+}

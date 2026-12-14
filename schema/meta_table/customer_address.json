@@ -1,0 +1,6 @@
+{
+	"id": "8c68afc0-1bce-4ec8-a53e-4bb20c823b85",
+	"name": "customer_address",
+	"description": "The address book. Addresses are stored like cart.shipping_address (snake_case jsonb), so choosing one at checkout is a plain copy. At most one default per customer.",
+	"physical_id": "customer_address"
+}

@@ -1,0 +1,6 @@
+{
+	"id": "e3b79e8b-7fcd-4622-ba7b-cad0ffcbfc95",
+	"name": "price_rule",
+	"description": "Rules are children of a price: no soft delete, removed with it.",
+	"physical_id": "price_rule"
+}

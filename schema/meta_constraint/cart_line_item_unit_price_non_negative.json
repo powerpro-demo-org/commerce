@@ -1,0 +1,10 @@
+{
+	"id": "fce97644-9bae-4cb3-90af-1eac792a8163",
+	"kind": "check",
+	"name": "cart_line_item_unit_price_non_negative",
+	"columns": [],
+	"table_id": "77984dce-31f0-4a5f-b1a4-e14213a24c21",
+	"expression": "(unit_price >= (0)::numeric)",
+	"description": null,
+	"physical_id": "cart_line_item_unit_price_non_negative"
+}

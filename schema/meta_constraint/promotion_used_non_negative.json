@@ -1,0 +1,10 @@
+{
+	"id": "ae9c5b54-25db-44bf-8221-7875668eff1c",
+	"kind": "check",
+	"name": "promotion_used_non_negative",
+	"columns": [],
+	"table_id": "70b4a066-1cfa-46dc-a81d-75692bd5d69a",
+	"expression": "(used >= 0)",
+	"description": null,
+	"physical_id": "promotion_used_non_negative"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "3b4481d6-9b7f-4199-8301-eb11d1872fae",
+	"kind": "check",
+	"name": "tax_rate_rate_range",
+	"columns": [],
+	"table_id": "f09dd035-80dd-45f7-900a-83c5d94c465f",
+	"expression": "((rate >= (0)::numeric) AND (rate <= (100)::numeric))",
+	"description": null,
+	"physical_id": "tax_rate_rate_range"
+}

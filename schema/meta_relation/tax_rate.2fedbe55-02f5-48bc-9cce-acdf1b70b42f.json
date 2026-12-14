@@ -1,0 +1,12 @@
+{
+	"id": "2fedbe55-02f5-48bc-9cce-acdf1b70b42f",
+	"name": "tax_rate",
+	"on_delete": "NO_ACTION",
+	"on_update": "NO_ACTION",
+	"source_id": "0d730e98-a122-4d8b-881f-0d4d6e0d185f",
+	"target_id": "6b0d2e9b-f275-46e0-be50-b5b9a9456a32",
+	"reverse_name": "cart_line_item_tax_line",
+	"relationship_type": "one-to-many",
+	"source_column_name": "tax_rate_id",
+	"target_column_name": "id"
+}

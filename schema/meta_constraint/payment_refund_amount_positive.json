@@ -1,0 +1,10 @@
+{
+	"id": "9aa6ba0a-3507-41fa-8170-11a31e4f2126",
+	"kind": "check",
+	"name": "payment_refund_amount_positive",
+	"columns": [],
+	"table_id": "90f2c691-4acc-412e-88dc-ebfadec9abcd",
+	"expression": "(amount > (0)::numeric)",
+	"description": null,
+	"physical_id": "payment_refund_amount_positive"
+}

@@ -1,0 +1,10 @@
+{
+	"id": "96fae1db-2755-4df9-a1b1-eb55e2436d5c",
+	"kind": "check",
+	"name": "payment_void_status_check",
+	"columns": [],
+	"table_id": "c7072d4d-f8bd-42c7-81b3-d09066e68a58",
+	"expression": "(status = ANY (ARRAY['pending'::text, 'succeeded'::text, 'failed'::text]))",
+	"description": null,
+	"physical_id": "payment_void_status_check"
+}

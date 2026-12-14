@@ -1,0 +1,11 @@
+{
+	"id": "a4baba34-798d-463a-a414-d898b278d2c2",
+	"name": "promotion_target",
+	"values": [
+		"order",
+		"items",
+		"shipping_methods"
+	],
+	"description": null,
+	"physical_id": "promotion_target"
+}

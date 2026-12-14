@@ -1,0 +1,13 @@
+{
+	"id": "c0bbdaca-996a-4da9-856f-2a114b9f3337",
+	"name": "price_rule_operator",
+	"values": [
+		"eq",
+		"gt",
+		"gte",
+		"lt",
+		"lte"
+	],
+	"description": null,
+	"physical_id": "price_rule_operator"
+}

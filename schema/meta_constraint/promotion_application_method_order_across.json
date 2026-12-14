@@ -1,0 +1,10 @@
+{
+	"id": "56c59bc8-5725-411b-b1b0-334dd7762332",
+	"kind": "check",
+	"name": "promotion_application_method_order_across",
+	"columns": [],
+	"table_id": "5dc9ece6-15fb-4a26-87ea-e19f83759ada",
+	"expression": "((target <> 'order'::commerce.promotion_target) OR (allocation IS NULL) OR (allocation = 'across'::commerce.promotion_allocation))",
+	"description": null,
+	"physical_id": "promotion_application_method_order_across"
+}
