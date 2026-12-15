@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "refund_request_start.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Write the refund of an approved request pending (or find it) and answer what refunding at the provider needs",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "channel_order_import.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Record an order a marketplace took: draft, its lines as charged, then pending",
 	"max_attempts": 5

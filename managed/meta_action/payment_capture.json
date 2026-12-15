@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "payment_capture.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Capture an order's payment at its provider and answer the payment",
 	"max_attempts": 5

@@ -701,25 +701,6 @@
 					"form_definition_id": null
 				},
 				{
-					"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
-					"name": "Cancel asked?",
-					"type": "bpmn:exclusiveGateway",
-					"fact_id": null,
-					"keep_for": null,
-					"writes_as": null,
-					"ui_payload": {
-						"type": "GatewayNode",
-						"position": {
-							"x": 1120,
-							"y": 75
-						}
-					},
-					"correlation": null,
-					"engine_payload": {},
-					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
-					"form_definition_id": null
-				},
-				{
 					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
 					"name": "All shipped",
 					"type": "bpmn:interMediateEvent:message",
@@ -750,6 +731,25 @@
 						"position": {
 							"x": 1360,
 							"y": 80
+						}
+					},
+					"correlation": null,
+					"engine_payload": {},
+					"bpmn_version_id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+					"form_definition_id": null
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"name": "Cancel asked?",
+					"type": "bpmn:exclusiveGateway",
+					"fact_id": null,
+					"keep_for": null,
+					"writes_as": null,
+					"ui_payload": {
+						"type": "GatewayNode",
+						"position": {
+							"x": 1120,
+							"y": 75
 						}
 					},
 					"correlation": null,

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_address_check.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Check an address with Google before it is saved",
 	"max_attempts": 5

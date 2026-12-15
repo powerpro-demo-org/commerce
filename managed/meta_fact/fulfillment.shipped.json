@@ -7,6 +7,7 @@
 		"status": "shipped"
 	},
 	"schema": "commerce",
+	"enabled": true,
 	"cooldown": null,
 	"endpoint": null,
 	"held_for": null,

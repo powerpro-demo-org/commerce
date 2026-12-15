@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_cart_remove_promotion.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Remove a promotion code from the cart",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "test_order.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "A dry run's test order: placed through the real checkout with the no-charge test provider",
 	"max_attempts": 5

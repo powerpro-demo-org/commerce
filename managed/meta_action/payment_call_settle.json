@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "payment_call_settle.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Write a capture's or refund's answer from the provider: succeeded (its id), or failed (why)",
 	"max_attempts": 5

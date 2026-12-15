@@ -3,12 +3,12 @@
 	"name": "Customers",
 	"panels": [
 		{
-			"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
-			"name": "Summary",
-			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+			"name": "Customers by number of orders",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
 			"ui_config": {
-				"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
-				"title": "Summary",
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+				"title": "Customers by number of orders",
 				"params": {},
 				"tabComponent": "MetaPanel",
 				"contentComponent": "MetaPanel"
@@ -29,12 +29,12 @@
 			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
 		},
 		{
-			"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
-			"name": "Customers by number of orders",
-			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+			"name": "Summary",
+			"query_id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
 			"ui_config": {
-				"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
-				"title": "Customers by number of orders",
+				"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+				"title": "Summary",
 				"params": {},
 				"tabComponent": "MetaPanel",
 				"contentComponent": "MetaPanel"
@@ -44,6 +44,43 @@
 	],
 	"options": null,
 	"queries": [
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
+			"name": "Customers by number of orders",
+			"query": {
+				"query": {
+					"$file": "customers.customers-by-number-of-orders.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Customers by how many orders they have placed",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"count": {
+						"measure": "count",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Customers"
+						}
+					}
+				},
+				"dimension": "orders_bucket",
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		},
 		{
 			"id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
 			"name": "Customers: summary",
@@ -498,6 +535,53 @@
 			}
 		},
 		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000206",
+			"name": "New vs returning orders",
+			"query": {
+				"query": {
+					"$file": "customers.new-vs-returning-orders.query.graphql"
+				},
+				"variables": {},
+				"engine_type": "Cube"
+			},
+			"table": "",
+			"schema": "",
+			"parent_id": null,
+			"connection": "cube",
+			"description": "Customers' orders per week, first orders and returning ones, the last 8 weeks",
+			"drilldown_layout": null,
+			"default_view_config": {
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"new_orders": {
+						"measure": "new_orders",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "New",
+							"stackId": "orders"
+						}
+					},
+					"returning_orders": {
+						"measure": "returning_orders",
+						"visible": true,
+						"seriesType": "Bar",
+						"seriesProps": {
+							"name": "Returning",
+							"stackId": "orders"
+						}
+					}
+				},
+				"dimension": "week",
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "XY"
+			}
+		},
+		{
 			"id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
 			"name": "Customers",
 			"query": {
@@ -579,6 +663,71 @@
 					"first_name",
 					"last_name",
 					"phone",
+					"created_at"
+				],
+				"filterState": {
+					"rules": [],
+					"combinator": "and"
+				},
+				"componentKey": "Table",
+				"tableActions": {},
+				"customColumns": {}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0007-4c6e-9a51-000000000204",
+			"name": "Customer's addresses",
+			"query": {
+				"query": {
+					"$file": "customers.customer-s-addresses.query.graphql"
+				},
+				"variables": {
+					"customer_id": "{{ thisRow.id }}"
+				},
+				"engine_type": "Platform"
+			},
+			"table": "customer_address",
+			"schema": "commerce",
+			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+			"connection": null,
+			"description": "Addresses they saved",
+			"drilldown_layout": "sheet",
+			"default_view_config": {
+				"columns": {
+					"address": {
+						"id": "address",
+						"type": "data",
+						"props": {
+							"title": "Address",
+							"visible": true
+						},
+						"dataKey": "address",
+						"udt_name": "jsonb"
+					},
+					"created_at": {
+						"id": "created_at",
+						"type": "data",
+						"props": {
+							"title": "Saved",
+							"visible": true
+						},
+						"dataKey": "created_at",
+						"udt_name": "timestamptz"
+					},
+					"is_default": {
+						"id": "is_default",
+						"type": "data",
+						"props": {
+							"title": "Default",
+							"visible": true
+						},
+						"dataKey": "is_default",
+						"udt_name": "bool"
+					}
+				},
+				"columnOrder": [
+					"address",
+					"is_default",
 					"created_at"
 				],
 				"filterState": {
@@ -763,168 +912,19 @@
 					}
 				}
 			}
-		},
-		{
-			"id": "5a3f0a8e-0007-4c6e-9a51-000000000204",
-			"name": "Customer's addresses",
-			"query": {
-				"query": {
-					"$file": "customers.customer-s-addresses.query.graphql"
-				},
-				"variables": {
-					"customer_id": "{{ thisRow.id }}"
-				},
-				"engine_type": "Platform"
-			},
-			"table": "customer_address",
-			"schema": "commerce",
-			"parent_id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
-			"connection": null,
-			"description": "Addresses they saved",
-			"drilldown_layout": "sheet",
-			"default_view_config": {
-				"columns": {
-					"address": {
-						"id": "address",
-						"type": "data",
-						"props": {
-							"title": "Address",
-							"visible": true
-						},
-						"dataKey": "address",
-						"udt_name": "jsonb"
-					},
-					"created_at": {
-						"id": "created_at",
-						"type": "data",
-						"props": {
-							"title": "Saved",
-							"visible": true
-						},
-						"dataKey": "created_at",
-						"udt_name": "timestamptz"
-					},
-					"is_default": {
-						"id": "is_default",
-						"type": "data",
-						"props": {
-							"title": "Default",
-							"visible": true
-						},
-						"dataKey": "is_default",
-						"udt_name": "bool"
-					}
-				},
-				"columnOrder": [
-					"address",
-					"is_default",
-					"created_at"
-				],
-				"filterState": {
-					"rules": [],
-					"combinator": "and"
-				},
-				"componentKey": "Table",
-				"tableActions": {},
-				"customColumns": {}
-			}
-		},
-		{
-			"id": "5a3f0a8e-0007-4c6e-9a51-000000000206",
-			"name": "New vs returning orders",
-			"query": {
-				"query": {
-					"$file": "customers.new-vs-returning-orders.query.graphql"
-				},
-				"variables": {},
-				"engine_type": "Cube"
-			},
-			"table": "",
-			"schema": "",
-			"parent_id": null,
-			"connection": "cube",
-			"description": "Customers' orders per week, first orders and returning ones, the last 8 weeks",
-			"drilldown_layout": null,
-			"default_view_config": {
-				"xAxis": {},
-				"yAxis": {},
-				"series": {
-					"new_orders": {
-						"measure": "new_orders",
-						"visible": true,
-						"seriesType": "Bar",
-						"seriesProps": {
-							"name": "New",
-							"stackId": "orders"
-						}
-					},
-					"returning_orders": {
-						"measure": "returning_orders",
-						"visible": true,
-						"seriesType": "Bar",
-						"seriesProps": {
-							"name": "Returning",
-							"stackId": "orders"
-						}
-					}
-				},
-				"dimension": "week",
-				"filterState": {
-					"rules": [],
-					"combinator": "and"
-				},
-				"componentKey": "XY"
-			}
-		},
-		{
-			"id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
-			"name": "Customers by number of orders",
-			"query": {
-				"query": {
-					"$file": "customers.customers-by-number-of-orders.query.graphql"
-				},
-				"variables": {},
-				"engine_type": "Cube"
-			},
-			"table": "",
-			"schema": "",
-			"parent_id": null,
-			"connection": "cube",
-			"description": "Customers by how many orders they have placed",
-			"drilldown_layout": null,
-			"default_view_config": {
-				"xAxis": {},
-				"yAxis": {},
-				"series": {
-					"count": {
-						"measure": "count",
-						"visible": true,
-						"seriesType": "Bar",
-						"seriesProps": {
-							"name": "Customers"
-						}
-					}
-				},
-				"dimension": "orders_bucket",
-				"filterState": {
-					"rules": [],
-					"combinator": "and"
-				},
-				"componentKey": "XY"
-			}
 		}
 	],
 	"home_roles": [],
 	"description": "Who buys, who comes back, who costs us",
 	"permissions": [
 		{
-			"id": "5a3f0a8e-0009-4c6e-9a51-000000000072",
-			"role": "Owner / manager",
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000073",
+			"role": "Customer service",
 			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
 		},
 		{
-			"id": "5a3f0a8e-0009-4c6e-9a51-000000000073",
-			"role": "Customer service",
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000072",
+			"role": "Owner / manager",
 			"dockview_id": "5a3f0a8e-0006-4c6e-9a51-000000000105"
 		}
 	],
@@ -985,15 +985,5 @@
 			"orientation": "VERTICAL"
 		},
 		"panels": {}
-	},
-	"form_permissions": [
-		{
-			"role": "Owner / manager",
-			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
-		},
-		{
-			"role": "Customer service",
-			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
-		}
-	]
+	}
 }

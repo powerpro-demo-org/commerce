@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "capture_on_succeeded.script.sql"
 	},
+	"enabled": true,
 	"fact_id": "5a3f0a8e-000f-4c6e-9a51-00000000000c",
 	"description": "A capture succeeded: the payment is captured, the ledger gets its +",
 	"max_attempts": 5

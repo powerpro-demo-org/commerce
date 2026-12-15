@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "amazon_orders_pull.script.js"
 	},
+	"enabled": true,
 	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000011",
 	"description": "Hourly: find Amazon orders that didn't reach us and import them",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_address_suggest.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Suggest street addresses as the shopper types",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "fulfillment_on_shipped.script.sql"
 	},
+	"enabled": true,
 	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000005",
 	"description": "A fulfillment shipped: its stock leaves the shelf",
 	"max_attempts": 5

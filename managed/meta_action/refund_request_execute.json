@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "refund_request_execute.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Carry an approved refund request out at the payment provider",
 	"max_attempts": 5

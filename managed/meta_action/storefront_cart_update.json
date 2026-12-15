@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_cart_update.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Change the cart's email, addresses or attribution",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_checkout_attach.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Keep the provider's checkout page on the cart's payment session",
 	"max_attempts": 5

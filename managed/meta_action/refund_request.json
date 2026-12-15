@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "refund_request.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "A refund request for staff: amount, status, its refund and last failure",
 	"max_attempts": 5

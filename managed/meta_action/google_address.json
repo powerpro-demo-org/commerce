@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "google_address.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Google's postal address in the storefront's address shape",
 	"max_attempts": 5

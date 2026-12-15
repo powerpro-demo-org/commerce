@@ -1,7 +1,12 @@
 {
 	"id": "5a3f0a8e-000d-4c6e-9a51-000000000002",
 	"name": "Fulfillment",
-	"forms": [],
+	"forms": [
+		"5a3f0a8e-000a-4c6e-9a51-000000000007",
+		"5a3f0a8e-000a-4c6e-9a51-000000000011",
+		"5a3f0a8e-000a-4c6e-9a51-000000000019",
+		"5a3f0a8e-000a-4c6e-9a51-00000000001f"
+	],
 	"actions": [],
 	"portals": [
 		"operations"

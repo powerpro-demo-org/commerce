@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_cart_add_promotion.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Apply a promotion code to the cart",
 	"max_attempts": 5

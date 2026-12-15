@@ -5,6 +5,7 @@
 	"table": null,
 	"filter": {},
 	"schema": "commerce",
+	"enabled": true,
 	"cooldown": null,
 	"endpoint": null,
 	"held_for": null,
