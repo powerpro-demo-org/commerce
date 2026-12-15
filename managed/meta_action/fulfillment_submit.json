@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "fulfillment_submit.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Hand a released fulfillment to its provider: submitted (manual: on staff's list)",
 	"max_attempts": 5

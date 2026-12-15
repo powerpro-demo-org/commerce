@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "order_on_canceled.script.sql"
 	},
+	"enabled": true,
 	"fact_id": "5a3f0a8e-000f-4c6e-9a51-000000000009",
 	"description": "An order was canceled: release what it holds",
 	"max_attempts": 5

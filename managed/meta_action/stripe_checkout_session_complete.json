@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "stripe_checkout_session_complete.script.js"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Place the order a paid Stripe Checkout Session pays for",
 	"max_attempts": 5

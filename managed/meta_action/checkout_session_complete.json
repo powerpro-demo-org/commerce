@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "checkout_session_complete.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Place the order of a payment session's cart with the authorization its provider holds",
 	"max_attempts": 5

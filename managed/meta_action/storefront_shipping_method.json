@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_shipping_method.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Choose the cart's shipping option",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "payment_capture_start.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Write an order's capture pending (or find it) and answer what capturing it at the provider needs",
 	"max_attempts": 5

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_cart_get.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "The shopper's cart (StoreCart), or null before they start one",
 	"max_attempts": 5

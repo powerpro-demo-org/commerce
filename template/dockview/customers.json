@@ -985,15 +985,5 @@
 			"orientation": "VERTICAL"
 		},
 		"panels": {}
-	},
-	"form_permissions": [
-		{
-			"role": "Owner / manager",
-			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
-		},
-		{
-			"role": "Customer service",
-			"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000019"
-		}
-	]
+	}
 }

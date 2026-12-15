@@ -6,7 +6,6 @@
 	"timezone": "America/Los_Angeles",
 	"is_active": true,
 	"region_id": null,
-	"updated_at": "2026-12-13T10:55:19.321136+00:00",
 	"currency_id": null,
 	"handling_days": 1,
 	"late_ship_limit": null,

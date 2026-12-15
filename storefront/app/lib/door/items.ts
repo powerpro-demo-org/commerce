@@ -1,5 +1,5 @@
 /*
- * What the storefront uses on the org's public door: commerce's managed queries, actions and forms (tools/supabase/apps/
+ * What the storefront uses on the org's public door: commerce's managed queries, actions and forms (this repo's
  * commerce/managed/{dockview_query,meta_action,form_definition}), by id -- the same in every org that installs commerce. The roles that
  * grant them: Storefront: anyone (browsing, no session), the realm storefront's guest role (every session) and account
  * role (signed in).

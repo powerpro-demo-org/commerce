@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "fulfillment_reroute.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Ship a fulfillment's lines from another location: a new fulfillment there, the old one canceled",
 	"max_attempts": 5

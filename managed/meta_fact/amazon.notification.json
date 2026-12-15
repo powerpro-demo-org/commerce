@@ -9,6 +9,7 @@
 		}
 	},
 	"schema": "commerce",
+	"enabled": true,
 	"cooldown": null,
 	"endpoint": "amazon_sp_api/notifications",
 	"held_for": null,

@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "order_payment.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "An order's payment for staff: authorized, captured, refunded, its status",
 	"max_attempts": 5

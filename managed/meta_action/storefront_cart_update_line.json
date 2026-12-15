@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_cart_update_line.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Change a cart line's quantity (0 removes it)",
 	"max_attempts": 5

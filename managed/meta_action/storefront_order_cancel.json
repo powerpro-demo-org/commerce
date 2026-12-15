@@ -5,6 +5,7 @@
 	"script": {
 		"$file": "storefront_order_cancel.script.sql"
 	},
+	"enabled": true,
 	"fact_id": null,
 	"description": "Ask to cancel one of the shopper's orders",
 	"max_attempts": 5

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-12-15
+
+Tag `commerce@0.2.1`. In the app format of platform TASK-111.2; installs on today's platform too.
+
+- Which forms a role may open is the role's own `forms` list (26 grants on the 6 roles), no longer the boards'
+  `form_permissions`. Once installs are exact (TASK-111.2), a version with the grants only on boards would drop them.
+- `meta_fact` and `meta_action` rows carry `enabled` (all true, as before). The `online-store` sales channel row
+  leaves out `updated_at`. The order process's nodes are ordered by id. No change in behaviour.
+
 ## 0.2.0 — 2026-12-14
 
 Tag `commerce@0.2.0`. Needs platform 9c81c906 or later (TASK-111.6 / 111.7).

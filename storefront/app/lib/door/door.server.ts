@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { currentOrg } from "./org.server";
 
 /*
- * The org's public door (`{data}/data/public/*`, the platform's: tools/supabase/apps/platform/managed/meta_skill/
+ * The org's public door (`{data}/data/public/*`, the platform's: app-packages/platform/managed/meta_skill/
  * app-publishing/references/customer-ui.md): the only way the storefront reaches commerce. Server side only (.server):
  * the browser talks to the storefront, never to the door. No secret: a call carries the shopper's realm session token
  * (lib/session), or none for what anyone may use (browsing).
